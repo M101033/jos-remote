@@ -11,7 +11,7 @@
 随时随地，在电脑、平板或另一部手机上使用 Android 手机里的应用。<br />
 无需 Root · 不占 VPN · 没有服务器
 
-[下载](https://github.com/M101033/jos-remote/releases) · [官网](https://M101033.github.io)
+[下载](https://github.com/M101033/jos-remote/releases) · [官网](https://m101033.github.io/jos-remote/)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-2563EB?style=flat-square)](LICENSE)
 ![Host](https://img.shields.io/badge/host-Android_13%2B-22A06B?style=flat-square)
@@ -54,7 +54,7 @@
 ## 开始
 
 1. 从 [Releases](https://github.com/M101033/jos-remote/releases) 下载。被控设备装 `Host`（Android 13+），操作设备装 `Controller`。新版 Android APK 需要 64 位 Android 系统。
-2. 按[官网指南](https://M101033.github.io/download/)完成授权与配对（iOS 需[自签安装](docs/zh-CN/ios-install.md)）
+2. 按[官网指南](https://m101033.github.io/jos-remote/)完成授权与配对（iOS 需[自签安装](docs/zh-CN/ios-install.md)）
 
 ## 构建
 

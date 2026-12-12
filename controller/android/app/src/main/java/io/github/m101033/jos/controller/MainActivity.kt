@@ -269,7 +269,7 @@ class MainActivity : AppCompatActivity() {
         if (!url.userInfo.isNullOrEmpty()) return false
         if (url.port != -1 && url.port != 443) return false
         val host = url.host?.lowercase().orEmpty()
-        if (host == "M101033.github.io") return true
+        if (host == "m101033.github.io") return true
         if (host == "github.com") {
             val raw = url.toString().lowercase()
             if (raw.contains("/..") || raw.contains("%2e")) return false

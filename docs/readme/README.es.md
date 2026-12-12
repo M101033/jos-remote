@@ -10,7 +10,7 @@
 Usa las aplicaciones de tu teléfono Android desde un ordenador, una tableta u otro teléfono, estés donde estés.<br />
 Sin necesidad de root · Deja libre la ranura de VPN · Sin configurar un servidor
 
-[Descargar](https://github.com/M101033/jos-remote/releases) · [Sitio web](https://M101033.github.io)
+[Descargar](https://github.com/M101033/jos-remote/releases) · [Sitio web](https://m101033.github.io/jos-remote/)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-2563EB?style=flat-square)](../../LICENSE)
 ![Host](https://img.shields.io/badge/host-Android_13%2B-22A06B?style=flat-square)
@@ -53,7 +53,7 @@ Informa de las vulnerabilidades en privado según las indicaciones de [SECURITY.
 ## Primeros pasos
 
 1. Descarga los instaladores desde [Releases](https://github.com/M101033/jos-remote/releases). Instala `Host` en el teléfono (Android 13 o posterior) y `Controller` en el dispositivo desde el que lo controlarás.
-2. Sigue la [guía del sitio web](https://M101033.github.io/download/) para conceder permisos y vincular los dispositivos. En iOS, se requiere la [instalación con firma propia (en inglés)](../en/ios-install.md).
+2. Sigue la [guía del sitio web](https://m101033.github.io/jos-remote/) para conceder permisos y vincular los dispositivos. En iOS, se requiere la [instalación con firma propia (en inglés)](../en/ios-install.md).
 
 ## Compilación desde el código fuente
 

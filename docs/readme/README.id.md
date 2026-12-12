@@ -10,7 +10,7 @@
 Gunakan aplikasi di ponsel Android Anda dari komputer, tablet, atau ponsel lain, kapan saja dan di mana saja.<br />
 Tanpa root · Slot VPN tetap tersedia · Tanpa menyiapkan server
 
-[Unduh](https://github.com/M101033/jos-remote/releases) · [Situs resmi](https://M101033.github.io)
+[Unduh](https://github.com/M101033/jos-remote/releases) · [Situs resmi](https://m101033.github.io/jos-remote/)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-2563EB?style=flat-square)](../../LICENSE)
 ![Host](https://img.shields.io/badge/host-Android_13%2B-22A06B?style=flat-square)
@@ -53,7 +53,7 @@ Laporkan kerentanan secara privat sesuai petunjuk di [SECURITY.md](../../SECURIT
 ## Memulai
 
 1. Unduh dari [Releases](https://github.com/M101033/jos-remote/releases). Pasang `Host` di ponsel (Android 13 atau lebih baru) dan `Controller` di perangkat yang akan Anda gunakan untuk mengontrolnya.
-2. Ikuti [panduan di situs resmi](https://M101033.github.io/download/) untuk memberikan izin dan memasangkan perangkat. Di iOS, [Anda perlu menandatangani sendiri aplikasi (panduan berbahasa Inggris)](../en/ios-install.md).
+2. Ikuti [panduan di situs resmi](https://m101033.github.io/jos-remote/) untuk memberikan izin dan memasangkan perangkat. Di iOS, [Anda perlu menandatangani sendiri aplikasi (panduan berbahasa Inggris)](../en/ios-install.md).
 
 ## Membangun dari kode sumber
 

@@ -2820,7 +2820,7 @@
     if (inApp) tellHost({ type: 'open', url });
     else window.open(url, '_blank', 'noopener');
   };
-  $('open-website')?.addEventListener('click', () => openExternal('https://M101033.github.io'));
+  $('open-website')?.addEventListener('click', () => openExternal('https://m101033.github.io/jos-remote/'));
   $('open-source')?.addEventListener('click', () => openExternal('https://github.com/M101033/jos-remote'));
 
   // ---- custom virtual desktop wallpapers: pictures kept on the Android device, previews fetched with the pairing token.

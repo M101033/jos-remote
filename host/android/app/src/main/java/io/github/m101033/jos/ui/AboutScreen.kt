@@ -39,7 +39,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /** Official website and open-source repository. */
-private const val WEBSITE_HOST = "M101033.github.io"
+private const val WEBSITE_HOST = "m101033.github.io"
 private const val WEBSITE_URL = "https://$WEBSITE_HOST"
 private const val SOURCE_URL = "https://github.com/M101033/jos-remote"
 

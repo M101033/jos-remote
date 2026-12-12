@@ -360,7 +360,7 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKScriptMess
               url.user == nil, url.password == nil,
               url.port == nil || url.port == 443,
               let host = url.host?.lowercased() else { return false }
-        if host == "M101033.github.io" { return true }
+        if host == "m101033.github.io" { return true }
         if host == "github.com" {
             let raw = url.absoluteString.lowercased()
             if raw.contains("/..") || raw.contains("%2e") { return false }

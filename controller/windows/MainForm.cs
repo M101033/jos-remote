@@ -254,7 +254,7 @@ sealed class MainForm : Form
         if (!string.Equals(url.Scheme, "https", StringComparison.OrdinalIgnoreCase)) return false;
         if (!string.IsNullOrEmpty(url.UserInfo) || !url.IsDefaultPort) return false;
         var host = url.Host.ToLowerInvariant();
-        if (host == "M101033.github.io") return true;
+        if (host == "m101033.github.io") return true;
         if (host == "github.com")
         {
             var raw = url.OriginalString;

@@ -384,7 +384,7 @@ static gboolean allowed_external(const char *uri) {
   const char *path = g_uri_get_path(u);
   char *lower_uri = g_ascii_strdown(uri, -1);
   gboolean has_traversal = strstr(lower_uri, "/..") != NULL || strstr(lower_uri, "%2e") != NULL;
-  gboolean ok = g_strcmp0(host, "M101033.github.io") == 0 ||
+  gboolean ok = g_strcmp0(host, "m101033.github.io") == 0 ||
                 (g_strcmp0(host, "github.com") == 0 && !has_traversal &&
                  (g_strcmp0(path, "/M101033/jos-remote") == 0 || g_str_has_prefix(path, "/M101033/jos-remote/"))) ||
                 g_strcmp0(host, "login.tailscale.com") == 0 || g_str_has_suffix(host, ".tailscale.com");

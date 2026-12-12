@@ -10,7 +10,7 @@
 언제 어디서나 컴퓨터, 태블릿 또는 다른 휴대전화에서 Android 휴대전화의 앱을 사용하세요.<br />
 루팅 불필요 · VPN 슬롯 미사용 · 별도 서버 불필요
 
-[다운로드](https://github.com/M101033/jos-remote/releases) · [공식 웹사이트](https://M101033.github.io)
+[다운로드](https://github.com/M101033/jos-remote/releases) · [공식 웹사이트](https://m101033.github.io/jos-remote/)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-2563EB?style=flat-square)](../../LICENSE)
 ![Host](https://img.shields.io/badge/host-Android_13%2B-22A06B?style=flat-square)
@@ -53,7 +53,7 @@
 ## 시작하기
 
 1. [Releases](https://github.com/M101033/jos-remote/releases)에서 다운로드하세요. 제어할 휴대전화(Android 13 이상)에는 `Host`를, 조작에 사용할 기기에는 `Controller`를 설치합니다.
-2. [공식 웹사이트의 안내](https://M101033.github.io/download/)에 따라 권한을 부여하고 기기를 페어링합니다. iOS에서는 [자체 서명 설치(영어)](../en/ios-install.md)가 필요합니다.
+2. [공식 웹사이트의 안내](https://m101033.github.io/jos-remote/)에 따라 권한을 부여하고 기기를 페어링합니다. iOS에서는 [자체 서명 설치(영어)](../en/ios-install.md)가 필요합니다.
 
 ## 소스에서 빌드
 

@@ -10,7 +10,7 @@
 अपने Android फ़ोन के ऐप कंप्यूटर, टैबलेट या किसी दूसरे फ़ोन से, कभी भी और कहीं भी इस्तेमाल करें।<br />
 रूट की ज़रूरत नहीं · VPN स्लॉट खाली रहता है · अलग सर्वर की ज़रूरत नहीं
 
-[डाउनलोड](https://github.com/M101033/jos-remote/releases) · [आधिकारिक वेबसाइट](https://M101033.github.io)
+[डाउनलोड](https://github.com/M101033/jos-remote/releases) · [आधिकारिक वेबसाइट](https://m101033.github.io/jos-remote/)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-2563EB?style=flat-square)](../../LICENSE)
 ![Host](https://img.shields.io/badge/host-Android_13%2B-22A06B?style=flat-square)
@@ -53,7 +53,7 @@
 ## शुरुआत करें
 
 1. [Releases](https://github.com/M101033/jos-remote/releases) से डाउनलोड करें। फ़ोन (Android 13 या नया) पर `Host` इंस्टॉल करें और जिस डिवाइस से उसे चलाएँगे उस पर `Controller` इंस्टॉल करें।
-2. अनुमतियाँ देने और डिवाइस पेयर करने के लिए [वेबसाइट की गाइड](https://M101033.github.io/download/) देखें। iOS के लिए [ऐप को ख़ुद साइन करना ज़रूरी है (गाइड अंग्रेज़ी में)](../en/ios-install.md)।
+2. अनुमतियाँ देने और डिवाइस पेयर करने के लिए [वेबसाइट की गाइड](https://m101033.github.io/jos-remote/) देखें। iOS के लिए [ऐप को ख़ुद साइन करना ज़रूरी है (गाइड अंग्रेज़ी में)](../en/ios-install.md)।
 
 ## सोर्स कोड से बिल्ड करें
 

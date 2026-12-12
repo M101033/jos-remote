@@ -10,7 +10,7 @@
 パソコン、タブレット、別のスマートフォンから、いつでもどこでも Android スマートフォンのアプリを使えます。<br />
 Root 不要 · VPN 枠を使わない · サーバーの用意不要
 
-[ダウンロード](https://github.com/M101033/jos-remote/releases) · [公式サイト](https://M101033.github.io)
+[ダウンロード](https://github.com/M101033/jos-remote/releases) · [公式サイト](https://m101033.github.io/jos-remote/)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-2563EB?style=flat-square)](../../LICENSE)
 ![Host](https://img.shields.io/badge/host-Android_13%2B-22A06B?style=flat-square)
@@ -53,7 +53,7 @@ Root 不要 · VPN 枠を使わない · サーバーの用意不要
 ## 使い始める
 
 1. [Releases](https://github.com/M101033/jos-remote/releases) からダウンロードし、操作されるスマートフォン（Android 13 以降）に `Host`、操作する端末に `Controller` をインストールします。
-2. [公式サイトのガイド](https://M101033.github.io/download/)に従って権限を許可し、端末をペアリングします。iOS では[自己署名によるインストール（英語）](../en/ios-install.md)が必要です。
+2. [公式サイトのガイド](https://m101033.github.io/jos-remote/)に従って権限を許可し、端末をペアリングします。iOS では[自己署名によるインストール（英語）](../en/ios-install.md)が必要です。
 
 ## ソースからのビルド
 

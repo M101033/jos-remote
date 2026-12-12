@@ -10,7 +10,7 @@
 Use the apps on your Android phone from a computer, tablet, or another phone, wherever you are.<br />
 No root required · Leaves your VPN slot free · No server to set up
 
-[Download](https://github.com/M101033/jos-remote/releases) · [Website](https://M101033.github.io)
+[Download](https://github.com/M101033/jos-remote/releases) · [Website](https://m101033.github.io/jos-remote/)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-2563EB?style=flat-square)](../../LICENSE)
 ![Host](https://img.shields.io/badge/host-Android_13%2B-22A06B?style=flat-square)
@@ -53,7 +53,7 @@ Report vulnerabilities privately as described in [SECURITY.md](../../SECURITY.md
 ## Getting started
 
 1. Download from [Releases](https://github.com/M101033/jos-remote/releases). Install `Host` on the phone (Android 13+) and `Controller` on the device you’ll use to control it. New Android APKs require a 64-bit Android system.
-2. Follow the [website guide](https://M101033.github.io/download/) to grant permissions and pair your devices. On iOS, [self-signing is required](../en/ios-install.md).
+2. Follow the [website guide](https://m101033.github.io/jos-remote/) to grant permissions and pair your devices. On iOS, [self-signing is required](../en/ios-install.md).
 
 ## Building from source
 

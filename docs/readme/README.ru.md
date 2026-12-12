@@ -10,7 +10,7 @@
 Пользуйтесь приложениями своего Android-смартфона с компьютера, планшета или другого телефона, где бы вы ни находились.<br />
 Root не требуется · Слот VPN остаётся свободным · Настраивать сервер не нужно
 
-[Скачать](https://github.com/M101033/jos-remote/releases) · [Официальный сайт](https://M101033.github.io)
+[Скачать](https://github.com/M101033/jos-remote/releases) · [Официальный сайт](https://m101033.github.io/jos-remote/)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-2563EB?style=flat-square)](../../LICENSE)
 ![Host](https://img.shields.io/badge/host-Android_13%2B-22A06B?style=flat-square)
@@ -53,7 +53,7 @@ Root не требуется · Слот VPN остаётся свободным
 ## Начало работы
 
 1. Скачайте установочные файлы из раздела [Releases](https://github.com/M101033/jos-remote/releases). Установите `Host` на смартфон (Android 13 или новее), а `Controller` на устройство, с которого будете им управлять.
-2. Выдайте разрешения и выполните сопряжение по [инструкции на официальном сайте](https://M101033.github.io/download/). На iOS [приложение нужно подписать самостоятельно (инструкция на английском)](../en/ios-install.md).
+2. Выдайте разрешения и выполните сопряжение по [инструкции на официальном сайте](https://m101033.github.io/jos-remote/). На iOS [приложение нужно подписать самостоятельно (инструкция на английском)](../en/ios-install.md).
 
 ## Сборка из исходного кода
 

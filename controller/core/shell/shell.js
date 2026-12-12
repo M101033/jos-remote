@@ -6,7 +6,7 @@
 'use strict';
 (() => {
   const LANG_LABELS = { 'zh-CN': '简体中文', en: 'English' };
-  const ALLOWED_FRAME_URLS = new Set(['https://M101033.github.io', 'https://github.com/M101033/jos-remote']);
+  const ALLOWED_FRAME_URLS = new Set(['https://m101033.github.io/jos-remote/', 'https://github.com/M101033/jos-remote']);
 
   const DICTS = {
     'zh-CN': {
@@ -1894,7 +1894,7 @@
   const openExternal = url => {
     if (inApp) tellHost({ type: 'open', url }); else window.open(url, '_blank', 'noopener');
   };
-  $('open-website')?.addEventListener('click', () => openExternal('https://M101033.github.io'));
+  $('open-website')?.addEventListener('click', () => openExternal('https://m101033.github.io/jos-remote/'));
   $('open-source')?.addEventListener('click', () => openExternal('https://github.com/M101033/jos-remote'));
 
   $('dial-retry')?.addEventListener('click', () => current && connect(current));
