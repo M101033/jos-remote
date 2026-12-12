@@ -49,7 +49,7 @@ def modules(program):
         for line in out.splitlines():
             if line.strip():
                 path, version, directory = line.split("\t")
-                if path.startswith("ybblab/"):  # this repository's own code, under its LICENSE
+                if path.startswith("github.com/M101033/jos-remote/"):  # this repository's own code, under its LICENSE
                     continue
                 found[path] = (version, directory)
     return dict(sorted(found.items()))

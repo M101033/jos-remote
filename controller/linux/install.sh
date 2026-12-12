@@ -12,7 +12,7 @@ case "${XDG_DATA_HOME:-}" in
   *)  data="$HOME/.local/share" ;;
 esac
 app="$data/DDRemote/app"
-id=com.ybblab.ddremote.controller
+id=io.github.m101033.jos.controller
 if [ "${1:-}" = "--remove" ]; then
   rm -rf "$app" "$data/applications/$id.desktop" "$data/icons/hicolor/scalable/apps/$id.svg"
   command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$data/applications" >/dev/null 2>&1 || true

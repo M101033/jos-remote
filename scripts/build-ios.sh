@@ -40,8 +40,8 @@ if [ "$kind" = simulator ]; then
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>application-identifier</key><string>SIMULATOR.com.ybblab.ddremote.controller</string>
-<key>keychain-access-groups</key><array><string>SIMULATOR.com.ybblab.ddremote.controller</string></array>
+<key>application-identifier</key><string>SIMULATOR.io.github.m101033.jos.controller</string>
+<key>keychain-access-groups</key><array><string>SIMULATOR.io.github.m101033.jos.controller</string></array>
 </dict></plist>
 PLIST
   link="-Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker $ent"

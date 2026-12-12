@@ -10,7 +10,7 @@ import (
 	"errors"
 	"sync"
 
-	core "ybblab/ddremote-core"
+	core "github.com/M101033/jos-remote/controller/core"
 )
 
 // Host is the app around the core. Its key store keeps the key that seals the core's state (Android Keystore,

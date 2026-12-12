@@ -20,7 +20,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Controller">
         <provider
-            android:name="com.ybblab.ddremote.update.UpdateFileProvider"
+            android:name="io.github.m101033.jos.update.UpdateFileProvider"
             android:authorities="${applicationId}.updates"
             android:exported="false"
             android:grantUriPermissions="true">

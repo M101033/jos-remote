@@ -333,7 +333,7 @@ private final class PairingPreviewView: NSView {
 
 /// A Mac camera stays in the native window. Only the decoded invitation goes back to the pairing page.
 private final class PairingCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
-    private static let queue = DispatchQueue(label: "com.ybblab.ddremote.qr-camera")
+    private static let queue = DispatchQueue(label: "io.github.m101033.jos.qr-camera")
     private let session = AVCaptureSession()
     private let barcodeRequest = VNDetectBarcodesRequest()
     private let prefix: String
@@ -869,12 +869,12 @@ final class Controller: NSObject, NSApplicationDelegate, WKNavigationDelegate, W
               url.user == nil, url.password == nil,
               url.port == nil || url.port == 443,
               let host = url.host?.lowercased() else { return false }
-        if host == "dd-remote.ybblab.com" { return true }
+        if host == "M101033.github.io" { return true }
         if host == "github.com" {
             let raw = url.absoluteString.lowercased()
             if raw.contains("/..") || raw.contains("%2e") { return false }
             let path = url.standardized.path
-            return path == "/ybblab/DD-Remote" || path.hasPrefix("/ybblab/DD-Remote/")
+            return path == "/M101033/jos-remote" || path.hasPrefix("/M101033/jos-remote/")
         }
         if host == "login.tailscale.com" || host.hasSuffix(".tailscale.com") { return true }
         return false

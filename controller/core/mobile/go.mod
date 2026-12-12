@@ -1,10 +1,10 @@
-module ybblab/ddremote-core/mobile
+module github.com/M101033/jos-remote/controller/core/mobile
 
 go 1.27.4
 
 require (
 	tailscale.com v1.106.1
-	ybblab/ddremote-core v0.0.0
+	github.com/M101033/jos-remote/controller/core v0.0.0
 )
 
 require (
@@ -63,7 +63,7 @@ require (
 	gvisor.dev/gvisor v0.0.0-20261117040555-0303b2605d5e // indirect
 )
 
-replace ybblab/ddremote-core => ../
+replace github.com/M101033/jos-remote/controller/core => ../
 
 tool (
 	golang.org/x/mobile/cmd/gobind

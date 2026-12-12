@@ -2,7 +2,7 @@
 <!-- SPDX-FileCopyrightText: 2026 ybblab -->
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
-  <assemblyIdentity version="1.0.0.0" name="com.ybblab.ddremote.controller"/>
+  <assemblyIdentity version="1.0.0.0" name="io.github.m101033.jos.controller"/>
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
     <security>
       <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">

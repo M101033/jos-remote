@@ -254,12 +254,12 @@ sealed class MainForm : Form
         if (!string.Equals(url.Scheme, "https", StringComparison.OrdinalIgnoreCase)) return false;
         if (!string.IsNullOrEmpty(url.UserInfo) || !url.IsDefaultPort) return false;
         var host = url.Host.ToLowerInvariant();
-        if (host == "dd-remote.ybblab.com") return true;
+        if (host == "M101033.github.io") return true;
         if (host == "github.com")
         {
             var raw = url.OriginalString;
             if (raw.Contains("/..", StringComparison.Ordinal) || raw.Contains("%2e", StringComparison.OrdinalIgnoreCase)) return false;
-            return url.AbsolutePath == "/ybblab/DD-Remote" || url.AbsolutePath.StartsWith("/ybblab/DD-Remote/", StringComparison.Ordinal);
+            return url.AbsolutePath == "/M101033/jos-remote" || url.AbsolutePath.StartsWith("/M101033/jos-remote/", StringComparison.Ordinal);
         }
         return host == "login.tailscale.com" || host.EndsWith(".tailscale.com", StringComparison.Ordinal);
     }

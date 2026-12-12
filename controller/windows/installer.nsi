@@ -11,7 +11,7 @@ SetCompressor /SOLID lzma
 !include WinVer.nsh
 !include x64.nsh
 
-!define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\com.ybblab.ddremote.controller"
+!define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\io.github.m101033.jos.controller"
 !define PREVIOUS "$INSTDIR.ddremote-previous"
 
 Var InstallParent

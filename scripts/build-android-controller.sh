@@ -16,7 +16,7 @@ export ANDROID_NDK_HOME=${ANDROID_NDK_HOME:-$ANDROID_HOME/ndk/28.2.13676358}
 mkdir -p "$root/build/android-core"
 cp "$root/design/ui.css" "$root/controller/core/shell/"; cp "$root/design/logo-controller.svg" "$root/controller/core/shell/logo.svg"
 (cd "$root/controller/core/mobile" &&
-  gomobile bind -target=android/arm64,android/amd64 -androidapi 26 -javapkg com.ybblab.ddremote.controller \
+  gomobile bind -target=android/arm64,android/amd64 -androidapi 26 -javapkg io.github.m101033.jos.controller \
     -trimpath -ldflags "-s -w" -o "$root/build/android-core/ddcore.aar" .)
 case "$type" in
   debug) task=assembleDebug ;;

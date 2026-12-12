@@ -34,7 +34,7 @@ def validate_ios_package(path, version):
         info.get("CFBundleIdentifier"),
         info.get("CFBundleShortVersionString"),
         info.get("DDRemoteVersion"),
-    ) != ("com.ybblab.ddremote.controller", version.split("-", 1)[0], version):
+    ) != ("io.github.m101033.jos.controller", version.split("-", 1)[0], version):
         raise SystemExit(f"Unexpected iOS bundle identifier or version in {path.name}")
 
 

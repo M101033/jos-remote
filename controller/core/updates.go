@@ -22,7 +22,7 @@ import (
 )
 
 const (
-	releaseBase      = "https://github.com/ybblab/DD-Remote/releases/"
+	releaseBase      = "https://github.com/M101033/jos-remote/releases/"
 	updateInterval   = 6 * time.Hour
 	maxManifestBytes = 512 << 10
 )

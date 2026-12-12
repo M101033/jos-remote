@@ -8,11 +8,11 @@ plugins {
 }
 
 android {
-    namespace = "com.ybblab.ddremote"
+    namespace = "io.github.m101033.jos"
     compileSdk = 35
     ndkVersion = "28.2.13676358"
     defaultConfig {
-        applicationId = "com.ybblab.ddremote"
+        applicationId = "io.github.m101033.jos"
         minSdk = 33
         resourceConfigurations += listOf("en", "zh")
         targetSdk = 35

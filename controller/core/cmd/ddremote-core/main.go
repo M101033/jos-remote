@@ -21,7 +21,7 @@ import (
 	"sync"
 	"syscall"
 
-	core "ybblab/ddremote-core"
+	core "github.com/M101033/jos-remote/controller/core"
 )
 
 var out sync.Mutex

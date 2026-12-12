@@ -9,10 +9,10 @@ plugins {
 val repo = rootProject.file("../..")
 
 android {
-    namespace = "com.ybblab.ddremote.controller"
+    namespace = "io.github.m101033.jos.controller"
     compileSdk = 35
     defaultConfig {
-        applicationId = "com.ybblab.ddremote.controller"
+        applicationId = "io.github.m101033.jos.controller"
         minSdk = 26
         resourceConfigurations += listOf("en", "zh")
         targetSdk = 35

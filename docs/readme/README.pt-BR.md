@@ -10,7 +10,7 @@
 Use os apps do seu celular Android em um computador, tablet ou outro celular, de onde estiver.<br />
 Sem precisar de root · A vaga de VPN fica livre · Sem configurar um servidor
 
-[Baixar](https://github.com/ybblab/DD-Remote/releases) · [Site oficial](https://dd-remote.ybblab.com)
+[Baixar](https://github.com/M101033/jos-remote/releases) · [Site oficial](https://M101033.github.io)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-2563EB?style=flat-square)](../../LICENSE)
 ![Host](https://img.shields.io/badge/host-Android_13%2B-22A06B?style=flat-square)
@@ -52,8 +52,8 @@ Comunique vulnerabilidades em particular, conforme as instruções de [SECURITY.
 
 ## Primeiros passos
 
-1. Baixe os instaladores em [Releases](https://github.com/ybblab/DD-Remote/releases). Instale o `Host` no celular (Android 13 ou posterior) e o `Controller` no dispositivo que usará para controlá-lo.
-2. Siga o [guia do site oficial](https://dd-remote.ybblab.com/download/) para conceder permissões e parear os dispositivos. No iOS, [é necessário assinar o app por conta própria (guia em inglês)](../en/ios-install.md).
+1. Baixe os instaladores em [Releases](https://github.com/M101033/jos-remote/releases). Instale o `Host` no celular (Android 13 ou posterior) e o `Controller` no dispositivo que usará para controlá-lo.
+2. Siga o [guia do site oficial](https://M101033.github.io/download/) para conceder permissões e parear os dispositivos. No iOS, [é necessário assinar o app por conta própria (guia em inglês)](../en/ios-install.md).
 
 ## Compilar a partir do código-fonte
 

@@ -1,4 +1,4 @@
-module ybblab/ddremote-tsnet-helper
+module github.com/M101033/jos-remote/host/android/tsnet
 
 go 1.27.4
 

@@ -6,7 +6,7 @@
 'use strict';
 (() => {
   const LANG_LABELS = { 'zh-CN': '简体中文', en: 'English' };
-  const ALLOWED_FRAME_URLS = new Set(['https://dd-remote.ybblab.com', 'https://github.com/ybblab/DD-Remote']);
+  const ALLOWED_FRAME_URLS = new Set(['https://M101033.github.io', 'https://github.com/M101033/jos-remote']);
 
   const DICTS = {
     'zh-CN': {
@@ -832,7 +832,7 @@
     if (autoUpdates) checkUpdates(true);
   });
   $('update-action').addEventListener('click', () => {
-    if (updateMessage === 'invalid_publisher') openExternal('https://github.com/ybblab/DD-Remote/releases');
+    if (updateMessage === 'invalid_publisher') openExternal('https://github.com/M101033/jos-remote/releases');
     else downloadUpdate();
   });
   $('update-later').addEventListener('click', closeUpdate);
@@ -1894,8 +1894,8 @@
   const openExternal = url => {
     if (inApp) tellHost({ type: 'open', url }); else window.open(url, '_blank', 'noopener');
   };
-  $('open-website')?.addEventListener('click', () => openExternal('https://dd-remote.ybblab.com'));
-  $('open-source')?.addEventListener('click', () => openExternal('https://github.com/ybblab/DD-Remote'));
+  $('open-website')?.addEventListener('click', () => openExternal('https://M101033.github.io'));
+  $('open-source')?.addEventListener('click', () => openExternal('https://github.com/M101033/jos-remote'));
 
   $('dial-retry')?.addEventListener('click', () => current && connect(current));
   $('dial-back')?.addEventListener('click', () => showRemote(false));

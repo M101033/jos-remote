@@ -1,4 +1,4 @@
-module ybblab/ddremote-core
+module github.com/M101033/jos-remote/controller/core
 
 go 1.27.4
 

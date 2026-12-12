@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=jos
+Name[zh_CN]=极
+Comment=Use the apps on your own Android device
+Comment[zh_CN]=在别的设备上使用自己安卓手机里的应用
+Exec=@EXEC@
+Icon=io.github.m101033.jos.controller
+Categories=Network;RemoteAccess;
+StartupWMClass=io.github.m101033.jos.controller
+Terminal=false

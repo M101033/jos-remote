@@ -10,7 +10,7 @@
 Nutze die Apps auf deinem Android-Smartphone von einem Computer, Tablet oder einem anderen Smartphone aus, wo immer du bist.<br />
 Kein Root nötig · VPN-Platz bleibt frei · Kein eigener Server nötig
 
-[Download](https://github.com/ybblab/DD-Remote/releases) · [Website](https://dd-remote.ybblab.com)
+[Download](https://github.com/M101033/jos-remote/releases) · [Website](https://M101033.github.io)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-2563EB?style=flat-square)](../../LICENSE)
 ![Host](https://img.shields.io/badge/host-Android_13%2B-22A06B?style=flat-square)
@@ -52,8 +52,8 @@ Melde Sicherheitslücken vertraulich gemäß [SECURITY.md](../../SECURITY.md).
 
 ## Erste Schritte
 
-1. Lade die Installationsdateien unter [Releases](https://github.com/ybblab/DD-Remote/releases) herunter. Installiere `Host` auf dem Smartphone (Android 13 oder neuer) und `Controller` auf dem Gerät, von dem aus du es steuerst.
-2. Folge der [Anleitung auf der Website](https://dd-remote.ybblab.com/download/), um Berechtigungen zu erteilen und die Geräte zu koppeln. Unter iOS ist eine [Installation mit eigener Signatur (Englisch)](../en/ios-install.md) erforderlich.
+1. Lade die Installationsdateien unter [Releases](https://github.com/M101033/jos-remote/releases) herunter. Installiere `Host` auf dem Smartphone (Android 13 oder neuer) und `Controller` auf dem Gerät, von dem aus du es steuerst.
+2. Folge der [Anleitung auf der Website](https://M101033.github.io/download/), um Berechtigungen zu erteilen und die Geräte zu koppeln. Unter iOS ist eine [Installation mit eigener Signatur (Englisch)](../en/ios-install.md) erforderlich.
 
 ## Aus dem Quellcode bauen
 

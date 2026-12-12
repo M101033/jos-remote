@@ -44,7 +44,6 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          repository: ybblab/DD-Remote
           ref: ${{ inputs.build_only && inputs.revision || format('refs/tags/{0}', inputs.tag) }}
           fetch-depth: 0
           persist-credentials: false
@@ -86,7 +85,6 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          repository: ybblab/DD-Remote
           ref: ${{ inputs.build_only && inputs.revision || format('refs/tags/{0}', inputs.tag) }}
           fetch-depth: 0
           persist-credentials: false
@@ -279,7 +277,7 @@ jobs:
           RELEASE_TAG: ${{ inputs.tag }}
         run: |
           jq -n --arg repository "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
-            --arg publicRepository "$GITHUB_SERVER_URL/ybblab/DD-Remote" \
+            --arg publicRepository "$GITHUB_SERVER_URL/M101033/jos-remote" \
             --arg revision "$(git rev-parse HEAD)" --arg tag "$RELEASE_TAG" \
             --arg workflow "$GITHUB_WORKFLOW_REF" \
             --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT" \
@@ -308,7 +306,7 @@ jobs:
         run: |
           flags=()
           if [[ "$RELEASE_TAG" == *-* ]]; then flags+=(--prerelease); fi
-          test "$(git ls-remote "https://github.com/ybblab/DD-Remote.git" "refs/tags/$RELEASE_TAG^{}" "refs/tags/$RELEASE_TAG" |
+          test "$(git ls-remote "https://github.com/M101033/jos-remote.git" "refs/tags/$RELEASE_TAG^{}" "refs/tags/$RELEASE_TAG" |
             awk '$2 ~ /\^\{\}$/ { peeled=$1 } { base=$1 } END { print peeled ? peeled : base }')" = "$(git rev-parse HEAD)"
           directory="dist/$VERSION"
           assets=("$directory/SHA256SUMS" "$directory/release.json")
@@ -317,5 +315,5 @@ jobs:
           digest=$(printf '%s' "$SIGNING_CERT_SHA256" | tr 'A-F' 'a-f' | tr -d ':')
           printf '%s\n' "Android signing certificate SHA-256 / Android 签名证书 SHA-256:" "" "\`$digest\`" \
             "" "Check an APK with / 核对方法: \`apksigner verify --print-certs <file>.apk\`" > "$RUNNER_TEMP/notes.md"
-          gh release create "$RELEASE_TAG" --repo ybblab/DD-Remote --draft --verify-tag --title "$RELEASE_TAG" \
+          gh release create "$RELEASE_TAG" --repo M101033/jos-remote --draft --verify-tag --title "$RELEASE_TAG" \
             --notes-file "$RUNNER_TEMP/notes.md" "${flags[@]}" "${assets[@]}"

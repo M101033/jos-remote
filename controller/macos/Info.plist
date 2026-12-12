@@ -4,7 +4,7 @@
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
 <key>CFBundleExecutable</key><string>DDRemote</string>
-<key>CFBundleIdentifier</key><string>com.ybblab.ddremote.controller</string>
+<key>CFBundleIdentifier</key><string>io.github.m101033.jos.controller</string>
 <key>CFBundleName</key><string>jos</string>
 <key>CFBundleDisplayName</key><string>jos</string>
 <key>CFBundleDevelopmentRegion</key><string>en</string>

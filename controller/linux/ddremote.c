@@ -20,7 +20,7 @@
 #define DD_VERSION ""
 #endif
 
-#define APP_ID "com.ybblab.ddremote.controller"
+#define APP_ID "io.github.m101033.jos.controller"
 #define PLAIN_W 460
 #define PLAIN_H 660
 
@@ -384,9 +384,9 @@ static gboolean allowed_external(const char *uri) {
   const char *path = g_uri_get_path(u);
   char *lower_uri = g_ascii_strdown(uri, -1);
   gboolean has_traversal = strstr(lower_uri, "/..") != NULL || strstr(lower_uri, "%2e") != NULL;
-  gboolean ok = g_strcmp0(host, "dd-remote.ybblab.com") == 0 ||
+  gboolean ok = g_strcmp0(host, "M101033.github.io") == 0 ||
                 (g_strcmp0(host, "github.com") == 0 && !has_traversal &&
-                 (g_strcmp0(path, "/ybblab/DD-Remote") == 0 || g_str_has_prefix(path, "/ybblab/DD-Remote/"))) ||
+                 (g_strcmp0(path, "/M101033/jos-remote") == 0 || g_str_has_prefix(path, "/M101033/jos-remote/"))) ||
                 g_strcmp0(host, "login.tailscale.com") == 0 || g_str_has_suffix(host, ".tailscale.com");
   g_free(lower_uri);
   g_free(host);

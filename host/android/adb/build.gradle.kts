@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.ybblab.ddremote.adb"
+    namespace = "io.github.m101033.jos.adb"
     compileSdk = 35
     defaultConfig {
         minSdk = 30
