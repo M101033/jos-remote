@@ -6,6 +6,9 @@ build/
 **/build/
 !host/android/gradle/wrapper/gradle-wrapper.jar
 
+# Local Go toolchain fetched for offline builds (not part of source)
+/toolchain/
+
 # Local configuration and signing material
 local.properties
 .env

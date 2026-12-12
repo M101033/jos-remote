@@ -1,6 +1,6 @@
 # Brand
 
-DD-Remote's mark is two half-discs ("D") of radius 27 that touch at the centre of a 120-unit tile,
+jos's mark is two half-discs ("D") of radius 27 that touch at the centre of a 120-unit tile,
 with corners rounded by exact tangent fillets. The solid D is the phone; the other is its screen
 shown somewhere else.
 
@@ -10,7 +10,7 @@ shown somewhere else.
   a misty iridescent D on the right — `logo.svg`.
 - **Controllers** (Windows, macOS, Linux, Android, iOS): sapphire tile, a frosted D on the left and a
   white D on the right — `logo-controller.svg`, `logo-macos.svg`. On Android the controller is also
-  named "DD-Remote Control" / "DD远程控制" so the two apps stay apart on one phone.
+  named "jos Control" / "极控制" so the two apps stay apart on one phone.
 - **One colour** (`mark.svg`, notification and themed icons): a solid D and an outline D. The host's
   solid D is on the left, the controller's on the right, so themed icons still differ.
 

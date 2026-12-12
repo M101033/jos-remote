@@ -50,7 +50,7 @@ private val LightColorScheme = lightColorScheme(
     onError = Neutral0,
 )
 
-/** DD-Remote has one light appearance on every platform; the system's dark mode does not change it. */
+/** jos has one light appearance on every platform; the system's dark mode does not change it. */
 @Composable
 fun RemoteTheme(content: @Composable () -> Unit) {
     val colorScheme = LightColorScheme

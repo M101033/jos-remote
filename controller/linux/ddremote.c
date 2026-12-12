@@ -28,8 +28,8 @@ typedef struct {
   const char *app_name, *pin, *missing_core, *start_core_failed;
 } Strings;
 
-static const Strings ZH = {"DD远程", "窗口置顶", "本应用缺少网络组件。", "无法启动网络组件。"};
-static const Strings EN = {"DD-Remote", "Keep on top", "This app is missing its network component.",
+static const Strings ZH = {"极", "窗口置顶", "本应用缺少网络组件。", "无法启动网络组件。"};
+static const Strings EN = {"jos", "Keep on top", "This app is missing its network component.",
                            "Could not start the network component."};
 
 static struct {
@@ -78,7 +78,7 @@ static const Strings *strings_for(const char *lang) {
   return g_ascii_strncasecmp(code, "zh", 2) == 0 ? &ZH : &EN;
 }
 
-// DD-Remote has one light appearance: the light GTK variant and the design/ui.css canvas behind the pages.
+// jos has one light appearance: the light GTK variant and the design/ui.css canvas behind the pages.
 static void use_light_appearance(void) {
   g_object_set(gtk_settings_get_default(), "gtk-application-prefer-dark-theme", FALSE, NULL);
   GdkRGBA canvas;
@@ -621,7 +621,7 @@ int main(int argc, char **argv) {
   g_set_application_name(A.s->app_name);
 
   // One window per user: a second launch brings the first one forward.
-  A.app = gtk_application_new(APP_ID, G_APPLICATION_DEFAULT_FLAGS);
+  A.app = gtk_application_new(APP_ID, G_APPLICATION_FLAGS_NONE);
   static const GActionEntry win_actions[] = {
       {"pin", act_pin, NULL, NULL, NULL, {0}},           {"phones", act_phones, NULL, NULL, NULL, {0}},
       {"settings", act_settings, NULL, NULL, NULL, {0}}, {"reload", act_reload, NULL, NULL, NULL, {0}},

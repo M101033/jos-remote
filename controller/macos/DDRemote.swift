@@ -47,29 +47,29 @@ private struct Strings {
         switch resolve(raw) {
         case "zh-CN":
             return Strings(
-                appName: "DD远程", settings: "设置…", reload: "刷新页面", switchPhone: "切换 Android 设备",
-                quit: "退出DD远程", edit: "编辑", cut: "剪切", copy: "复制", paste: "粘贴", selectAll: "全选",
+                appName: "极", settings: "设置…", reload: "刷新页面", switchPhone: "切换 Android 设备",
+                quit: "退出极", edit: "编辑", cut: "剪切", copy: "复制", paste: "粘贴", selectAll: "全选",
                 windowMenu: "窗口", minimize: "最小化", zoom: "缩放",
                 pin: "窗口置顶", unpin: "取消置顶", pinTip: "窗口置顶 (⇧⌘P)", unpinTip: "取消置顶 (⇧⌘P)",
                 ok: "确定", cancel: "取消", missingCore: "本应用缺少网络组件。", startCoreFailed: "无法启动网络组件。",
-                unlockReason: "解锁 DD远程 的远程画面",
+                unlockReason: "解锁 极 的远程画面",
                 scanCode: "扫描二维码", scanGuide: "将 Android 设备上的配对二维码对准摄像头。"
             )
         default:
             return Strings(
-                appName: "DD-Remote", settings: "Settings…", reload: "Reload", switchPhone: "Switch Android device",
-                quit: "Quit DD-Remote", edit: "Edit", cut: "Cut", copy: "Copy", paste: "Paste", selectAll: "Select All",
+                appName: "jos", settings: "Settings…", reload: "Reload", switchPhone: "Switch Android device",
+                quit: "Quit jos", edit: "Edit", cut: "Cut", copy: "Copy", paste: "Paste", selectAll: "Select All",
                 windowMenu: "Window", minimize: "Minimize", zoom: "Zoom",
                 pin: "Keep window on top", unpin: "Unpin window", pinTip: "Keep window on top (⇧⌘P)", unpinTip: "Unpin window (⇧⌘P)",
                 ok: "OK", cancel: "Cancel", missingCore: "The network component is missing from this app.", startCoreFailed: "Could not start the network component.",
-                unlockReason: "unlock the DD-Remote screen",
+                unlockReason: "unlock the jos screen",
                 scanCode: "Scan QR code", scanGuide: "Point the camera at the pairing QR code on Android."
             )
         }
     }
 }
 
-/// Matches the design/ui.css canvas (#F5F6F8) so the transparent titlebar blends seamlessly. DD-Remote has one
+/// Matches the design/ui.css canvas (#F5F6F8) so the transparent titlebar blends seamlessly. jos has one
 /// light appearance on every platform.
 private let canvasColor = NSColor(srgbRed: 0xF5 / 255.0, green: 0xF6 / 255.0, blue: 0xF8 / 255.0, alpha: 1)
 

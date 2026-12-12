@@ -12,7 +12,7 @@
     <string name="update_unsupported">Updates are unavailable in this build</string>
     <string name="update_network">Could not reach GitHub. Tap to retry.</string>
     <string name="update_invalid">Invalid release information. Tap to retry.</string>
-    <string name="update_title">DD-Remote %1$s is available</string>
+    <string name="update_title">jos %1$s is available</string>
     <string name="update_progress">Downloading %1$d%%</string>
     <string name="update_progress_retry">Downloading %1$d%% · Attempt %2$d</string>
     <string name="update_download_failed">Download failed. Check your connection and available space, then try again.</string>

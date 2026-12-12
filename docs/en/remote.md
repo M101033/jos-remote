@@ -25,14 +25,6 @@ Remote control has an explicit Home switch and displays the live session duratio
   code or enter the six-digit pairing code on the controller. With manual entry, confirm the verification
   code shown on both screens before the controller sends the one-time pairing code. Local WebRTC falls back to the same local TLS connection.
 
-### Typing
-
-The host requires Android 13 or later. Text typed on the controller reaches the phone's cursor through
-DD-Remote's own keyboard: text still being composed, such as pinyin, shows in the phone's field as it
-changes, and finished Chinese, English, emoji and pasted long text are written in order, as if typed on
-the phone. The engine switches to this keyboard when a remote session starts and switches back to the
-owner's keyboard when it ends, or as soon as the owner types on the phone's own screen.
-
 ### Tailcat (no sign-in)
 
 On Android, open Add device, select No sign-in, and create a one-time Tailcat invitation. The controller can scan
@@ -88,7 +80,7 @@ controller ── TLS WebSocket (signaling, control) ───┐
 
 ## Owner protection
 
-DD-Remote must never be usable on a phone without its owner seeing it.
+jos must never be usable on a phone without its owner seeing it.
 
 - `NotificationGate` checks, before remote starts and every 2 s while it runs, that the app may post notifications
   and that the `remote_session` (at least low importance, so it shows in the status bar), `security` and
@@ -190,7 +182,7 @@ Safari, and the Internet/STUN path.
 
 ## Tailscale inside our own apps (spike, `spike/`)
 
-Goal: users install only DD-Remote on the phone and on the controller, and sign in to Tailscale inside those
+Goal: users install only jos on the phone and on the controller, and sign in to Tailscale inside those
 apps. Nothing else to install, no VPN permission, no server to run.
 
 - **Phone**: `tsnet` (Tailscale's embeddable library) runs in user space. It joins the tailnet and forwards the
@@ -233,7 +225,7 @@ without it still work and the switch says it is not included.
 Every desktop controller is the same two parts:
 
 - `controller/core`, a Go program: it joins the tailnet in user space (no Tailscale app, no VPN), lists the
-  DD-Remote phones, opens a loopback port per phone (enforcing exact origin checks and pinning `frame-ancestors` to
+  jos phones, opens a loopback port per phone (enforcing exact origin checks and pinning `frame-ancestors` to
   the shell origin), and serves the app's own pages (`controller/core/shell`: starting, signing in, the phone list,
   preferences for language/account/about) on `127.0.0.1:47829`. Their small API asks for a key the
   window is given at start, so other programs on the computer cannot drive it.
@@ -277,7 +269,7 @@ limited to 360 px on the short side, 3840 px on the long side and 4.7 million pi
 The controller receives video and playback from allowed apps in the virtual space, and sends input. Notification
 contents stay on the Android device.
 Android security alerts for remote sessions are posted to the device owner. The owner selects which apps may be
-opened remotely. DD-Remote checks visible task ownership before forwarding pixels or applying input, and stops the
+opened remotely. jos checks visible task ownership before forwarding pixels or applying input, and stops the
 session when the owner removes an allowed app. App-to-app navigation is governed by Android.
 
 ## Sound

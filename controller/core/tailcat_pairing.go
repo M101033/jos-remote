@@ -212,7 +212,7 @@ func (ps *proxySet) saveTailcatPairing(pin string, identity key.NodePrivate, rep
 		return phone{}, errors.New("invalid pairing receipt")
 	}
 	p := phone{
-		Name: "DD-Remote", IP: accountlessID(pin).String(), Route: "accountless", Online: true,
+		Name: "jos", IP: accountlessID(pin).String(), Route: "accountless", Online: true,
 		DisplayName: strings.TrimSpace(reply.PhoneName), Model: strings.TrimSpace(reply.PhoneModel),
 	}
 	if err := ps.accountless.put(p.IP, accountlessPeer{Phone: p, Addr: address, Key: identity}); err != nil {

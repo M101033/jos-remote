@@ -49,11 +49,8 @@ internal class RtcLink(
     private val frameIds = AtomicInteger()
     @Volatile private var awaitingKey = true
     private val lastReady = AtomicBoolean(false)
-    private val signalingLock = Any()
-    private val pendingRemoteIce = ArrayList<IceCandidate>()
-    private val pendingLocalIce = ArrayList<IceCandidate>()
-    private var remoteSet = false // Guarded by signalingLock.
-    private var answerSent = false // Guarded by signalingLock.
+    private val pendingIce = ArrayList<IceCandidate>()
+    private var remoteSet = false // Guarded by pendingIce.
 
     private val peer: PeerConnection = factory.createPeerConnection(
         PeerConnection.RTCConfiguration(
@@ -77,10 +74,10 @@ internal class RtcLink(
             override fun onIceConnectionReceivingChange(receiving: Boolean) {}
             override fun onIceGatheringChange(state: PeerConnection.IceGatheringState) {}
             override fun onIceCandidate(candidate: IceCandidate) {
-                synchronized(signalingLock) {
-                    if (answerSent) signalIce(candidate)
-                    else if (pendingLocalIce.size < MAX_PENDING_ICE) pendingLocalIce.add(candidate)
-                }
+                signal(
+                    JSONObject().put("type", "rtc_ice").put("candidate", candidate.sdp)
+                        .put("sdpMid", candidate.sdpMid).put("sdpMLineIndex", candidate.sdpMLineIndex),
+                )
             }
             override fun onIceCandidatesRemoved(candidates: Array<out IceCandidate>) {}
             override fun onAddStream(stream: MediaStream) {}
@@ -162,18 +159,12 @@ internal class RtcLink(
 
     fun handleOffer(sdp: String) {
         if (closed.get()) return
-        synchronized(signalingLock) {
-            remoteSet = false
-            answerSent = false
-            pendingRemoteIce.clear()
-            pendingLocalIce.clear()
-        }
         peer.setRemoteDescription(object : SimpleSdp() {
             override fun onSetSuccess() {
                 if (closed.get()) return
-                val queued = synchronized(signalingLock) {
+                val queued = synchronized(pendingIce) {
                     remoteSet = true
-                    pendingRemoteIce.toList().also { pendingRemoteIce.clear() }
+                    pendingIce.toList().also { pendingIce.clear() }
                 }
                 queued.forEach(::applyIce)
                 peer.createAnswer(object : SimpleSdp() {
@@ -181,15 +172,7 @@ internal class RtcLink(
                         if (closed.get()) return
                         peer.setLocalDescription(object : SimpleSdp() {
                             override fun onSetSuccess() {
-                                if (closed.get()) return
-                                synchronized(signalingLock) {
-                                    // Gathering may have started before this callback. The controller needs
-                                    // the answer before candidates belonging to its new remote description.
-                                    signal(JSONObject().put("type", "rtc_answer").put("sdp", description.description))
-                                    answerSent = true
-                                    pendingLocalIce.forEach(::signalIce)
-                                    pendingLocalIce.clear()
-                                }
+                                signal(JSONObject().put("type", "rtc_answer").put("sdp", description.description))
                             }
                         }, description)
                     }
@@ -202,18 +185,13 @@ internal class RtcLink(
         val candidate = IceCandidate(
             message.optString("sdpMid"), message.optInt("sdpMLineIndex"), message.optString("candidate"),
         )
-        synchronized(signalingLock) {
+        synchronized(pendingIce) {
             if (!remoteSet) {
-                if (pendingRemoteIce.size < MAX_PENDING_ICE) pendingRemoteIce.add(candidate)
+                if (pendingIce.size < MAX_PENDING_ICE) pendingIce.add(candidate)
                 return
             }
         }
         applyIce(candidate)
-    }
-
-    private fun signalIce(candidate: IceCandidate) {
-        signal(JSONObject().put("type", "rtc_ice").put("candidate", candidate.sdp)
-            .put("sdpMid", candidate.sdpMid).put("sdpMLineIndex", candidate.sdpMLineIndex))
     }
 
     private fun applyIce(candidate: IceCandidate) {

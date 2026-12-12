@@ -13,7 +13,7 @@ import android.provider.Settings
 
 /**
  * Remote control runs only while the phone's owner can see it. Before remote starts, and every few seconds while it
- * runs, this checks that DD-Remote may post notifications and that none of the channels the owner relies on is
+ * runs, this checks that jos may post notifications and that none of the channels the owner relies on is
  * turned off: the always-on session notification (which must also show in the status bar), security alerts, and
  * camera, microphone and location use. Turning any of them off stops remote, so nobody can run it on this phone
  * without the phone showing it.

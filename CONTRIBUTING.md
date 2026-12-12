@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 ybblab -->
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# Contributing to DD-Remote
+# Contributing to jos
 
 Thank you for helping. Issues and pull requests are welcome in English or Chinese.
 
@@ -55,7 +55,7 @@ feed follows stable releases. Increase the Android version code in both apps for
 ## Rules of the road
 
 - User-facing text is localized: `values/` English and `values-zh/` full Chinese on Android; the web pages keep
-  English and Chinese side by side in their scripts. Write the product name as "DD-Remote" and "DD远程".
+  English and Chinese side by side in their scripts. Write the product name as "jos" and "极".
 - No hard-coded behaviour for particular phones, makers or package names.
 - No compatibility shims or parallel old and new code paths; replace the old one and update its callers and tests.
 - Changing the engine's AIDL or command protocol bumps `PROTOCOL_VERSION` in both `EngineMain` and `EngineBridge`.

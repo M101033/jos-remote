@@ -254,8 +254,6 @@ class RemoteService : Service() {
                     }
                 }
             },
-            onInputDenied = { operation, interactive -> app.inputDiagnostics.recordDenial(operation, interactive) },
-            onInputAccepted = { app.inputDiagnostics.clear() },
         )
         try {
             replacement.start()

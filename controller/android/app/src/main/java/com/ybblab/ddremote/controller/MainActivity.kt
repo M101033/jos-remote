@@ -506,7 +506,7 @@ class MainActivity : AppCompatActivity() {
             }
             "open_update" -> openUpdate(m.optString("name"), m.optString("version"))
             "copy" -> m.optString("text").takeIf { it.isNotEmpty() && it.length <= 8192 }?.let {
-                getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("DD-Remote", it))
+                getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("jos", it))
             }
         }
     }
@@ -556,7 +556,7 @@ class MainActivity : AppCompatActivity() {
         runCatching { prompt.authenticate(info) }.onFailure { answer(false) }
     }
 
-    // ---- appearance: DD-Remote has one light appearance. The pages draw themselves; the window matches their
+    // ---- appearance: jos has one light appearance. The pages draw themselves; the window matches their
     // canvas (design/ui.css) and the system bars show dark icons over it.
 
     private fun useLightAppearance() {

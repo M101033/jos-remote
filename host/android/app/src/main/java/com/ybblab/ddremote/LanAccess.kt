@@ -12,10 +12,8 @@ import android.net.NetworkCapabilities
 import android.net.NetworkRequest
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
-import android.os.Build
 import android.os.Handler
 import android.os.Looper
-import android.os.ext.SdkExtensions
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.net.Inet4Address
@@ -97,20 +95,13 @@ internal class LanAccess(private val context: Context) {
                 override fun onServiceUnregistered(service: NsdServiceInfo) {}
                 override fun onUnregistrationFailed(service: NsdServiceInfo, errorCode: Int) {}
             }
-            // Registering on one network needs Android 14, or Android 13 with SDK extension 3.
-            val scoped = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE ||
-                SdkExtensions.getExtensionVersion(Build.VERSION_CODES.TIRAMISU) >= 3
             val service = NsdServiceInfo().apply {
-                serviceName = "DD-Remote " + UUID.randomUUID().toString().take(6)
+                serviceName = "jos " + UUID.randomUUID().toString().take(6)
                 serviceType = "_ddremote._tcp."
-                if (scoped) setNetwork(network)
+                setNetwork(network)
                 port = RemoteHttpServer.PORT
             }
-            val registered = runCatching {
-                if (scoped) nsd.registerService(service, NsdManager.PROTOCOL_DNS_SD, context.mainExecutor, listener)
-                else nsd.registerService(service, NsdManager.PROTOCOL_DNS_SD, listener)
-            }.isSuccess
-            if (registered) {
+            if (runCatching { nsd.registerService(service, NsdManager.PROTOCOL_DNS_SD, context.mainExecutor, listener) }.isSuccess) {
                 registration = listener
             }
         }

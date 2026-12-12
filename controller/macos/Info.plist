@@ -5,8 +5,8 @@
     <string>AppIcon</string>
 <key>CFBundleExecutable</key><string>DDRemote</string>
 <key>CFBundleIdentifier</key><string>com.ybblab.ddremote.controller</string>
-<key>CFBundleName</key><string>DD-Remote</string>
-<key>CFBundleDisplayName</key><string>DD-Remote</string>
+<key>CFBundleName</key><string>jos</string>
+<key>CFBundleDisplayName</key><string>jos</string>
 <key>CFBundleDevelopmentRegion</key><string>en</string>
 <key>LSHasLocalizedDisplayName</key><true/>
 <key>CFBundlePackageType</key><string>APPL</string>

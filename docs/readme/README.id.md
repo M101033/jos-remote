@@ -3,9 +3,9 @@
 
 <div align="center">
 
-<img src="../../design/logo-mark.svg" alt="DD-Remote" width="84" />
+<img src="../../design/logo-mark.svg" alt="jos" width="84" />
 
-# DD-Remote
+# jos
 
 Gunakan aplikasi di ponsel Android Anda dari komputer, tablet, atau ponsel lain, kapan saja dan di mana saja.<br />
 Tanpa root · Slot VPN tetap tersedia · Tanpa menyiapkan server
@@ -30,7 +30,7 @@ Tanpa root · Slot VPN tetap tersedia · Tanpa menyiapkan server
 - **Tanpa root.** Pilih salah satu dari proses debug nirkabel, debug jaringan, Shizuku, atau root.
 - **Hanya aplikasi yang Anda izinkan.** Aplikasi yang tidak dipilih tidak ditayangkan dan tidak menerima input jarak jauh.
 - **Koneksi langsung jika tersedia.** Hubungkan secara langsung di jaringan Wi-Fi yang sama atau antarperangkat melalui internet dengan WebRTC. Jika koneksi langsung gagal, aplikasi menggunakan relai terenkripsi.
-- **Tanpa menyiapkan server.** Tailscale sudah terintegrasi. Anda tidak perlu memasangnya secara terpisah, slot VPN tetap tersedia, dan akun DD-Remote tidak diperlukan.
+- **Tanpa menyiapkan server.** Tailscale sudah terintegrasi. Anda tidak perlu memasangnya secara terpisah, slot VPN tetap tersedia, dan akun jos tidak diperlukan.
 - **Satu antarmuka untuk lima platform.** Pengontrol menggunakan antarmuka yang sama di macOS, Windows, Linux, Android, dan iOS.
 
 ## Cara kerja

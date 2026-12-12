@@ -3,9 +3,9 @@
 
 <div align="center">
 
-<img src="design/logo-mark.svg" alt="DD远程" width="84" />
+<img src="design/logo-mark.svg" alt="极" width="84" />
 
-# DD远程
+# 极
 
 
 随时随地，在电脑、平板或另一部手机上使用 Android 手机里的应用。<br />
@@ -31,7 +31,7 @@
 - **免 Root**：无线调试、网络调试、Shizuku、Root 任选其一
 - **只开允许的应用**：未勾选的应用不传画面，也不接受点击
 - **就近直连**：同一 Wi‑Fi 局域网直连，跨网 WebRTC 点对点，加密中转兜底
-- **零服务器**：内置 Tailscale，无需另装、不占 VPN，也没有 DD远程账号
+- **零服务器**：内置 Tailscale，无需另装、不占 VPN，也没有 极账号
 - **五端一致**：macOS、Windows、Linux、Android、iOS 共用一套界面
 
 ## 工作原理

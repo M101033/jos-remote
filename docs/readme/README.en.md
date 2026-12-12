@@ -3,9 +3,9 @@
 
 <div align="center">
 
-<img src="../../design/logo-mark.svg" alt="DD-Remote" width="84" />
+<img src="../../design/logo-mark.svg" alt="jos" width="84" />
 
-# DD-Remote
+# jos
 
 Use the apps on your Android phone from a computer, tablet, or another phone, wherever you are.<br />
 No root required · Leaves your VPN slot free · No server to set up
@@ -30,7 +30,7 @@ No root required · Leaves your VPN slot free · No server to set up
 - **No root required.** Choose wireless debugging, network debugging, Shizuku, or root.
 - **Only the apps you allow.** Apps you leave unselected are neither streamed nor available for remote input.
 - **Direct connections when available.** Connect over the same Wi-Fi network or peer to peer over the internet with WebRTC, with an encrypted relay as a fallback.
-- **No server to set up.** Tailscale is built in, so there’s no separate app to install. Your VPN slot stays free, and you don’t need a DD-Remote account.
+- **No server to set up.** Tailscale is built in, so there’s no separate app to install. Your VPN slot stays free, and you don’t need a jos account.
 - **One interface across five platforms.** The Controller uses the same interface on macOS, Windows, Linux, Android, and iOS.
 
 ## How it works

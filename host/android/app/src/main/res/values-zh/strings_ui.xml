@@ -13,7 +13,7 @@
 
     <!-- 欢迎 -->
     <string name="ui_welcome_title">在其他设备上使用手机</string>
-    <string name="ui_welcome_body">用电脑、平板或另一台手机连接 DD远程。</string>
+    <string name="ui_welcome_body">用电脑、平板或另一台手机连接 极。</string>
     <string name="ui_platform_mac">Mac</string>
     <string name="ui_platform_windows">Windows</string>
     <string name="ui_platform_linux">Linux</string>
@@ -29,7 +29,7 @@
 
     <!-- 第 1 步：授权方式 -->
     <string name="ui_access_step_title">授权这台手机</string>
-    <string name="ui_access_step_desc">允许 DD远程 创建独立屏幕。</string>
+    <string name="ui_access_step_desc">允许 极 创建独立屏幕。</string>
     <string name="ui_access_method_group">选择授权方式</string>
     <string name="ui_access_others">我有 Shizuku、Root 或 ADB</string>
     <string name="ui_access_others_desc">授权步骤和重启后的恢复方式不同。</string>
@@ -45,19 +45,12 @@
     <string name="ui_battery_desc">允许锁屏后持续保持远程在线</string>
     <string name="ui_battery_ok">不受限制</string>
     <string name="ui_battery_restricted">可能被暂停</string>
-    <string name="ui_battery_footer">如果锁屏后容易断连，请在系统电池设置中将 DD远程 设为“不受限制”。</string>
+    <string name="ui_battery_footer">如果锁屏后容易断连，请在系统电池设置中将 极 设为“不受限制”。</string>
 
     <!-- 第 2 步：远程访问 / Tailscale -->
     <string name="ui_remote_step_title">选择连接方式</string>
     <string name="ui_tailnet_off">未登录</string>
     <string name="ui_tailnet_needs_login">等待登录</string>
-    <string name="ui_tailnet_needs_approval">等待管理员审批</string>
-    <string name="ui_tailnet_approval_note">请让 Tailscale 网络管理员审批这台 Android 设备。审批通过后会自动上线。</string>
-    <string name="ui_tailnet_reconnecting">正在重连</string>
-    <string name="ui_tailnet_reconnecting_note">已登录 Tailscale，但当前暂时连不上 Tailscale 服务器。请检查网络或代理设置。</string>
-    <string name="ui_tailnet_tagged">设备已打标签</string>
-    <string name="ui_tailnet_tagged_note">这台 Android 设备在 Tailscale 中带有标签（Tag）。DD远程 仅允许同一用户的个人设备互通，请移除标签或换用个人账号重新登录。</string>
-    <string name="ui_tailnet_remote_off_note">已登录 Tailscale，但首页「远程控制」尚未开启。请先开启远程控制，其他设备才能连接。</string>
     <string name="ui_tailnet_signed_in">已登录</string>
     <string name="ui_tailnet_open_browser">在本机浏览器打开</string>
     <string name="ui_tailnet_qr">用另一台设备扫码</string>
@@ -83,7 +76,7 @@
     <string name="ui_apps_none">尚未选择</string>
     <string name="ui_apps_all_count">全部应用</string>
     <string name="ui_ready_on_other">在控制设备上</string>
-    <string name="ui_ready_how1">打开 DD远程，选择添加设备。</string>
+    <string name="ui_ready_how1">打开 极，选择添加设备。</string>
     <string name="ui_ready_how2">按所选方式配对，并核对安全校验码。</string>
     <string name="ui_ready_how3">输入访问密码，开始使用。</string>
     <string name="ui_open_access">去设置</string>
@@ -98,7 +91,7 @@
     <string name="ui_devices_note">移除后，需要新的配对码才能再连接。</string>
     <string name="ui_add_device">添加设备</string>
     <string name="ui_last_seen">上次连接 %1$s</string>
-    <string name="ui_client_app">DD远程 应用</string>
+    <string name="ui_client_app">极 应用</string>
     <string name="ui_route_lan">同一 Wi‑Fi</string>
     <string name="ui_route_p2p">互联网直连</string>
     <string name="ui_route_tailnet">经 Tailscale</string>
@@ -146,9 +139,7 @@
     <string name="ui_network_error_short">异常</string>
     <string name="ui_network_tailnet_footer">两端登录同一个 Tailscale 账号，即可跨网连接。</string>
     <string name="ui_group_addresses">本机网络信息</string>
-    <string name="ui_network_name_hint">其他设备在 DD远程 中看到的名称</string>
-    <string name="ui_network_tailnet_account">Tailscale 账号与网络</string>
-    <string name="ui_network_tailnet_account_hint">请核对控制端显示的是否为同一个账号与网络</string>
+    <string name="ui_network_name_hint">其他设备在 极 中看到的名称</string>
     <string name="ui_network_tailnet_ip">Tailscale 内网地址</string>
     <string name="ui_network_tailnet_ip_hint">供 Tailscale 网络内获准的设备连接</string>
     <string name="ui_follow_system">跟随系统</string>
@@ -203,7 +194,7 @@
 
     <!-- 帮助 -->
     <string name="ui_help_title">帮助与排查</string>
-    <string name="ui_help_intro">DD远程 帮你逐项检查了一遍：</string>
+    <string name="ui_help_intro">极 帮你逐项检查了一遍：</string>
     <string name="ui_check_access_ok">授权正常</string>
     <string name="ui_check_access_bad">需要重新授权</string>
     <string name="ui_check_access_why">创建独立屏幕前需要系统授权。如果重启后授权失效，请检查所选方式。</string>
@@ -216,22 +207,11 @@
     <string name="ui_check_tailnet_ok">跨网方式已就绪</string>
     <string name="ui_check_tailnet_bad">跨网方式未就绪</string>
     <string name="ui_check_tailnet_why">跨网可用 Tailscale 或 Tailcat。只在同一 Wi‑Fi 使用时，可选局域网连接。</string>
-    <string name="ui_check_input_bad">远程输入曾被系统拒绝</string>
-    <string name="ui_check_input_why">请检查「开发者选项」里的模拟输入/安全调试开关（或关闭权限监控），再重启无线调试或 Shizuku。</string>
-    <string name="ui_access_input_denied_title">Android 系统拒绝了远程输入</string>
-    <string name="ui_access_input_denied_meta">最近一次拒绝：%1$s · %2$s</string>
-    <string name="ui_access_input_screen_on">当时实体屏幕亮屏</string>
-    <string name="ui_access_input_screen_off">当时实体屏幕息屏</string>
-    <string name="ui_access_input_denied_desc">请打开「开发者选项」，开启允许模拟输入的开关（如「USB 调试（安全设置）」「禁止权限监控」或「USB 模拟点击」），再重启无线调试或 Shizuku。</string>
-    <string name="ui_open_developer_options">打开开发者选项</string>
-    <string name="ui_access_input_hint">如果控制端能看到画面，但点击或滑动被系统拒绝，请在「开发者选项」开启允许模拟输入的开关（如「USB 调试（安全设置）」「禁止权限监控」或「USB 模拟点击」），再重启无线调试或 Shizuku。</string>
     <string name="ui_faq">常见问题</string>
     <string name="ui_faq_not_found_q">别的设备上看不到这台 Android 设备</string>
-    <string name="ui_faq_not_found_a">先确认首页已开启远程控制。同一 Wi‑Fi 下请开启局域网连接。跨网时可生成 Tailcat 邀请，或在「连接方式」核对两端显示相同的 Tailscale 账号与网络且处于在线状态。</string>
-    <string name="ui_faq_input_denied_q">能看到画面，但无法点击或提示系统拒绝远程输入</string>
-    <string name="ui_faq_input_denied_a">请在「开发者选项」开启允许模拟输入的开关（如「USB 调试（安全设置）」「禁止权限监控」或「USB 模拟点击」），再重启无线调试或 Shizuku。若仅在完全息屏后无法操作，请同时将 DD远程 电池用量设为「不受限制」。</string>
+    <string name="ui_faq_not_found_a">先确认首页已开启远程控制。同一 Wi‑Fi 下请开启局域网连接。跨网时可生成 Tailcat 邀请，或在两端登录同一个 Tailscale 账号。</string>
     <string name="ui_faq_reboot_q">Android 设备重启后连不上了</string>
-    <string name="ui_faq_reboot_a">打开 DD远程，按提示检查授权和连接方式。使用 Root 时，如果重启前远程控制已开启且授权仍有效，应用会尝试自动恢复。</string>
+    <string name="ui_faq_reboot_a">打开 极，按提示检查授权和连接方式。使用 Root 时，如果重启前远程控制已开启且授权仍有效，应用会尝试自动恢复。</string>
     <string name="ui_faq_slow_q">画面卡顿或模糊</string>
     <string name="ui_faq_slow_a">可以试试同一 Wi‑Fi 下的局域网连接。跨网画面卡顿时，可在控制端调低画质。</string>
     <string name="ui_faq_app_q">某个应用打不开或黑屏</string>
@@ -251,9 +231,9 @@
     <string name="ui_pair_where_notification">通知栏</string>
     <string name="ui_pair_where_split">分屏</string>
     <string name="ui_pair_where_tile">快捷设置</string>
-    <string name="ui_pair_where_notification_how">弹窗出现后下拉通知栏，在 DD远程 的通知里输入。</string>
-    <string name="ui_pair_where_split_how">把 DD远程 和设置分屏放在一起，在 DD远程 里输入。</string>
-    <string name="ui_pair_where_tile_how">把“DD远程配对”加到快捷设置，在那里输入。</string>
+    <string name="ui_pair_where_notification_how">弹窗出现后下拉通知栏，在 极 的通知里输入。</string>
+    <string name="ui_pair_where_split_how">把 极 和设置分屏放在一起，在 极 里输入。</string>
+    <string name="ui_pair_where_tile_how">把“极配对”加到快捷设置，在那里输入。</string>
     <string name="ui_pair_where_open">去设置</string>
     <string name="virtual_home_search">搜索应用</string>
     <string name="virtual_home_no_match">没有匹配的应用</string>
@@ -271,7 +251,7 @@
     <string name="ui_password_rule_remove">连续输错 5 次</string>
     <string name="ui_password_rule_remove_desc">那台设备会被移除，要用这台 Android 设备上的新配对码重新配对。</string>
     <string name="ui_password_rule_alert">每输错一次</string>
-    <string name="ui_password_rule_alert_desc">DD远程 会写入连接记录并发送安全提醒。</string>
+    <string name="ui_password_rule_alert_desc">极 会写入连接记录并发送安全提醒。</string>
     <string name="ui_password_forgot">忘记密码时，可在此通过锁屏凭据或生物识别验证后更改。</string>
     <string name="ui_password_new_title">设置访问密码</string>
     <string name="ui_password_change_title">输入新的访问密码</string>
@@ -287,10 +267,8 @@
     <string name="ui_password_on_toast">访问密码已设置</string>
     <string name="ui_password_changed_toast">密码已更改</string>
     <string name="ui_password_save_failed">无法保存密码，请重试。</string>
-    <string name="ui_password_verifying_hint">正在等待系统验证身份。如果没有弹出验证框，可改用屏幕锁验证。</string>
-    <string name="ui_password_use_screen_lock">改用屏幕锁验证</string>
     <string name="ui_password_screen_lock">请先设置系统锁屏</string>
-    <string name="ui_password_screen_lock_desc">请先在这台 Android 设备上设置锁屏。DD远程 需要在设置或更改访问密码前验证你的身份。</string>
+    <string name="ui_password_screen_lock_desc">请先在这台 Android 设备上设置锁屏。极 需要在设置或更改访问密码前验证你的身份。</string>
     <string name="ui_open_settings">打开 Android 设置</string>
     <string name="ui_owner_check">验证是你本人</string>
     <string name="ui_password_on_home">需要访问密码</string>
@@ -328,16 +306,16 @@
     <string name="ui_about_source">开源代码</string>
     <string name="ui_privacy_policy">隐私政策</string>
     <string name="ui_licenses">开源许可</string>
-    <string name="ui_licenses_note">DD远程 以 Apache-2.0 许可发布，这里是它和其中用到的开源组件的许可证原文。</string>
-    <string name="ui_privacy_intro">DD远程 让你自己的其他设备使用这台 Android 设备。下面说明它会保存什么、数据去哪里、谁能看到。</string>
+    <string name="ui_licenses_note">极 以 Apache-2.0 许可发布，这里是它和其中用到的开源组件的许可证原文。</string>
+    <string name="ui_privacy_intro">极 让你自己的其他设备使用这台 Android 设备。下面说明它会保存什么、数据去哪里、谁能看到。</string>
     <string name="ui_privacy_s1_title">账号与数据收集</string>
-    <string name="ui_privacy_s1">局域网和 Tailcat 无需账号。使用 Tailscale 时，设备通过你的 Tailscale 网络互相找到。DD远程 不收集你的画面、操作或个人信息。</string>
+    <string name="ui_privacy_s1">局域网和 Tailcat 无需账号。使用 Tailscale 时，设备通过你的 Tailscale 网络互相找到。极 不收集你的画面、操作或个人信息。</string>
     <string name="ui_privacy_s2_title">画面和操作只在你的设备之间</string>
     <string name="ui_privacy_s2">画面和操作在 Android 设备与已配对的控制端之间端到端加密传输。</string>
     <string name="ui_privacy_s3_title">会用到的外部服务</string>
-    <string name="ui_privacy_s3">Tailscale 用于让设备互相找到，会处理设备的网络地址。DD远程 已关闭 Tailscale 日志上传。建立直连时，会向公共 STUN 服务器（哔哩哔哩、Cloudflare、Google）查询本机的公网地址，它们看不到画面和操作。应用会从 GitHub 读取发行信息和下载更新包。你可以在「关于」关闭自动检查。</string>
+    <string name="ui_privacy_s3">Tailscale 用于让设备互相找到，会处理设备的网络地址。极 已关闭 Tailscale 日志上传。建立直连时，会向公共 STUN 服务器（哔哩哔哩、Cloudflare、Google）查询本机的公网地址，它们看不到画面和操作。应用会从 GitHub 读取发行信息和下载更新包。你可以在「关于」关闭自动检查。</string>
     <string name="ui_privacy_s4_title">存在这台 Android 设备上的内容</string>
-    <string name="ui_privacy_s4">配对设备、连接记录和无线调试密钥保存在本机。访问密码的校验值保存在 Android 凭据加密存储中，由 Android Keystore 密钥保护。DD远程 不保存密码原文，也不备份这些数据。</string>
+    <string name="ui_privacy_s4">配对设备、连接记录和无线调试密钥保存在本机。访问密码的校验值保存在 Android 凭据加密存储中，由 Android Keystore 密钥保护。极 不保存密码原文，也不备份这些数据。</string>
     <string name="ui_privacy_s5_title">用到的权限</string>
     <string name="ui_privacy_s5">网络：让你的设备连上 Android 设备。通知：远程控制开启期间必须允许，用来显示远程控制状态、安全提醒，以及虚拟屏幕上每次使用相机、麦克风或位置信息；关闭通知会停止远程控制。应用活动：只用来发现上述使用，从不读取应用录下的内容。生物识别：更改访问密码前确认是你本人。开机启动：使用 Root 时，Android 设备重启后恢复远程控制。Shell 身份只用来创建虚拟屏幕、编码画面和传递操作。安装应用：让 Android 在安装下载好的更新包前征求你的确认。</string>
 
@@ -353,7 +331,7 @@
     <string name="ui_pair_verify_title">需要验证机主身份</string>
     <string name="ui_pair_verify_desc">使用这台 Android 设备的锁屏密码或生物识别，验证后可显示配对邀请。</string>
     <string name="ui_pair_verify_action">验证身份</string>
-    <string name="ui_pair_screen_lock_desc">请先设置锁屏，让 DD远程 在显示配对邀请前验证你的身份。</string>
+    <string name="ui_pair_screen_lock_desc">请先设置锁屏，让 极 在显示配对邀请前验证你的身份。</string>
     <string name="ui_key_verify_code">安全校验码</string>
     <string name="ui_key_verify_hint">配对前请确认控制端界面显示的校验码与此一致，防止连接被劫持。</string>
     <string name="ui_network_exposure_label">局域网远程端口</string>
@@ -428,38 +406,23 @@
     </plurals>
     <string name="lan_title">局域网连接</string>
     <string name="lan_scope">用于在当前 Wi‑Fi 配对和直连，离开该网络后关闭。</string>
-    <string name="ui_pair_tailcat_title">使用 Tailcat 免登录</string>
-    <string name="ui_pair_account_title">使用 Tailscale 账号登录</string>
-    <string name="ui_pair_tailcat_desc">通过一次性邀请跨网配对。</string>
+    <string name="ui_pair_tailcat_desc">通过 Tailcat 跨网配对和连接。</string>
     <string name="ui_pair_account_desc">通过两端的同一 Tailscale 账号配对。</string>
-    <string name="ui_pair_account_sign_in_here">在这里登录后，在控制端的 DD远程 使用同一账号。</string>
-    <string name="ui_pair_account_sign_in_action">登录 Tailscale</string>
-    <string name="ui_pair_account_controller_hint">在控制端的 DD远程 登录同一 Tailscale 账号，然后选择这台设备。首次远程控制时需要配对。</string>
-    <string name="ui_pair_account_create_code">生成配对码</string>
-    <string name="ui_pair_account_browser_failed">无法打开浏览器。请重试，或在「连接方式」中选择其他登录方式。</string>
+    <string name="ui_pair_account_sign_in">请先在这台 Android 设备的连接设置中登录 Tailscale。</string>
     <string name="ui_pair_tailcat_wait">开启 Tailcat 后，请等待它就绪。</string>
-    <string name="ui_pair_tailcat_invite_title">邀请控制端</string>
     <string name="ui_pair_tailcat_invite_help">生成邀请后，可以扫码或复制邀请码。邀请 3 分钟后失效。</string>
     <string name="ui_pair_tailcat_create">生成一次性邀请</string>
     <string name="ui_pair_tailcat_preparing">正在生成邀请…</string>
     <string name="ui_pair_tailcat_failed">暂时无法生成邀请，请重试。</string>
-    <string name="ui_pair_tailcat_expired">邀请已过期。请生成新邀请，再在控制端重新配对。</string>
     <string name="ui_pair_tailcat_copy">复制邀请码</string>
     <string name="ui_pair_tailcat_code">邀请码</string>
-    <string name="ui_pair_tailcat_code_help">复制完整邀请码，然后在控制端粘贴。</string>
-    <string name="ui_pair_tailcat_qr_help">在控制端选择「扫描二维码」，然后扫描上方的二维码。</string>
-    <string name="ui_pair_tailcat_wait_request">正在等待控制端发起配对</string>
-    <string name="ui_pair_tailcat_cancel">取消配对</string>
-    <string name="ui_pair_tailcat_cancel_title">结束这次配对？</string>
-    <string name="ui_pair_tailcat_cancel_help">邀请将立即失效。再次配对需要生成新邀请。</string>
-    <string name="ui_pair_tailcat_cancel_confirm">结束配对</string>
+    <string name="ui_pair_tailcat_code_help">把完整邀请码粘贴到控制端。邀请 3 分钟后失效。</string>
+    <string name="ui_pair_tailcat_qr_help">用控制端扫描这个二维码。邀请 3 分钟后失效。</string>
+    <string name="ui_pair_tailcat_cancel">取消邀请</string>
     <string name="ui_pair_tailcat_controller">申请配对的控制端</string>
-    <string name="ui_pair_tailcat_verify_title">核对配对校验码</string>
-    <string name="ui_pair_tailcat_verify_code">配对校验码</string>
     <string name="ui_pair_tailcat_verify">核对控制端上的校验码。一致时才允许配对。</string>
     <string name="ui_pair_tailcat_approve">一致，允许配对</string>
-    <string name="ui_pair_tailcat_approved_title">已允许配对</string>
-    <string name="ui_pair_tailcat_approved">正在等待控制端完成配对</string>
+    <string name="ui_pair_tailcat_approved">已允许，等待控制端完成配对。</string>
     <string name="ui_pair_tailcat_complete">控制端已配对</string>
     <string name="ui_pair_lan_desc">两台设备连着同一 Wi‑Fi 时使用。</string>
     <string name="ui_pair_show_qr">二维码</string>
@@ -469,7 +432,7 @@
     <string name="ui_lan_pair_hint">添加附近的设备时，需要开启局域网连接。</string>
     <string name="ui_lan_pair_network">暂时无法开启局域网连接。请让这台 Android 设备连上 Wi‑Fi 后再试。</string>
     <string name="ui_lan_pair_enable">开启局域网连接</string>
-    <string name="ui_onboarding_brand">DD远程</string>
+    <string name="ui_onboarding_brand">极</string>
     <string name="ui_setup_access_other">其他授权方式</string>
     <string name="ui_setup_access_other_desc">网络调试、Shizuku、Root</string>
     <string name="ui_setup_wireless_hint">通知栏、磁贴或分屏</string>
@@ -480,15 +443,15 @@
     <string name="ui_setup_pair_choose">选择配对方式</string>
     <string name="ui_setup_pair_notification">通知栏配对</string>
     <string name="ui_setup_pair_notification_desc">从配对通知直接输入</string>
-    <string name="ui_setup_pair_notification_permission">允许 DD远程 发送通知。</string>
+    <string name="ui_setup_pair_notification_permission">允许 极 发送通知。</string>
     <string name="ui_setup_pair_open_code">在「无线调试」中点「使用配对码配对设备」，保持弹窗打开。</string>
-    <string name="ui_setup_pair_notification_input">下拉通知栏，在 DD远程 的配对通知中输入配对码。</string>
+    <string name="ui_setup_pair_notification_input">下拉通知栏，在 极 的配对通知中输入配对码。</string>
     <string name="ui_setup_pair_tile">磁贴配对</string>
     <string name="ui_setup_pair_split">分屏配对</string>
-    <string name="ui_setup_pair_split_desc">让 DD远程 与系统设置同屏，也可使用小窗。</string>
-    <string name="ui_setup_split_place">在最近任务中，让 DD远程 和系统设置同屏显示。</string>
-    <string name="ui_setup_split_input">在 DD远程 的输入框中输入 6 位配对码。</string>
-    <string name="ui_setup_tile_place">编辑快捷设置，添加 DD远程 的配对磁贴。</string>
+    <string name="ui_setup_pair_split_desc">让 极 与系统设置同屏，也可使用小窗。</string>
+    <string name="ui_setup_split_place">在最近任务中，让 极 和系统设置同屏显示。</string>
+    <string name="ui_setup_split_input">在 极 的输入框中输入 6 位配对码。</string>
+    <string name="ui_setup_tile_place">编辑快捷设置，添加 极 的配对磁贴。</string>
     <string name="ui_setup_tile_input">下拉快捷设置，点配对磁贴，在弹出的输入框里输入配对码。</string>
     <string name="ui_setup_connection_desc">选一种方式，之后可在设置里调整。</string>
     <string name="ui_setup_connection_on">已开启</string>
@@ -508,10 +471,12 @@
     <string name="ui_setup_password_save">保存并继续</string>
     <string name="ui_setup_password_owner">保存时需验证机主身份。</string>
     <string name="ui_setup_password_protection">连续 5 次输错后需要重新配对。</string>
-    <string name="ui_setup_notification_preview">DD远程正在运行</string>
+    <string name="ui_setup_notification_preview">极正在运行</string>
     <string name="ui_setup_optional">可选设置</string>
     <string name="ui_setup_apps_desc">选择可远程打开的应用。</string>
-    <string name="ui_setup_access_already_running">跳过，DD远程 已在运行</string>
+    <string name="ui_setup_keyboard_name">极键盘</string>
+    <string name="ui_setup_keyboard_desc">用于输入中文或表情。</string>
+    <string name="ui_setup_access_already_running">跳过，极 已在运行</string>
     <string name="ui_settings_lan_label">局域网</string>
     <string name="ui_settings_tailscale_label">Tailscale</string>
     <string name="ui_setup_wireless_developer">在「关于手机」连点「版本号」7 次。</string>

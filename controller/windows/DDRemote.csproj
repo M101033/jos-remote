@@ -14,7 +14,7 @@
     <ApplicationIcon>AppIcon.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
-    <Product>DD-Remote</Product>
+    <Product>jos</Product>
     <Company>ybblab</Company>
     <Copyright>Copyright 2026 ybblab. Apache-2.0.</Copyright>
     <!-- Lets the app be built on macOS and Linux too (CI and scripts/dist.sh); it runs on Windows only. -->

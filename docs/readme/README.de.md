@@ -3,9 +3,9 @@
 
 <div align="center">
 
-<img src="../../design/logo-mark.svg" alt="DD-Remote" width="84" />
+<img src="../../design/logo-mark.svg" alt="jos" width="84" />
 
-# DD-Remote
+# jos
 
 Nutze die Apps auf deinem Android-Smartphone von einem Computer, Tablet oder einem anderen Smartphone aus, wo immer du bist.<br />
 Kein Root nötig · VPN-Platz bleibt frei · Kein eigener Server nötig

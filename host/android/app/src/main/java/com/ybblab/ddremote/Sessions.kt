@@ -256,7 +256,7 @@ class Sessions(private val app: RemoteApp) {
         }
     }
 
-    /** A single-use pairing code for a DD-Remote client, paired with this phone's short public-key check code. */
+    /** A single-use pairing code for a jos client, paired with this phone's short public-key check code. */
     data class Invitation(val code: String, val keyCode: String, val expiresAtMs: Long, val fingerprint: String)
 
     suspend fun invite(): Invitation? {

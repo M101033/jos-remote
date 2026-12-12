@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 ybblab -->
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# Self-sign DD-Remote on iPhone and iPad
+# Self-sign jos on iPhone and iPad
 
 [简体中文](../zh-CN/ios-install.md) · [Back to README](../../README.md)
 

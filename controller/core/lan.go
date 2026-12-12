@@ -287,7 +287,7 @@ func (ps *proxySet) pairInvite(ctx context.Context, invite lanInvite, device Dev
 		len(paired.Token) < 32 || len(paired.Token) > 128 {
 		return phone{}, errors.New("invalid local pairing response")
 	}
-	p := phone{Name: "DD-Remote", IP: invite.ip, Online: true, Route: "lan",
+	p := phone{Name: "jos", IP: invite.ip, Online: true, Route: "lan",
 		DisplayName: strings.TrimSpace(paired.PhoneName), Model: strings.TrimSpace(paired.PhoneModel)}
 	if addr, err := netip.ParseAddr(invite.ip); err == nil && tsaddr.IsTailscaleIP(addr) {
 		p.Route = ""
@@ -355,12 +355,16 @@ func (h *hub) refreshLAN(seen map[string]phone) {
 	}
 	if changed {
 		h.publishSnapshotLocked()
-		h.wakePresence()
 	}
 }
 
 func (h *hub) rememberLAN(p phone) {
-	h.refreshLAN(map[string]phone{p.IP: p})
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	if len(h.lan) < 64 || h.lan[p.IP].IP != "" {
+		h.lan[p.IP] = lanDevice{phone: p, expires: time.Now().Add(lanLease)}
+	}
+	h.publishSnapshotLocked()
 }
 
 func (h *hub) expireLANLocked(now time.Time) bool {

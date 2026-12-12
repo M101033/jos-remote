@@ -3,9 +3,9 @@
 
 <div align="center">
 
-<img src="../../design/logo-mark.svg" alt="DD-Remote" width="84" />
+<img src="../../design/logo-mark.svg" alt="jos" width="84" />
 
-# DD-Remote
+# jos
 
 Utilisez les applications de votre téléphone Android depuis un ordinateur, une tablette ou un autre téléphone, où que vous soyez.<br />
 Accès root facultatif · L’emplacement VPN reste libre · Aucun serveur à configurer
@@ -30,7 +30,7 @@ Accès root facultatif · L’emplacement VPN reste libre · Aucun serveur à co
 - **Accès root facultatif.** Choisissez le débogage sans fil, le débogage réseau, Shizuku ou l’accès root.
 - **Uniquement les applications autorisées.** Les applications non sélectionnées ne sont pas diffusées et ne reçoivent aucune commande à distance.
 - **Connexion directe lorsque c’est possible.** Connectez-vous directement sur le même réseau Wi-Fi ou de pair à pair sur Internet avec WebRTC. Si la connexion directe échoue, les données transitent par un relais chiffré.
-- **Aucun serveur à configurer.** Tailscale est intégré, sans installation séparée. L’emplacement VPN reste libre et aucun compte DD-Remote n’est requis.
+- **Aucun serveur à configurer.** Tailscale est intégré, sans installation séparée. L’emplacement VPN reste libre et aucun compte jos n’est requis.
 - **Une interface commune à cinq plateformes.** Le contrôleur utilise la même interface sous macOS, Windows, Linux, Android et iOS.
 
 ## Fonctionnement

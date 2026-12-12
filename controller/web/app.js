@@ -6,9 +6,9 @@
   const LANG_LABELS = { 'zh-CN': '简体中文', en: 'English' };
   const DICTS = {
     'zh-CN': {
-      brand: 'DD远程', connecting: '正在连接', connected: '已连接', disconnected: '连接已断开，正在重连',
+      brand: '极', connecting: '正在连接', connected: '已连接', disconnected: '连接已断开，正在重连',
       navConnecting: '连接中', navReconnecting: '重连中', navOffline: '已断开',
-      pairTitle: '配对这台设备', pairHelp: '在 Android 设备的 DD远程 里点“添加设备”，核对安全校验码后输入 6 位配对码。',
+      pairTitle: '配对这台设备', pairHelp: '在 Android 设备的 极 里点“添加设备”，核对安全校验码后输入 6 位配对码。',
       pairCode: '6 位数字', pairCodeAria: '6 位配对码', pair: '配对', pairing: '配对中…',
       pairWrong: n => `配对码不对，还能试 ${n} 次。`, pairUsedUp: '输错 3 次，这个配对码已作废。请在 Android 设备上点“换一个”。',
       pairExpired: '配对码已过期。请在 Android 设备上点“换一个”。', pairNoCode: 'Android 设备上没有打开的配对码。请先点“添加设备”。',
@@ -40,8 +40,8 @@
       operationFailed: '操作未完成，请检查虚拟屏幕或应用授权。',
       sessionLost: '连接已断开，正在重连。', noApps: 'Android 设备端尚未勾选允许远控的应用',
       devicesTitle: 'Android 设备', current: '当前', allPhones: '全部 Android 设备', deviceHome: '返回设备列表', online: '在线', offline: '离线',
-      devicesFoot: '点另一台在线的 Android 设备即可切换。', devicesFootBrowser: '在 DD远程 控制端中可以切换 Android 设备。',
-      routeFoot: '线路由 DD远程 自动选择：能直连就直连，网络变化时自动切换。',
+      devicesFoot: '点另一台在线的 Android 设备即可切换。', devicesFootBrowser: '在 极 控制端中可以切换 Android 设备。',
+      routeFoot: '线路由 极 自动选择：能直连就直连，网络变化时自动切换。',
       catDisplay: '画质与分辨率', catMore: '更多设置',
       groupExperience: '画面与体验', groupGeneral: '通用',
       stabExcellent: '极佳', stabGood: '稳定', stabFair: '一般', stabPoor: '波动',
@@ -49,17 +49,15 @@
       widthAria: '宽度', heightAria: '高度', widthPh: '宽', heightPh: '高',
       forgetFoot: '取消配对后，这台控制端要用新的配对码才能再连接这台 Android 设备。', retry: '重试', thisPhone: '这台 Android 设备',
       linkConnecting: n => n ? `正在连接 ${n}` : '正在连接 Android 设备', linkOpening: '正在打开虚拟屏幕', linkLost: '连接中断，正在重连',
-      linkEngineAccess: 'Android 设备需要重新授权', linkEngineAccessHelp: 'Android 设备已在线，但 DD远程 还拿不到系统权限（无线调试、Shizuku 或 Root），所以暂时没有画面。请在该设备上打开 DD远程 完成授权，授权后画面会自动出现。',
+      linkEngineAccess: 'Android 设备需要重新授权', linkEngineAccessHelp: 'Android 设备已在线，但 极 还拿不到系统权限（无线调试、Shizuku 或 Root），所以暂时没有画面。请在该设备上打开 极 完成授权，授权后画面会自动出现。',
       linkEngine: 'Android 设备正在恢复远程服务', linkEngineHelp: '等待 Android 设备恢复虚拟屏幕。如果持续无法恢复，请在 Android 设备上检查系统授权。',
       engineUnavailable: 'Android 设备的远程服务暂时没有响应。',
       textFailed: '文字未能输入 Android 设备，请重试。',
       inputFailed: 'Android 设备未能执行这次操作，请重试。',
       inputScreenUnavailable: '虚拟屏幕暂时无法操作。请稍等片刻再试。',
-      inputAppUnavailable: '当前应用还不能接收远程输入。请等应用打开，或在 Android 设备上检查允许远控的应用。',
-      inputIgnored: '虚拟屏幕没有接收这次输入。请等画面更新后再试。',
-      inputDenied: 'Android 系统拒绝了远程输入。请在被控端「开发者选项」开启允许模拟输入的开关（如「USB 调试（安全设置）」「禁止权限监控」或「USB 模拟点击」），再重启无线调试或 Shizuku，或到 DD远程 › 授权方式查看详情。',
-      linkPicture: '已连接 Android 设备，正在恢复画面', linkPictureHelp: '设备仍在线，DD远程 会继续尝试接收画面。',
-      linkFailed: '连不上这台 Android 设备', linkFailedWhy: '请确认 Android 设备已联网、首页的远程控制已开启。DD远程 会继续在后台重试。',
+      inputDenied: 'Android 系统拒绝了远程操作。请在被控端检查 极 的系统授权。',
+      linkPicture: '已连接 Android 设备，正在恢复画面', linkPictureHelp: '设备仍在线，极 会继续尝试接收画面。',
+      linkFailed: '连不上这台 Android 设备', linkFailedWhy: '请确认 Android 设备已联网、首页的远程控制已开启。极 会继续在后台重试。',
       linkAttempt: n => n > 1 ? `第 ${n} 次尝试` : '',
       connectionTitle: '连接', stRoute: '线路', stRtt: '延迟', stFps: '帧率', stRate: '码率', stStream: '画面',
       routeRtc: '直连', routeLocal: '同一 Wi‑Fi', routeDirect: '经 Tailscale · 直连', routeDerp: '经 Tailscale · 中转', routePeerRelay: '经 Tailscale · 中转',
@@ -77,7 +75,7 @@
       wpCustomFoot: '从这台设备选一张图片，会自动缩小后只发送到这台 Android 设备，最多保存 6 张。',
       wpUploadFailed: '图片没能上传，请换一张或稍后再试。', wpFull: '最多保存 6 张自定义壁纸，请先删除一张。',
       wpBadImage: '无法读取这张图片，请换一张。',
-      deskIntroTitle: '这是 DD远程 的应用桌面', deskIntroApps: '这里只列出 Android 设备上允许远控的应用',
+      deskIntroTitle: '这是 极 的应用桌面', deskIntroApps: '这里只列出 Android 设备上允许远控的应用',
       deskIntroPrivate: '点开的应用在独立的虚拟屏幕上运行，不会出现在 Android 设备的屏幕上', deskIntroOk: '开始使用', deskIntroNever: '不再提醒',
       advancedSecurity: '安全校验', advancedPairing: '配对管理',
       routeLan: '同一 Wi‑Fi', routeP2p: '互联网直连',
@@ -92,17 +90,17 @@
       scWheel: '滚轮 / 双指滑动', scScroll: '上下左右滚动', scPinch: 'Ctrl + 滚轮', scZoom: '双指缩放',
       scKeysTitle: '快捷键', scPin: '窗口置顶 / 取消置顶', scSwitch: '切换 Android 设备', scSettings: '打开设置',
       scReload: '刷新页面', scClipboard: '复制 / 粘贴 / 全选（映射到 Android 设备）',
-      privIntro: 'DD远程 让你用自己的设备控制自己的 Android 设备。以下是本地保存的内容与数据流向说明。',
-      priv1Title: '账号与数据收集', priv1Body: '不在同一网络时，DD远程 通过你的 Tailscale 账号让设备互相找到；同一 Wi‑Fi 下可以不登录。DD远程 不收集你的画面、操作或个人信息。',
+      privIntro: '极 让你用自己的设备控制自己的 Android 设备。以下是本地保存的内容与数据流向说明。',
+      priv1Title: '账号与数据收集', priv1Body: '不在同一网络时，极 通过你的 Tailscale 账号让设备互相找到；同一 Wi‑Fi 下可以不登录。极 不收集你的画面、操作或个人信息。',
       priv2Title: '设备间端到端加密传输', priv2Body: '画面和操作在 Android 设备与已配对的控制端之间端到端加密传输。',
       priv3Title: '用到的外部网络服务', priv3Body: '跨网连接使用 Tailscale 服务或公共中继来让设备相互找到，服务会处理网络地址。建立直连时，会向公共 STUN 服务器（哔哩哔哩、Cloudflare、Google）查询公网地址，它们看不到画面和操作。',
       priv4Title: '保存在本地的内容', priv4Body: '配对令牌和已信任的安全校验码只保存在你自己的设备上，取消配对或移除信任后立即清除。',
       controllerDevice: '当前控制端',
     },
     en: {
-      brand: 'DD-Remote', connecting: 'Connecting', connected: 'Connected', disconnected: 'Disconnected · retrying',
+      brand: 'jos', connecting: 'Connecting', connected: 'Connected', disconnected: 'Disconnected · retrying',
       navConnecting: 'Connecting', navReconnecting: 'Reconnecting', navOffline: 'Offline',
-      pairTitle: 'Pair this device', pairHelp: 'On your Android device, open DD-Remote and tap Add a device. Confirm the verification code, then enter the 6-digit code.',
+      pairTitle: 'Pair this device', pairHelp: 'On your Android device, open jos and tap Add a device. Confirm the verification code, then enter the 6-digit code.',
       pairCode: '6 digits', pairCodeAria: '6-digit pairing code', pair: 'Pair', pairing: 'Pairing…',
       pairWrong: n => `Wrong code. ${n} ${n === 1 ? 'try' : 'tries'} left.`, pairUsedUp: 'Wrong 3 times, so this code no longer works. Tap New code on the Android device.',
       pairExpired: 'This code has expired. Tap New code on the Android device.', pairNoCode: 'There is no open pairing code. Tap Add a device on your Android device.',
@@ -134,8 +132,8 @@
       operationFailed: 'The action did not complete. Check the virtual screen or allowlist.',
       sessionLost: 'Connection lost. Reconnecting.', noApps: 'No apps allowed on the Android device yet',
       devicesTitle: 'Android device', current: 'Current', allPhones: 'All Android devices', deviceHome: 'Back to device list', online: 'Online', offline: 'Offline',
-      devicesFoot: 'Tap another online Android device to switch to it.', devicesFootBrowser: 'Switch between Android devices in the DD-Remote app.',
-      routeFoot: 'DD-Remote picks the fastest route that works and switches automatically when the network changes.',
+      devicesFoot: 'Tap another online Android device to switch to it.', devicesFootBrowser: 'Switch between Android devices in the jos app.',
+      routeFoot: 'jos picks the fastest route that works and switches automatically when the network changes.',
       catDisplay: 'Quality & display', catMore: 'More',
       groupExperience: 'Display & experience', groupGeneral: 'General',
       stabExcellent: 'Excellent', stabGood: 'Stable', stabFair: 'Fair', stabPoor: 'Unstable',
@@ -143,17 +141,15 @@
       widthAria: 'Width', heightAria: 'Height', widthPh: 'W', heightPh: 'H',
       forgetFoot: 'This controller then needs a new pairing code to reach this Android device again.', retry: 'Try again', thisPhone: 'this Android device',
       linkConnecting: n => n ? `Connecting to ${n}` : 'Connecting to Android device', linkOpening: 'Opening the virtual screen', linkLost: 'Connection lost, reconnecting',
-      linkEngineAccess: 'The Android device needs permission again', linkEngineAccessHelp: 'The device is online, but DD-Remote cannot get its system permission yet (wireless debugging, Shizuku or root), so there is no picture. Open DD-Remote on the device to grant it; the picture appears by itself afterwards.',
+      linkEngineAccess: 'The Android device needs permission again', linkEngineAccessHelp: 'The device is online, but jos cannot get its system permission yet (wireless debugging, Shizuku or root), so there is no picture. Open jos on the device to grant it; the picture appears by itself afterwards.',
       linkEngine: 'The Android device is restarting its remote service', linkEngineHelp: 'Waiting for the virtual screen. If it stalls, check the system permission on the Android device.',
       engineUnavailable: "The Android device's remote service is not answering right now.",
       textFailed: 'The text could not be entered on the Android device. Try again.',
       inputFailed: 'The Android device could not complete that action. Try again.',
       inputScreenUnavailable: 'The virtual screen is temporarily unavailable for input. Try again in a moment.',
-      inputAppUnavailable: 'The current app cannot receive remote input yet. Wait for it to open or check the list of allowed apps on the Android device.',
-      inputIgnored: 'The virtual screen did not accept this input. Wait for the picture to update and try again.',
-      inputDenied: 'Android blocked remote input. In Developer options on the Android device, enable the simulated input / security debugging toggle (or disable permission monitoring), then restart Wireless debugging or Shizuku, or check DD-Remote › Authorization.',
-      linkPicture: 'Android device connected, recovering the picture', linkPictureHelp: 'The device is online. DD-Remote will keep trying to receive the picture.',
-      linkFailed: "Can't reach this Android device", linkFailedWhy: 'Check that the Android device is online and Remote is turned on in its Home screen. DD-Remote keeps trying in the background.',
+      inputDenied: 'Android blocked remote input. Check the system authorization for jos on the Android device.',
+      linkPicture: 'Android device connected, recovering the picture', linkPictureHelp: 'The device is online. jos will keep trying to receive the picture.',
+      linkFailed: "Can't reach this Android device", linkFailedWhy: 'Check that the Android device is online and Remote is turned on in its Home screen. jos keeps trying in the background.',
       linkAttempt: n => n > 1 ? `Attempt ${n}` : '',
       connectionTitle: 'Connection', stRoute: 'Route', stRtt: 'Latency', stFps: 'Frame rate', stRate: 'Bitrate', stStream: 'Picture',
       routeRtc: 'Direct', routeLocal: 'Same Wi‑Fi', routeDirect: 'Via Tailscale · direct', routeDerp: 'Via Tailscale · relay', routePeerRelay: 'Via Tailscale · relay',
@@ -171,7 +167,7 @@
       wpCustomFoot: 'Pick a picture from this device. It is resized and sent only to this Android device. Up to 6 are kept.',
       wpUploadFailed: 'The picture could not be uploaded. Try another one or try again later.', wpFull: 'Up to 6 custom wallpapers are kept. Delete one first.',
       wpBadImage: 'This picture could not be read. Try another one.',
-      deskIntroTitle: 'Your DD-Remote app desktop', deskIntroApps: 'Only the apps allowed on the Android device appear here',
+      deskIntroTitle: 'Your jos app desktop', deskIntroApps: 'Only the apps allowed on the Android device appear here',
       deskIntroPrivate: "Apps you open run on their own virtual screen and never show on the Android device's own screen", deskIntroOk: 'Get started', deskIntroNever: "Don't show again",
       advancedSecurity: 'Security', advancedPairing: 'Pairing',
       routeLan: 'Same Wi‑Fi', routeP2p: 'Internet direct',
@@ -186,8 +182,8 @@
       scWheel: 'Scroll wheel / two-finger scroll', scScroll: 'Scroll', scPinch: 'Ctrl + scroll', scZoom: 'Pinch zoom',
       scKeysTitle: 'Keyboard shortcuts', scPin: 'Keep window on top', scSwitch: 'Switch Android device', scSettings: 'Settings',
       scReload: 'Reload', scClipboard: 'Copy / Paste / Select all (on Android device)',
-      privIntro: 'DD-Remote lets your own devices control your Android device. Here is what stays local, where traffic goes, and who can see it.',
-      priv1Title: 'Account and data collection', priv1Body: 'On different networks, DD-Remote uses your Tailscale account so your devices can find each other; on the same Wi‑Fi no sign-in is needed. DD-Remote does not collect your screen, input or personal data.',
+      privIntro: 'jos lets your own devices control your Android device. Here is what stays local, where traffic goes, and who can see it.',
+      priv1Title: 'Account and data collection', priv1Body: 'On different networks, jos uses your Tailscale account so your devices can find each other; on the same Wi‑Fi no sign-in is needed. jos does not collect your screen, input or personal data.',
       priv2Title: 'End-to-end encrypted between your devices', priv2Body: 'Screen video and input are end-to-end encrypted between the Android device and the paired controller.',
       priv3Title: 'External network services used', priv3Body: 'Cross-network connections use Tailscale services or a public relay to help devices find each other. These services process network addresses. To set up a direct connection, public STUN servers (Bilibili, Cloudflare and Google) are asked for public addresses; they never see the screen or input.',
       priv4Title: 'Stored locally', priv4Body: 'Pairing tokens and trusted verification codes stay only on your devices and are deleted as soon as you unpair or remove trust.',
@@ -398,6 +394,7 @@
     if (changed) {
       displayW = w; displayH = h;
       screenSizeSet = true;
+      screen.style.setProperty('--screen-ar', `${w}/${h}`);
       screen.style.setProperty('--ar', String(w / h));
     }
     const bar = navbar.offsetHeight || parseInt(getComputedStyle(document.documentElement).getPropertyValue('--bar'), 10) || 52;
@@ -571,7 +568,7 @@
   function decoderFailed(source, transport) {
     if (decoders.get(transport) !== source) return;
     dropDecoder(transport);
-    if (transport === 'rtc') fallBackDirectVideo(rtc);
+    if (transport === 'rtc') retryRtc(rtc, 'could not decode the direct stream');
     else if (!hasRenderedFrame || videoTransport === 'ws') fallbackToJpeg();
   }
 
@@ -608,7 +605,6 @@
   function fallbackToJpeg(temporary = false) {
     temporaryJpeg = temporary;
     preferH264 = false;
-    fallBackDirectVideo(rtc);
     frameRecoverySince = 0;
     setVideoTransport(null);
     resetDecoder();
@@ -671,8 +667,9 @@
       drawPicture(videoFrame, videoFrame.displayWidth, videoFrame.displayHeight);
       lastPaintedPts = videoFrame.timestamp;
       directFrameProbeAt = 0;
-      if (transport === 'rtc' && !rtcVideoCommitted && out.send(JSON.stringify({ type: 'video_route', route: 'rtc' }))) {
+      if (transport === 'rtc' && !rtcVideoCommitted) {
         rtcVideoCommitted = true;
+        out.send(JSON.stringify({ type: 'video_route', route: 'rtc' }));
         dropDecoder('ws');
         updateQuality();
       }
@@ -1024,7 +1021,7 @@
     resetDecoder();
   }
 
-  function closeSignaling(resuming = false) {
+  function closeSignaling() {
     clearTimeout(connectTimer);
     clearHandoverProbe();
     if (statusTimer) { clearInterval(statusTimer); statusTimer = null; }
@@ -1035,7 +1032,7 @@
       const target = ws;
       ws = null;
       wsAuthed = false;
-      try { target.close(resuming ? 4010 : 1000); } catch (_) {}
+      try { target.close(); } catch (_) {}
     }
   }
 
@@ -1058,14 +1055,12 @@
       throw Error('unauthorized');
     }
     if (!response.ok) {
-      let failure = {};
-      try { failure = await response.json() || {}; } catch (_) {}
-      const detail = failure.error || '';
+      let detail = '';
+      try { detail = (await response.json()).error || ''; } catch (_) {}
       if (response.status === 403 && detail === 'locked' && currentAuth()) showLock();
       const error = Error(detail || words.operationFailed);
       error.status = response.status;
       error.code = detail;
-      error.by = typeof failure.by === 'string' ? failure.by.slice(0, 100) : '';
       throw error;
     }
     return response;
@@ -1154,9 +1149,10 @@
 
   function sendWsOrRest(wsPayload, restPath, restBody) {
     if (engineRecovering) return;
-    const message = JSON.stringify(wsPayload);
-    const channel = inputChannel();
-    if (out.send(message, channel) || (channel && channel !== ws && live() && out.send(message, ws))) return;
+    if (inputChannel()) {
+      out.send(JSON.stringify(wsPayload));
+      return;
+    }
     action(restPath, restBody);
   }
 
@@ -1172,12 +1168,8 @@
       if (e.code === 'engine_unavailable') {
         if (!live()) showEngineRecovery();
         else if (!engineRecovering) $('error').textContent = words.engineUnavailable;
-      } else if (e.code === 'in_use' && !live() && !canResumeDirect()) {
-        endedByPhone('in_use', e.by);
       } else if (e.status === 409 && inputActions.has(path)) {
         showInputFailure(path, e.code);
-      } else if (inputActions.has(path) && (e.status === 502 || e instanceof TypeError)) {
-        showNote(words.sessionLost);
       } else {
         $('error').textContent = e.message === 'unauthorized' ? '' : (e.message || words.operationFailed);
       }
@@ -1197,11 +1189,6 @@
   function showInputFailure(op, error) {
     if (error === 'virtual display is not interactive' || error === 'virtual display unavailable') {
       showNote(words.inputScreenUnavailable);
-    } else if (error === 'app_not_allowed') {
-      showNote(words.inputAppUnavailable);
-    } else if (error === 'touch injection refused' || error === 'key injection refused' ||
-        error === 'scroll injection refused' || error === 'injectInputEvent returned false') {
-      showNote(words.inputIgnored);
     } else if (typeof error === 'string' && error.startsWith('INPUT_INJECTION_DENIED:')) {
       showNote(words.inputDenied);
     } else {
@@ -1214,7 +1201,6 @@
   // The data channel gives a lost packet a short chance to recover and drops it past its deadline.
   const RTC_SIGNAL_TIMEOUT_MS = 12000, RTC_ICE_TIMEOUT_MS = 30000, RTC_RETRY_MS = 1800;
   const RTC_CONTROL_TIMEOUT_MS = 4000, RTC_CONTROL_BUFFER_LIMIT = 32 * 1024;
-  const RTC_DISCONNECT_GRACE_MS = 750, RTC_PATH_PROBE_MS = 1200;
   let lastRtcAt = 0;
   let rtc = null, rtcId = 0, rtcRetry = 0;
   const frames = new Map(); // frameId -> chunks
@@ -1223,7 +1209,7 @@
   function rtcControl() {
     // Inbound video can be healthy even when control packets no longer reach the phone.
     const channel = rtc?.ctl;
-    if (rtc?.ready && !rtc.disconnectGrace && channel?.readyState === 'open' && rtc.controlPongAt &&
+    if (rtc?.ready && channel?.readyState === 'open' && rtc.controlPongAt &&
         performance.now() - rtc.controlPongAt <= RTC_CONTROL_TIMEOUT_MS &&
         channel.bufferedAmount < RTC_CONTROL_BUFFER_LIMIT) return channel;
     return null;
@@ -1258,14 +1244,14 @@
     }
   }
 
-  function requestKeyFrame(transport = videoTransport, loss = false) {
+  function requestKeyFrame(transport = videoTransport) {
     const source = decoders.get(transport);
     if (source) source.waitingForKey = true;
     const now = performance.now();
     if (!frameRecoverySince && (!videoTransport || transport === videoTransport)) frameRecoverySince = now;
     if (!inputChannel() || now - lastKeyRequestAt < 650) return;
     lastKeyRequestAt = now;
-    out.send(JSON.stringify({ type: 'keyframe', loss: loss || undefined }));
+    out.send(JSON.stringify({ type: 'keyframe' }));
   }
 
   function onRtcVideo(buffer) {
@@ -1288,7 +1274,7 @@
     for (const k of frames.keys()) if (k <= id) frames.delete(k);
     const gap = lastFrameId >= 0 && id !== lastFrameId + 1;
     lastFrameId = id;
-    if (gap && !key) { requestKeyFrame('rtc', rtcVideoCommitted); return; }
+    if (gap && !key) { requestKeyFrame('rtc'); return; }
     const data = new Uint8Array(f.parts.reduce((size, part) => size + part.length, 0));
     let at = 0;
     for (const part of f.parts) { data.set(part, at); at += part.length; }
@@ -1303,10 +1289,8 @@
     rtcVideoCommitted = false;
     directFrameProbeAt = 0;
     clearTimeout(attempt?.timeout);
-    clearTimeout(attempt?.disconnectGrace);
     clearTimeout(attempt?.disconnectedTimer);
     clearTimeout(attempt?.restartTimer);
-    clearTimeout(attempt?.pathTimer);
     attempt?.pc?.close();
     frames.clear();
     lastFrameId = -1;
@@ -1314,19 +1298,7 @@
   }
 
   function sendRtcSignal(attempt, type, fields = {}) {
-    if (ws !== attempt.socket || !live()) return false;
-    try { ws.send(JSON.stringify({ type, rtcId: attempt.id, ...fields })); return true; } catch (_) { return false; }
-  }
-
-  function flushLocalIce(attempt) {
-    for (const ice of attempt.localIce) sendRtcSignal(attempt, 'rtc_ice', ice);
-    attempt.localIce.length = 0;
-  }
-
-  function applyQueuedIce(attempt) {
-    attempt.remoteSet = true;
-    for (const ice of attempt.remoteIce) addRemoteIce(attempt, ice);
-    attempt.remoteIce.length = 0;
+    if (ws === attempt.socket && live()) ws.send(JSON.stringify({ type, rtcId: attempt.id, ...fields }));
   }
 
   // Which way the data channels go: both ends on host addresses in private ranges is the local network,
@@ -1362,31 +1334,14 @@
   // A phone that does not answer it within a few seconds gets a fresh connection as before.
   const RTC_RESTART_TIMEOUT_MS = 5000;
   async function restartRtcIce(attempt) {
-    if (rtc !== attempt || attempt.restarting || !attempt.remoteSet || !attempt.pc) return false;
-    if (!live() || ws !== attempt.socket) {
-      attempt.restartAfterReconnect = true;
-      return false;
-    }
+    if (rtc !== attempt || attempt.restarting || attempt.noRestart || !attempt.remoteSet || !attempt.pc) return false;
     attempt.restarting = true;
-    attempt.restartAfterReconnect = false;
-    // Trickle candidates belong to the new descriptions even if gathering starts during setLocalDescription.
-    attempt.offerSent = false;
-    attempt.remoteSet = false;
     try {
       const offer = await attempt.pc.createOffer({ iceRestart: true });
       if (rtc !== attempt) return false;
       await attempt.pc.setLocalDescription(offer);
       if (rtc !== attempt) return false;
-      if (!sendRtcSignal(attempt, 'rtc_restart', { sdp: offer.sdp })) {
-        await rollbackRtcRestart(attempt);
-        if (rtc === attempt) {
-          attempt.restartAfterReconnect = true;
-          if (live()) restartRtcIce(attempt);
-        }
-        return false;
-      }
-      attempt.offerSent = true;
-      flushLocalIce(attempt);
+      sendRtcSignal(attempt, 'rtc_restart', { sdp: offer.sdp });
       clearTimeout(attempt.restartTimer);
       attempt.restartTimer = setTimeout(() => restartUnanswered(attempt), RTC_RESTART_TIMEOUT_MS);
       return true;
@@ -1396,29 +1351,18 @@
       return false;
     }
   }
-
-  async function rollbackRtcRestart(attempt) {
-    await attempt.pc.setLocalDescription({ type: 'rollback' });
-    if (rtc !== attempt) return;
-    attempt.localIce.length = 0;
-    attempt.remoteIce.length = 0;
-    attempt.offerSent = attempt.remoteSet = true;
-    attempt.restarting = false;
-  }
   async function restartUnanswered(attempt) {
     if (rtc !== attempt || !attempt.restarting) return;
+    attempt.restarting = false;
+    attempt.noRestart = true;
     if (!attempt.ready) { retryRtc(attempt, 'ICE restart unanswered', 300); return; }
-    try { await rollbackRtcRestart(attempt); } catch (_) { retryRtc(attempt, 'ICE restart rollback failed', 300); }
+    try { await attempt.pc.setLocalDescription({ type: 'rollback' }); } catch (_) { retryRtc(attempt, 'ICE restart rollback failed', 300); }
   }
   async function applyRestartAnswer(attempt, sdp) {
     clearTimeout(attempt.restartTimer);
     try {
       await attempt.pc.setRemoteDescription({ type: 'answer', sdp });
-      if (rtc === attempt) {
-        applyQueuedIce(attempt);
-        attempt.restarting = false;
-        attempt.restartAfterReconnect = false;
-      }
+      if (rtc === attempt) attempt.restarting = false;
     } catch (error) {
       retryRtc(attempt, error.name, 300);
     }
@@ -1446,43 +1390,40 @@
     rtcRetry = setTimeout(() => { if (ws === socket) beginRtc(); }, delay);
   }
 
-  function refreshRtcReady(attempt) {
-    if (rtc !== attempt || !attempt.authed || attempt.hostReady === false || attempt.video.readyState !== 'open' ||
-        !['connected', 'completed'].includes(attempt.pc.iceConnectionState)) return;
-    clearTimeout(attempt.disconnectGrace);
-    attempt.disconnectGrace = null;
-    clearTimeout(attempt.disconnectedTimer);
-    attempt.disconnectedTimer = null;
-    if (attempt.ready) return;
-    attempt.ready = true;
-    lastRtcAt = performance.now();
-    clearTimeout(attempt.timeout);
-    if (temporaryJpeg) {
-      preferH264 = true;
-      temporaryJpeg = false;
-      if (live()) out.send(JSON.stringify({ type: 'video', mode: 'h264' }), ws);
-    }
-    out.send(JSON.stringify({ type: 'ping', t: performance.now() }), attempt.ctl);
-    updateQuality();
-    detectRtcPath(attempt);
-  }
-
   async function startRtc(attempt) {
     try {
       const pc = new RTCPeerConnection({ iceServers });
       attempt.pc = pc;
       const ctl = attempt.ctl = pc.createDataChannel('ctl');
-      const video = attempt.video = pc.createDataChannel('video', { ordered: false, maxPacketLifeTime: 220 });
+      const video = pc.createDataChannel('video', { ordered: false, maxPacketLifeTime: 220 });
       const audioChannel = pc.createDataChannel('audio', { ordered: false, maxPacketLifeTime: 80 });
       audioChannel.binaryType = 'arraybuffer';
       audioChannel.onmessage = e => { if (rtc === attempt && e.data instanceof ArrayBuffer) handleAudioPacket(e.data); };
+      const refreshReady = () => {
+        if (rtc !== attempt || attempt.ready || !attempt.authed || video.readyState !== 'open' ||
+            !['connected', 'completed'].includes(pc.iceConnectionState)) return;
+        attempt.ready = true;
+        attempt.readyAt = lastRtcAt = performance.now();
+        attempt.controlSamples = 0;
+        clearTimeout(attempt.timeout);
+        clearTimeout(attempt.disconnectedTimer);
+        attempt.disconnectedTimer = null;
+        if (temporaryJpeg) {
+          preferH264 = true;
+          temporaryJpeg = false;
+          if (live()) ws.send(JSON.stringify({ type: 'video', mode: 'h264' }));
+        }
+        if (ctl.readyState === 'open') ctl.send(JSON.stringify({ type: 'ping', t: performance.now() }));
+        updateQuality();
+        detectRtcPath(attempt);
+      };
       const onChannelLoss = () => retryRtc(attempt, 'data channel closed');
       ctl.onclose = ctl.onerror = video.onclose = video.onerror = onChannelLoss;
       video.binaryType = 'arraybuffer';
-      video.onopen = () => refreshRtcReady(attempt);
+      video.onopen = refreshReady;
       video.onmessage = e => {
         if (rtc !== attempt || !(e.data instanceof ArrayBuffer)) return;
-        refreshRtcReady(attempt);
+        refreshReady();
         onRtcVideo(e.data);
       };
       ctl.onopen = () => { if (rtc === attempt) ctl.send(JSON.stringify({ type: 'auth', token })); };
@@ -1493,16 +1434,12 @@
         try { msg = JSON.parse(e.data); } catch (_) { return; }
         if (msg.type === 'auth_ok') {
           attempt.authed = true;
-          refreshRtcReady(attempt);
+          refreshReady();
         } else if (attempt.authed) {
           const now = performance.now();
           if (msg.type === 'pong' && msg.t > 0 && msg.t <= now && now - msg.t <= RTC_CONTROL_TIMEOUT_MS) {
             attempt.controlPongAt = now;
-            if (attempt.pathTimer && msg.t >= attempt.pathProbeAt) {
-              clearTimeout(attempt.pathTimer);
-              attempt.pathTimer = null;
-            }
-            probeDirectVideo(now);
+            attempt.controlSamples++;
           }
           handleServerMessage(msg, 'rtc');
         }
@@ -1517,18 +1454,17 @@
       pc.oniceconnectionstatechange = () => {
         if (rtc !== attempt) return;
         const state = pc.iceConnectionState;
-        if (state === 'closed') retryRtc(attempt, 'ICE closed');
-        else if (state === 'failed') suspendRtc(attempt);
-        else if (state === 'disconnected') waitForRtcRecovery(attempt);
+        if (state === 'failed' || state === 'closed') retryRtc(attempt, 'ICE ' + state);
+        else if (state === 'disconnected') suspendRtc(attempt);
         else if (state === 'connected' || state === 'completed') {
-          refreshRtcReady(attempt);
+          clearTimeout(attempt.disconnectedTimer);
+          attempt.disconnectedTimer = null;
+          refreshReady();
           if (attempt.ready) detectRtcPath(attempt);
         }
       };
       pc.onconnectionstatechange = () => {
-        if (rtc !== attempt) return;
-        if (pc.connectionState === 'closed') retryRtc(attempt, 'peer connection closed');
-        else if (pc.connectionState === 'failed') suspendRtc(attempt);
+        if (['failed', 'closed'].includes(pc.connectionState)) retryRtc(attempt, 'peer connection ' + pc.connectionState);
       };
       const offer = await pc.createOffer();
       if (rtc !== attempt) return;
@@ -1536,7 +1472,8 @@
       if (rtc !== attempt) return;
       sendRtcSignal(attempt, 'rtc_offer', { sdp: offer.sdp });
       attempt.offerSent = true;
-      flushLocalIce(attempt);
+      for (const ice of attempt.localIce) sendRtcSignal(attempt, 'rtc_ice', ice);
+      attempt.localIce.length = 0;
     } catch (error) {
       retryRtc(attempt, error.name);
     }
@@ -1554,41 +1491,32 @@
     try {
       await attempt.pc.setRemoteDescription({ type: 'answer', sdp });
       if (rtc !== attempt) return;
+      attempt.remoteSet = true;
       if (!attempt.ready) {
         clearTimeout(attempt.timeout);
         attempt.timeout = setTimeout(() => retryRtc(attempt, 'ICE checks timed out'), RTC_ICE_TIMEOUT_MS);
       }
-      applyQueuedIce(attempt);
+      for (const ice of attempt.remoteIce) addRemoteIce(attempt, ice);
+      attempt.remoteIce.length = 0;
     } catch (error) {
       retryRtc(attempt, error.name);
     }
   }
 
-  function fallBackDirectVideo(attempt) {
-    if (!attempt || rtc !== attempt || (!rtcVideoCommitted && !attempt.probeAt)) return;
-    attempt.probeAt = 0;
-    attempt.videoRetryAt = performance.now() + 3000;
-    rtcVideoCommitted = false;
-    directFrameProbeAt = 0;
-    dropDecoder('rtc');
-    out.send(JSON.stringify({ type: 'video_route', route: 'ws' }));
-    if (preferH264) requestKeyFrame('ws');
-    updateQuality();
-  }
-
-  function waitForRtcRecovery(attempt) {
-    if (attempt.disconnectGrace || attempt.disconnectedTimer) return;
-    attempt.disconnectGrace = setTimeout(() => suspendRtc(attempt), RTC_DISCONNECT_GRACE_MS);
-  }
-
   function suspendRtc(attempt) {
-    if (rtc !== attempt || attempt.disconnectedTimer) return;
-    clearTimeout(attempt.disconnectGrace);
-    attempt.disconnectGrace = null;
-    attempt.ready = false;
-    attempt.controlPongAt = 0;
-    fallBackDirectVideo(attempt);
-    const restarting = attempt.restarting || attempt.remoteSet;
+    if (attempt.disconnectedTimer) return;
+    if (attempt.ready) {
+      attempt.ready = false;
+      attempt.controlPongAt = 0;
+      attempt.probeAt = 0;
+      rtcVideoCommitted = false;
+      directFrameProbeAt = 0;
+      dropDecoder('rtc');
+      if (live()) ws.send(JSON.stringify({ type: 'video_route', route: 'ws' }));
+      if (preferH264) requestKeyFrame();
+      updateQuality();
+    }
+    const restarting = attempt.restarting || (!attempt.noRestart && attempt.remoteSet);
     if (restarting) restartRtcIce(attempt);
     attempt.disconnectedTimer = setTimeout(() => retryRtc(attempt, 'ICE disconnected', 300), restarting ? 6500 : 2200);
   }
@@ -1596,23 +1524,11 @@
   function pathChanged(networkChanged = false) {
     if (stopped || !token) return;
     if (!live()) {
-      if (networkChanged && rtc) rtc.restartAfterReconnect = true;
       if (!ws || performance.now() - connectingSince > 1000) relink();
       return;
     }
-    if (networkChanged && !rtc?.restarting) {
-      if (rtc?.remoteSet && rtcControl()) {
-        if (!rtc.pathTimer) {
-          const attempt = rtc;
-          attempt.pathProbeAt = performance.now();
-          attempt.pathTimer = setTimeout(() => {
-            attempt.pathTimer = null;
-            restartRtcIce(attempt);
-          }, RTC_PATH_PROBE_MS);
-        }
-      } else if (rtc?.remoteSet) restartRtcIce(rtc);
-      else retryRtc(rtc, 'network changed', 350);
-    }
+    if (!rtc?.ready) retryRtc(rtc, 'network changed', 350);
+    else if (networkChanged) restartRtcIce(rtc);
     if (!handoverTimer) {
       const socket = ws;
       handoverPingAt = performance.now();
@@ -1645,14 +1561,9 @@
         break;
       }
       case 'rtc_state':
-        attempt.hostReady = msg.ready === true;
-        if (attempt.hostReady) refreshRtcReady(attempt);
-        else if (attempt.ready) waitForRtcRecovery(attempt);
+        if (!msg.ready && attempt.ready) suspendRtc(attempt);
         break;
-      case 'rtc_error':
-        if (msg.reason === 'phone ICE failed') suspendRtc(attempt);
-        else retryRtc(attempt, msg.reason);
-        break;
+      case 'rtc_error': retryRtc(attempt, msg.reason); break;
     }
     return true;
   }
@@ -1681,7 +1592,6 @@
             rttJitterMs = rttJitterMs === null ? delta : rttJitterMs * 0.7 + delta * 0.3;
           }
           rttMs = sample;
-          if (transport === 'rtc' && rtcVideoCommitted) trackDirectLatency(rtc, sample);
           showStats();
         }
         return;
@@ -1740,20 +1650,10 @@
         return;
       }
       if (msg.type === 'keyboard_requested') {
-        // An editor on the phone took focus, as a tap on a text field does: open this device's keyboard for it.
-        if (workspace.hidden || screenLocked || engineRecovering || !$('settings').hidden ||
-            workspace.classList.contains('home-active')) return;
-        if (nativeKeyboard) {
-          if (!nativeKeyboardShown) tellHost({ type: 'native_keyboard', show: true });
-        } else if (keyboardInset !== null && !(keyboardInset > 0)) {
-          imeInput.focus({ preventScroll: true });
-          tellHost({ type: 'remote_keyboard', active: true, show: true });
+        if (nativeKeyboard && !nativeKeyboardShown && !workspace.hidden && !screenLocked &&
+            !engineRecovering && $('settings').hidden && !workspace.classList.contains('home-active')) {
+          tellHost({ type: 'native_keyboard', show: true });
         }
-        return;
-      }
-      if (msg.type === 'ack' && msg.op === 'compose') {
-        hostComposes = false;
-        if (composeText) showLocalComposition();
         return;
       }
       if (typeof msg.leakedToDefaultDisplay === 'boolean') {
@@ -1778,7 +1678,7 @@
   }
 
   // Measure control and direct paths separately: old video packets cannot keep a dead control link alive.
-  const CONTROL_TIMEOUT_MS = 8500, SIGNAL_TIMEOUT_MS = 15000, CONNECT_TIMEOUT_MS = 9000, HANDOVER_PROBE_MS = 2500;
+  const CONTROL_TIMEOUT_MS = 8500, SIGNAL_TIMEOUT_MS = 15000, CONNECT_TIMEOUT_MS = 9000, HANDOVER_PROBE_MS = 4500;
   const VIDEO_QUIET_MS = 6000, VIDEO_KEYFRAME_TIMEOUT_MS = 4500;
   let lastControlAt = 0, connectTimer = null, connectingSince = 0;
   let handoverTimer = null, handoverPingAt = 0;
@@ -1807,15 +1707,6 @@
     }
   }
 
-  function probeDirectVideo(now) {
-    const channel = rtcControl();
-    if (!preferH264 || rtcVideoCommitted || !channel || (localHomeShown && !localHomeLeaving) ||
-        now < (rtc.videoRetryAt || 0) || (rtc.probeAt && now - rtc.probeAt < 12000)) return;
-    rtc.probeAt = now;
-    dropDecoder('rtc');
-    out.send(JSON.stringify({ type: 'video_route', route: 'probe' }), channel);
-  }
-
   function probeLinks() {
     if (!live() && !rtc?.ready) return;
     const now = performance.now();
@@ -1827,12 +1718,19 @@
     if (rtc?.ready && rtc.ctl.readyState === 'open' && rtc.ctl.bufferedAmount < RTC_CONTROL_BUFFER_LIMIT) {
       rtc.ctl.send(ping);
     }
+    const directControl = rtcControl();
+    if (preferH264 && !rtcVideoCommitted && directControl && rtc.controlSamples >= 2 && now - rtc.readyAt >= 2000 &&
+        (!rtc.probeAt || now - rtc.probeAt >= 12000)) {
+      rtc.probeAt = now;
+      dropDecoder('rtc');
+      out.send(JSON.stringify({ type: 'video_route', route: 'probe' }), directControl);
+    }
     const expectingVideo = !localHomeShown || localHomeLeaving;
     if (!engineRecovering && preferH264 && rtcVideoCommitted && expectingVideo && now - lastPaintAt > 5000) {
       if (!directFrameProbeAt) {
         directFrameProbeAt = now;
-        requestKeyFrame('rtc', true);
-      } else if (now - directFrameProbeAt >= 3000) fallBackDirectVideo(rtc);
+        requestKeyFrame('rtc');
+      } else if (now - directFrameProbeAt >= 3000) suspendRtc(rtc);
     }
     if (mediaWs?.readyState === WebSocket.OPEN) {
       if (now - lastMediaAt > 6500) connectVideoSocket();
@@ -1846,11 +1744,11 @@
         // The browser accepted compressed frames but never output a picture.
         retriedDecoder = true;
         initH264Decoder(h264Config, true);
-      } else if (waiting > 8000 && rtcVideoCommitted && frameRecoveryRetries < 2) {
+      } else if (waiting > 8000 && rtc?.ready && frameRecoveryRetries < 2) {
         frameRecoveryRetries++;
         frameRecoverySince = now;
-        fallBackDirectVideo(rtc);
-      } else if (waiting > 12000) {
+        retryRtc(rtc, 'no decoded video after key frame requests');
+      } else if (waiting > 12000 || (waiting > 8000 && rtc?.ready && frameRecoveryRetries >= 2)) {
         frameRecoveryRetries = 0;
         fallbackToJpeg(true);
       } else {
@@ -2002,14 +1900,14 @@
 
   function connectWebSocket() {
     if (stopped || !token) return;
-    const resumeSession = sessionId || undefined;
-    if (resumeSession) closeSignaling(true);
+    const resumeSession = canResumeDirect() ? sessionId : undefined;
+    if (resumeSession) closeSignaling();
     else closeTransport();
     const socket = openSocket('/ws');
     ws = socket;
     connectingSince = performance.now();
     connectTimer = setTimeout(() => { if (!wsAuthed) controlSocketLost(socket); }, CONNECT_TIMEOUT_MS);
-    if (!canResumeDirect()) pollTimer = setTimeout(scheduleFallbackPoll, 350);
+    if (!resumeSession) pollTimer = setTimeout(scheduleFallbackPoll, 350);
 
     socket.onopen = () => {
       if (ws !== socket) return;
@@ -2034,11 +1932,9 @@
         clearTimeout(pollTimer);
         pollTimer = null;
         stopFallbackPoll();
-        const resumed = resumeSession === msg.session;
-        if (resumed) {
-          if (rtc && !rtc.ready && !rtc.remoteSet && !rtc.restarting) closeRtc();
-          if (rtc) rtc.socket = socket;
-        } else if (resumeSession) {
+        const resumed = rtc && resumeSession === msg.session;
+        if (resumed) rtc.socket = socket;
+        else if (resumeSession) {
           closeRtc();
           closeVideoSocket();
           resetDecoder();
@@ -2051,7 +1947,7 @@
         engineRecovering = false;
         if (msg.engineRecovering === true) {
           showEngineRecovery(msg.engineReason || '');
-        } else if (!resumed || linkKind === 'lost' || linkKind === 'failed') {
+        } else if (!resumed) {
           if (!hasRenderedFrame) pictureHoldUntil = performance.now() + PICTURE_HOLD_MS;
           setLink('opening');
           if (preferH264) frameRecoverySince = lastControlAt;
@@ -2063,7 +1959,6 @@
         socket.send(JSON.stringify({ type: 'local_home', on: localHomeShown }));
         requestSound();
         loadLocalApps();
-        if (resumed && rtc?.restartAfterReconnect) restartRtcIce(rtc);
         beginRtc();
         probeLinks();
         if (!pingTimer) pingTimer = setInterval(probeLinks, 1500);
@@ -2089,11 +1984,10 @@
     // One controller uses the phone at a time: another is using it (4005), or another took it over (4006).
     if (code === 4005) { endedByPhone('in_use', nameInReason(reason)); return; }
     if (code === 4006) { endedByPhone('taken_over', nameInReason(reason)); return; }
-    const direct = canResumeDirect();
-    if (rtc?.restarting) rtc.restartAfterReconnect = true;
-    if (sessionId) closeSignaling(true);
-    else closeTransport();
-    if (!direct) {
+    if (canResumeDirect()) {
+      closeSignaling();
+    } else {
+      closeTransport();
       streamBadge.textContent = 'HTTP';
       if (wsOpenedOnce) state(words.disconnected);
       setLink(hasRenderedFrame || wsOpenedOnce ? 'lost' : 'connecting');
@@ -2101,7 +1995,7 @@
     }
     if (stopped || !token) return;
     wsConsecutiveFails++;
-    const retryMs = wsConsecutiveFails <= 1 ? 150 : wsConsecutiveFails <= 3 ? 1000 : 3000;
+    const retryMs = wsConsecutiveFails <= 1 ? 500 : wsConsecutiveFails <= 3 ? 1500 : 3500;
     reconnectTimer = setTimeout(connectWebSocket, retryMs);
   }
 
@@ -2546,43 +2440,9 @@
   }
 
   let composing = false, compositionEcho = '', echoTimer = 0;
-  // The phone takes up to 1000 characters a message; longer text, such as a paste, goes in order in parts.
-  const TEXT_PART = 1000;
   function commitText(text) {
     if (!text) return;
-    hideLocalComposition();
-    let part = '';
-    for (const ch of text) {
-      if (part.length + ch.length > TEXT_PART) { sendWsOrRest({ type: 'text', text: part }, 'text', { text: part }); part = ''; }
-      part += ch;
-    }
-    if (part) sendWsOrRest({ type: 'text', text: part }, 'text', { text: part });
-  }
-
-  // Text still being composed (pinyin, a word Gboard has not finished) shows in the phone's editor as it is typed.
-  // Only when the phone cannot show it does this page show it beside the cursor instead.
-  let hostComposes = true, composeText = '';
-  function sendCompose(text) {
-    composeText = text.slice(0, TEXT_PART);
-    if (!hostComposes) { showLocalComposition(); return; }
-    const channel = inputChannel();
-    if (!channel || screenLocked) return;
-    out.send(JSON.stringify({ type: 'compose', text: composeText }), channel);
-  }
-  function showLocalComposition() {
-    if (keyboardInset === null && !nativeKeyboard) {
-      imeInput.classList.toggle('composing', !!composeText);
-      imeInput.style.setProperty('--ime-width', `${Math.max(2, Array.from(composeText).length + 1)}em`);
-    } else {
-      imePreview.textContent = composeText;
-      imePreview.hidden = !composeText;
-      positionImePreview();
-    }
-  }
-  function hideLocalComposition() {
-    imeInput.classList.remove('composing');
-    imeInput.style.removeProperty('--ime-width');
-    imePreview.hidden = true;
+    sendWsOrRest({ type: 'text', text }, 'text', { text });
   }
 
   // ---- the app's own keyboard (iOS): a native text field takes the keys and composes Chinese and other scripts
@@ -2597,13 +2457,14 @@
       return;
     }
     if (typeof m.compose === 'string') {
-      if (!composeText) hostComposes = true;
-      sendCompose(m.compose);
+      imePreview.textContent = m.compose.slice(0, 200);
+      imePreview.hidden = !m.compose;
+      positionImePreview();
       return;
     }
     if (typeof m.text === 'string') {
-      composeText = '';
-      commitText(m.text);
+      imePreview.hidden = true;
+      commitText(m.text.slice(0, 4096));
       return;
     }
     const code = { Backspace: 67, Enter: 66 }[m.key];
@@ -2613,21 +2474,27 @@
   imeInput.addEventListener('compositionstart', () => {
     composing = true;
     compositionEcho = '';
-    hostComposes = true;
-    composeText = '';
+    imeInput.classList.add('composing');
   });
-  imeInput.addEventListener('compositionupdate', e => sendCompose(e.data || ''));
+  imeInput.addEventListener('compositionupdate', e => {
+    if (keyboardInset === null) {
+      imeInput.style.setProperty('--ime-width', `${Math.max(2, Array.from(e.data).length + 1)}em`);
+    } else {
+      imePreview.textContent = e.data;
+      imePreview.hidden = !e.data;
+      positionImePreview();
+    }
+  });
   imeInput.addEventListener('compositionend', e => {
     composing = false;
+    imeInput.classList.remove('composing');
+    imeInput.style.removeProperty('--ime-width');
+    imePreview.hidden = true;
     compositionEcho = e.data;
     clearTimeout(echoTimer);
     // WebKit can dispatch a final input event for the same committed text in this turn.
     echoTimer = setTimeout(() => { compositionEcho = ''; }, 0);
-    // Finished text replaces the composing text on the phone; nothing finished (Escape) removes it.
-    if (e.data) commitText(e.data);
-    else if (composeText) sendCompose('');
-    composeText = '';
-    hideLocalComposition();
+    commitText(e.data);
     resetImeInput();
   });
   imeInput.addEventListener('input', e => {
@@ -2685,41 +2552,15 @@
   });
   let qualityPreset = 'ultra';
   try { qualityPreset = localStorage.getItem('dd-remote-quality') || qualityPreset; } catch (_) {}
-  function trackDirectLatency(attempt, sample) {
-    const samples = attempt.videoRtt ||= [];
-    samples.push(sample);
-    if (samples.length > 6) samples.shift();
-    const floor = attempt.videoRttFloor ?? Math.min(...samples);
-    // A consistently high RTT may just be distance. Repeated spikes above this path's recent floor indicate
-    // queueing or instability, even when the encoder's send queue and ICE connection still look healthy.
-    const spikes = samples.filter(rtt => rtt >= Math.max(125, floor + 80, floor * 1.5)).length;
-    const previous = attempt.videoLimit;
-    let next = previous;
-    if (spikes >= 2) next = 'limited';
-    else if (previous && samples.length === 6 && spikes === 0) next = previous === 'limited' ? 'recovering' : undefined;
-    if (next === previous) return;
-    attempt.videoLimit = next;
-    attempt.videoRttFloor = next ? floor : undefined;
-    samples.length = 0;
-    updateQuality();
-  }
-
   function updateQuality() {
     if (!live()) return;
     const phone = devices.find(p => p.ip === currentIp);
     const limitTailcat = !rtcVideoCommitted && phone?.route === 'accountless' && phone.tailcatPath !== 'direct';
     const relay = !rtcVideoCommitted && (phone?.route === 'derp' || phone?.route === 'peerRelay');
-    // Keep a detected weak-link cap during a temporary video fallback on the same peer.
-    const limitDirect = preferH264 ? rtc?.videoLimit : undefined;
-    let maxFps = 60, maxKbps = 0;
-    if (limitTailcat) { maxFps = 10; maxKbps = 500; }
-    else if (relay) { maxFps = 15; maxKbps = 1000; }
-    else if (limitDirect === 'limited') { maxFps = 15; maxKbps = 800; }
-    else if (limitDirect === 'recovering') { maxFps = 30; maxKbps = 1600; }
     const text = JSON.stringify({
-      // Adjust the direct stream in place. Changing the preset scale would restart the encoder.
       type: 'quality', preset: limitTailcat ? 'smooth' : qualityPreset,
-      maxFps, maxKbps,
+      maxFps: limitTailcat ? 10 : relay ? 15 : 60,
+      maxKbps: limitTailcat ? 500 : relay ? 1000 : 0,
     });
     if (text === sentQuality) return;
     sentQuality = text;
@@ -3777,7 +3618,6 @@
       if (preferH264) {
         frameRecoverySince = performance.now();
         retriedDecoder = false;
-        probeDirectVideo(frameRecoverySince);
         requestKeyFrame();
       }
       leaveTimer = setTimeout(() => {

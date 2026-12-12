@@ -3,9 +3,9 @@
 
 <div align="center">
 
-<img src="../../design/logo-mark.svg" alt="DD-Remote" width="84" />
+<img src="../../design/logo-mark.svg" alt="jos" width="84" />
 
-# DD-Remote
+# jos
 
 Use os apps do seu celular Android em um computador, tablet ou outro celular, de onde estiver.<br />
 Sem precisar de root · A vaga de VPN fica livre · Sem configurar um servidor
@@ -30,7 +30,7 @@ Sem precisar de root · A vaga de VPN fica livre · Sem configurar um servidor
 - **Sem precisar de root.** Escolha entre depuração sem fio, depuração de rede, Shizuku ou root.
 - **Somente os apps que você permitir.** Apps que não forem selecionados não têm a tela transmitida nem recebem comandos remotos.
 - **Conexão direta quando disponível.** Conecte-se diretamente na mesma rede Wi-Fi ou ponto a ponto pela internet com WebRTC. Se a conexão direta falhar, o app usa um retransmissor criptografado.
-- **Sem configurar um servidor.** O Tailscale vem integrado e dispensa uma instalação separada. A vaga de VPN fica livre e você não precisa de uma conta do DD-Remote.
+- **Sem configurar um servidor.** O Tailscale vem integrado e dispensa uma instalação separada. A vaga de VPN fica livre e você não precisa de uma conta do jos.
 - **Uma interface em cinco plataformas.** O Controlador usa a mesma interface no macOS, Windows, Linux, Android e iOS.
 
 ## Como funciona

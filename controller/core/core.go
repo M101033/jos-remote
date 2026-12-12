@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 ybblab
 // SPDX-License-Identifier: Apache-2.0
 
-// Package core is the one core of every DD-Remote controller: macOS, Windows, Linux, Android and iOS. It joins
-// the owner's tailnet from user space (no Tailscale app, no VPN), finds the DD-Remote phones on it, opens a
+// Package core is the one core of every jos controller: macOS, Windows, Linux, Android and iOS. It joins
+// the owner's tailnet from user space (no Tailscale app, no VPN), finds the jos phones on it, opens a
 // loopback port for the phone the user picks, and serves the app's own pages (starting, signing in, the phone
 // list) so every platform shows the same ones. The window around it only shows a web view of Core.URL and passes
 // the pages' bridge messages (controller/README.md) to the system.
@@ -62,7 +62,7 @@ const controllerPrefix = "dd-remote-ctl-"
 var shellFiles embed.FS
 
 // ErrInUse means another running copy of the app already holds the state directory.
-var ErrInUse = errors.New("the state directory is in use by another copy of DD-Remote")
+var ErrInUse = errors.New("the state directory is in use by another copy of jos")
 
 // Options is what the window around the core tells it.
 type Options struct {
@@ -90,17 +90,21 @@ type Options struct {
 // Core is one running core.
 type Core struct {
 	// URL is the address of the app's pages, with this run's key; the window shows it.
-	URL      string
-	server   *tsnet.Server
-	shutdown func(then func())
+	URL         string
+	server      *tsnet.Server
+	accountless *accountlessStore
+	shutdown    func(then func())
 }
 
 // Stop ends the core: the pages, every phone tunnel and the tailnet. It returns within about two seconds.
 func (c *Core) Stop() { c.shutdown(nil) }
 
-// NetworkChanged asks the monitor to recheck the network described by the mobile app. An app resuming on the
-// same path must keep its live streams. The monitor handles resets when it detects an actual route change.
+// NetworkChanged tells the core that the device's network changed, where the system does not let it notice by
+// itself (Android hides network changes from native code).
 func (c *Core) NetworkChanged() {
+	if c.accountless != nil {
+		c.accountless.resetClients(false)
+	}
 	if sys := c.server.Sys(); sys != nil {
 		if mon, ok := sys.NetMon.GetOK(); ok {
 			mon.InjectEvent()
@@ -110,45 +114,38 @@ func (c *Core) NetworkChanged() {
 
 // hub is what the pages show: the tailnet state, the phones, and events, pushed to every open page.
 type hub struct {
-	mu                 sync.Mutex
-	version            string
-	revision           uint64
-	state              map[string]string
-	phones             []phone
-	clients            map[chan []byte]struct{}
-	lan                map[string]lanDevice
-	accountless        map[string]phone
-	presence           map[string]time.Time
-	presenceGeneration uint64
-	presenceWake       chan struct{}
-	presenceChecks     chan chan struct{}
-	startLAN           sync.Once
-	discoverLAN        func()
-	tailnetChecks      chan chan bool
-	tailnetDone        chan struct{}
+	mu             sync.Mutex
+	version        string
+	revision       uint64
+	state          map[string]string
+	phones         []phone
+	clients        map[chan []byte]struct{}
+	lan            map[string]lanDevice
+	accountless    map[string]phone
+	presence       map[string]time.Time
+	presenceChecks chan chan struct{}
+	startLAN       sync.Once
+	discoverLAN    func()
+	tailnetChecks  chan chan []byte
+	tailnetDone    chan struct{}
 }
 
 func newHub(version string) *hub {
 	return &hub{
 		version: version, state: map[string]string{"state": "starting"}, phones: []phone{},
 		lan: map[string]lanDevice{}, accountless: map[string]phone{}, clients: map[chan []byte]struct{}{},
-		presence: map[string]time.Time{}, presenceWake: make(chan struct{}, 1),
-		tailnetChecks: make(chan chan bool), tailnetDone: make(chan struct{}),
+		tailnetChecks: make(chan chan []byte), tailnetDone: make(chan struct{}),
 	}
 }
 
 func (h *hub) setTailnet(state map[string]string, phones []phone) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
-	peersChanged := !slices.Equal(h.phones, phones)
-	if maps.Equal(h.state, state) && !peersChanged {
+	if maps.Equal(h.state, state) && slices.Equal(h.phones, phones) {
 		return
 	}
 	h.state, h.phones = state, phones
 	h.publishSnapshotLocked()
-	if peersChanged {
-		h.wakePresence()
-	}
 }
 
 func (h *hub) publishSnapshotLocked() {
@@ -181,24 +178,24 @@ func (h *hub) snapshot() []byte {
 func (h *hub) snapshotLocked() []byte {
 	phones := h.phonesLocked()
 	now := time.Now()
-	listed := make(map[string]bool, len(phones))
 	for i := range phones {
 		p := &phones[i]
-		listed[p.IP] = true
 		p.Discoverable = p.Route != "accountless" && p.Online
 		p.Online = now.Before(h.presence[p.IP])
 	}
-	for ip, until := range h.presence {
-		addr, _ := netip.ParseAddr(ip)
-		if !listed[ip] && now.Before(until) && lanAddress(addr) {
-			phones = append(phones, phone{IP: ip, Route: "lan", Online: true})
-		}
-	}
-	slices.SortFunc(phones, func(a, b phone) int { return strings.Compare(a.IP, b.IP) })
 	data, _ := json.Marshal(map[string]any{
 		"version": h.version, "revision": h.revision, "state": h.state, "phones": phones,
 	})
 	return data
+}
+
+func (h *hub) tailnetErrorSnapshot() []byte {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	if h.state["state"] == "error" {
+		return h.snapshotLocked()
+	}
+	return nil
 }
 
 func (h *hub) hasPhone(ip string) bool {
@@ -255,7 +252,7 @@ func Start(opts Options) (*Core, error) {
 	// A proxy tool that captures traffic with a virtual interface and fake addresses is common; without this,
 	// tsnet binds to the physical interface and cannot reach Tailscale through it.
 	netns.SetEnabled(false)
-	// Tailscale's client uploads its logs to Tailscale's log server unless told not to. DD-Remote promises that
+	// Tailscale's client uploads its logs to Tailscale's log server unless told not to. jos promises that
 	// no server sees the owner's data, so the core opts out before tsnet reads the setting.
 	envknob.SetNoLogsNoSupport()
 	// Tailscale may also cache the tailnet's device list on disk in the clear; keep it in memory only (an
@@ -400,7 +397,7 @@ func Start(opts Options) (*Core, error) {
 		BaseContext:       func(net.Listener) context.Context { return ctx },
 	}
 	go shellSrv.Serve(ln)
-	go h.watchPresence(ctx, proxies.presenceTargets, proxies.checkPresence)
+	go h.watchPresence(ctx, proxies.checkPresence)
 
 	go func() {
 		joinTailnet(ctx, s, h, hostname, proxies, func(lc *local.Client) {
@@ -411,7 +408,7 @@ func Start(opts Options) (*Core, error) {
 	}()
 	// The non-secret boot nonce makes reloading the fixed shell port after a restart or sign-out a full
 	// document load instead of a same-document fragment change.
-	return &Core{URL: fmt.Sprintf("http://%s/?s=%s#k=%s", shellHost, bootNonce, key), server: s, shutdown: shutdown}, nil
+	return &Core{accountless: accountless, URL: fmt.Sprintf("http://%s/?s=%s#k=%s", shellHost, bootNonce, key), server: s, shutdown: shutdown}, nil
 }
 
 // joinTailnet brings the tailnet up and then watches for phones until ctx ends; the pages see every step.
@@ -435,7 +432,6 @@ func joinTailnet(ctx context.Context, s *tsnet.Server, h *hub, hostname string, 
 					proxies.accountless.resetClients(false)
 				}
 				proxies.networkChanged()
-				h.wakePresence()
 				h.push(map[string]any{"type": "network_changed"})
 			}
 		})
@@ -753,32 +749,33 @@ func shellHandler(h *hub, key, shellHost, shellOrigin string, proxies *proxySet,
 			http.Error(w, "post only", http.StatusMethodNotAllowed)
 			return
 		}
-		ctx := r.Context()
-		var presenceDone chan struct{}
-		if h.presenceChecks != nil {
-			// A foreground refresh should return what has answered. Slower probes keep running in the
-			// background and publish their results to the same list.
-			probe, stopProbe := context.WithTimeout(ctx, 4*time.Second)
-			defer stopProbe()
-			presenceDone = make(chan struct{})
-			go func() {
-				if !h.refreshPresence(probe) && ctx.Err() == nil {
-					h.wakePresence()
-				}
-				close(presenceDone)
-			}()
-		}
+		ctx, cancel := context.WithTimeout(r.Context(), 20*time.Second)
+		defer cancel()
 		sync, stopSync := context.WithTimeout(ctx, tailnetRefreshWait)
-		h.refreshTailnet(sync)
+		snapshot := h.refreshTailnet(sync)
 		stopSync()
-		if presenceDone != nil {
-			<-presenceDone
+		if snapshot == nil && ctx.Err() == nil {
+			// After the computer sleeps, Tailscale can take minutes to reconnect its device list. Answer with the
+			// devices it last listed and the Wi-Fi and accountless phones, which do not depend on it.
+			snapshot = h.snapshot()
 		}
-		if ctx.Err() != nil {
+		if snapshot != nil && h.presenceChecks != nil {
+			if h.refreshPresence(ctx) {
+				snapshot = h.snapshot()
+			} else {
+				snapshot = nil
+			}
+		}
+		if snapshot == nil {
+			if ctx.Err() == nil {
+				http.Error(w, "device service stopped", http.StatusServiceUnavailable)
+				return
+			}
+			http.Error(w, "device status did not sync", http.StatusGatewayTimeout)
 			return
 		}
 		w.Header().Set("Content-Type", "application/json")
-		w.Write(h.snapshot())
+		w.Write(snapshot)
 	})
 	api("/api/device", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -836,7 +833,7 @@ func shellHandler(h *hub, key, shellHost, shellOrigin string, proxies *proxySet,
 			http.Error(w, "not a local peer", http.StatusBadRequest)
 			return
 		}
-		h.rememberLAN(phone{Name: "DD-Remote", IP: addr.String(), Online: true, Route: "lan"})
+		h.rememberLAN(phone{Name: "jos", IP: addr.String(), Online: true, Route: "lan"})
 		w.WriteHeader(http.StatusNoContent)
 	})
 	api("/api/lan/verify", func(w http.ResponseWriter, r *http.Request) {
@@ -1013,18 +1010,10 @@ func shellHandler(h *hub, key, shellHost, shellOrigin string, proxies *proxySet,
 			return
 		}
 		id, _ := netip.ParseAddr(strings.TrimSpace(body.IP))
-		if body.Retry {
+		if body.Retry || !h.hasPhone(body.IP) || accountlessPrefix.Contains(id) {
 			ctx, cancel := context.WithTimeout(r.Context(), 3*time.Second)
 			defer cancel()
 			proxies.reroute(ctx, body.IP)
-		} else if accountlessPrefix.Contains(id) || !h.hasPhone(body.IP) {
-			// Try the saved address immediately while checking for a better route in the background.
-			targetIP := body.IP
-			go func() {
-				rctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
-				defer cancel()
-				proxies.reroute(rctx, targetIP)
-			}()
 		}
 		json.NewEncoder(w).Encode(map[string]any{
 			"url":      fmt.Sprintf("http://127.0.0.1:%d/_dd_auth?k=%s", port, url.QueryEscape(proxyKey)),
@@ -1164,7 +1153,6 @@ type phone struct {
 	IP           string `json:"ip"`
 	Online       bool   `json:"online"`
 	Discoverable bool   `json:"discoverable,omitempty"`
-	TailnetPeer  bool   `json:"tailnetPeer,omitempty"`
 	Route        string `json:"route,omitempty"`
 	TailcatPath  string `json:"tailcatPath,omitempty"`
 	DisplayName  string `json:"displayName,omitempty"`
@@ -1217,36 +1205,7 @@ func tailnetState(status *ipnstate.Status, hostname string) map[string]string {
 			if status.Self != nil && status.Self.DNSName != "" {
 				hostname = strings.TrimSuffix(status.Self.DNSName, ".")
 			}
-			out := map[string]string{"state": "running", "self": hostname}
-			if status.Self != nil {
-				if status.Self.Online {
-					out["online"] = "true"
-				} else {
-					out["online"] = "false"
-				}
-				if profile, ok := status.User[status.Self.UserID]; ok {
-					account := strings.TrimSpace(profile.LoginName)
-					if account == "" {
-						account = strings.TrimSpace(profile.DisplayName)
-					}
-					if account != "" {
-						out["account"] = account
-					}
-				}
-				if status.Self.Tags != nil && status.Self.Tags.Len() > 0 {
-					out["selfTagged"] = "true"
-				}
-			}
-			if status.CurrentTailnet != nil {
-				tailnet := strings.TrimSpace(status.CurrentTailnet.MagicDNSSuffix)
-				if tailnet == "" {
-					tailnet = strings.TrimSpace(status.CurrentTailnet.Name)
-				}
-				if tailnet != "" {
-					out["tailnet"] = tailnet
-				}
-			}
-			return out
+			return map[string]string{"state": "running", "self": hostname}
 		}
 	case ipn.Stopped.String():
 		return map[string]string{"state": "error"}
@@ -1258,35 +1217,36 @@ func tailnetState(status *ipnstate.Status, hostname string) map[string]string {
 const tailnetRefreshWait = 8 * time.Second
 
 // A manual refresh wakes the poller and waits for a usable status, including after an iOS foreground resume.
-func (h *hub) refreshTailnet(ctx context.Context) {
-	result := make(chan bool, 1)
+func (h *hub) refreshTailnet(ctx context.Context) []byte {
+	result := make(chan []byte, 1)
 	for ctx.Err() == nil {
 		select {
 		case h.tailnetChecks <- result:
 		case <-h.tailnetDone:
-			return
+			return h.tailnetErrorSnapshot()
 		case <-ctx.Done():
-			return
+			return nil
 		}
 		select {
-		case ready := <-result:
-			if ready {
-				return
+		case snapshot := <-result:
+			if snapshot != nil {
+				return snapshot
 			}
 		case <-h.tailnetDone:
-			return
+			return h.tailnetErrorSnapshot()
 		case <-ctx.Done():
-			return
+			return nil
 		}
 		sleepCtx(ctx, time.Second)
 	}
+	return nil
 }
 
 // Read and publish the current backend state and peers together.
 func watchTailnet(ctx context.Context, readStatus func(context.Context) (*ipnstate.Status, error), h *hub, hostname string) {
 	state := map[string]string{"state": "starting"}
 	list := []phone{}
-	var check chan bool
+	var check chan []byte
 	for ctx.Err() == nil {
 		probe, cancel := context.WithTimeout(ctx, 2*time.Second)
 		status, err := readStatus(probe)
@@ -1298,32 +1258,21 @@ func watchTailnet(ctx context.Context, readStatus func(context.Context) (*ipnsta
 			phase := state["state"]
 			// Tailscale may still report Running with its previous peer map while its map stream reconnects.
 			ready = phase != "starting" && (phase != "running" || status.Self != nil && status.Self.Online)
-			if phase == "running" && status.Self != nil && status.Self.UserID != 0 {
-				selfTagged := status.Self.Tags != nil && status.Self.Tags.Len() > 0
-				filtered := 0
+			if phase == "running" && status.Self != nil && status.Self.UserID != 0 &&
+				(status.Self.Tags == nil || status.Self.Tags.Len() == 0) {
 				for _, p := range status.Peer {
-					if !strings.HasPrefix(strings.ToLower(p.HostName), "dd-remote-") || isController(p.HostName) {
+					// The Android transport accepts personal devices owned by the same user.
+					if p.UserID != status.Self.UserID || p.ShareeNode || p.AltSharerUserID != 0 ||
+						(p.Tags != nil && p.Tags.Len() != 0) {
 						continue
 					}
-					// The Android transport accepts personal devices owned by the same user.
-					if selfTagged || p.UserID != status.Self.UserID || p.ShareeNode || p.AltSharerUserID != 0 ||
-						(p.Tags != nil && p.Tags.Len() != 0) {
-						filtered++
+					if !strings.HasPrefix(strings.ToLower(p.HostName), "dd-remote-") || isController(p.HostName) {
 						continue
 					}
 					ip := phoneAddress(p.TailscaleIPs)
 					if ip.IsValid() {
-						next = append(next, phone{
-							Name:        p.HostName,
-							IP:          ip.String(),
-							Online:      p.Online,
-							TailnetPeer: true,
-							Route:       tailnetRoute(p),
-						})
+						next = append(next, phone{Name: p.HostName, IP: ip.String(), Online: p.Online, Route: tailnetRoute(p)})
 					}
-				}
-				if filtered > 0 {
-					state["filteredPeers"] = strconv.Itoa(filtered)
 				}
 				sort.Slice(next, func(i, j int) bool { return next[i].Name < next[j].Name })
 			}
@@ -1336,7 +1285,11 @@ func watchTailnet(ctx context.Context, readStatus func(context.Context) (*ipnsta
 		list = next
 		h.setTailnet(state, list)
 		if check != nil {
-			check <- ready
+			var snapshot []byte
+			if ready {
+				snapshot = h.snapshot()
+			}
+			check <- snapshot
 			check = nil
 		}
 		timer := time.NewTimer(3 * time.Second)
@@ -1820,26 +1773,18 @@ func (ps *proxySet) open(ip, name string) (int, string, error) {
 	}
 	p := &proxy{listener: ln, name: name, target: target}
 	rp := &httputil.ReverseProxy{}
-	tlsSessions := tls.NewLRUClientSessionCache(16)
 	transport := &http.Transport{
 		DialTLSContext: func(ctx context.Context, network, address string) (net.Conn, error) {
-			host, _, _ := net.SplitHostPort(address)
-			endpoint, _ := netip.ParseAddr(host)
-			timeout := 8 * time.Second
-			if accountlessPrefix.Contains(endpoint) {
-				// Leave time for Tailcat's relay handshake and then TLS to the phone.
-				timeout = 12 * time.Second
-			}
-			ctx, cancel := context.WithTimeout(ctx, timeout)
+			ctx, cancel := context.WithTimeout(ctx, 8*time.Second)
 			defer cancel()
 			rawConn, err := ps.dial(ctx, network, address)
 			if err != nil {
 				return nil, err
 			}
+			host, _, _ := net.SplitHostPort(address)
 			conn := tls.Client(rawConn, &tls.Config{
 				MinVersion:         tls.VersionTLS12,
 				InsecureSkipVerify: true,
-				ClientSessionCache: tlsSessions,
 				VerifyPeerCertificate: func(raw [][]byte, _ [][]*x509.Certificate) error {
 					// A changed alternate address never triggers an identity replacement for the original address.
 					if host == ip {
@@ -2033,13 +1978,6 @@ func (ps *proxySet) resetPin(ip, newPin string, forget bool) error {
 		}
 	}
 	ps.mu.Unlock()
-	if ps.hub != nil && (forget || old != clean) {
-		cleared := make([]string, 0, len(affected))
-		for _, addr := range affected {
-			cleared = append(cleared, addr.String())
-		}
-		ps.hub.clearPresence(cleared...)
-	}
 	for _, p := range closing {
 		p.close()
 	}
@@ -2075,13 +2013,7 @@ func (ps *proxySet) writeToken(ip, expected, token string) error {
 	if expected != "" && pin != expected {
 		return errors.New("device identity changed before pairing completed")
 	}
-	if err := ps.tokens.set(pin, token); err != nil {
-		return err
-	}
-	if ps.hub != nil {
-		ps.hub.wakePresence()
-	}
-	return nil
+	return ps.tokens.set(pin, token)
 }
 
 // pinFor returns the verified SHA-256 hex of the phone's TLS public key (SPKI), or empty if not yet seen.

@@ -44,7 +44,7 @@ private const val WEBSITE_URL = "https://$WEBSITE_HOST"
 private const val SOURCE_URL = "https://github.com/ybblab/DD-Remote"
 
 /**
- * About DD-Remote: identity and version, read-only phone specs, official links & help, and a quiet
+ * About jos: identity and version, read-only phone specs, official links & help, and a quiet
  * collapsible Advanced section (certificate security code & revoke all devices) kept out of the way until opened.
  */
 @Composable

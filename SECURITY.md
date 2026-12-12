@@ -6,10 +6,10 @@
 **Report vulnerabilities privately** through the repository's "Report a vulnerability" page. Please do not open
 public issues for them. / 请通过仓库的私密漏洞报告提交，不要公开 Issue。
 
-## What DD-Remote is, and what it exposes / 它是什么，会暴露什么
+## What jos is, and what it exposes / 它是什么，会暴露什么
 
-DD-Remote runs a small engine as the Android **shell** user and streams one **virtual display** to a
-paired DD-Remote client. Whoever holds a paired controller can operate the apps you allowed on that display.
+jos runs a small engine as the Android **shell** user and streams one **virtual display** to a
+paired jos client. Whoever holds a paired controller can operate the apps you allowed on that display.
 Be clear about these guarantees and limits:
 
 - **Tailnet and opt-in local access.** The Tailnet service hands HTTPS/WebSocket connections to
@@ -53,11 +53,11 @@ Be clear about these guarantees and limits:
   notifications (with quick Disconnect and Stop remote actions).
   HTTP fallback is registered in the same session list. Disconnecting from the phone ends that controller's
   unlock grants, so another connection requires the access password again.
-- **Cannot run hidden from the phone's owner.** Remote only starts, and only keeps running, while DD-Remote may post
+- **Cannot run hidden from the phone's owner.** Remote only starts, and only keeps running, while jos may post
   notifications and its *Remote control session*, *Security alerts* and *Camera, microphone and location use*
   channels are on (the session channel must also show in the status bar). Turning any of them off stops remote
   within seconds and records why in the log. The session notification is posted again if swiped away, and on a
-  lock screen that hides notification content it still says that remote is on. Setting DD-Remote up still needs
+  lock screen that hides notification content it still says that remote is on. Setting jos up still needs
   the phone unlocked in hand (developer options, a shell path, a biometric-confirmed pairing code).
 - **Camera, microphone and location alerts.** The engine observes Android's app-op activity (the
   shell identity holds `WATCH_APPOPS`) and reports each app with a task on its virtual display that starts or stops
@@ -65,7 +65,7 @@ Be clear about these guarantees and limits:
   shows one notification per use, which cannot be swiped away while the use lasts and offers *Close app* and
   *Stop remote*, and the connection log keeps its start, end and the devices connected.
 - **Encrypted at rest with hardware-held keys.** The connection log (each line), the list of paired devices and the
-  private key DD-Remote uses for Wireless debugging are encrypted with AES-256-GCM. Each store's data key is kept
+  private key jos uses for Wireless debugging are encrypted with AES-256-GCM. Each store's data key is kept
   only wrapped by a non-exportable AES key inside Android Keystore (StrongBox when present, otherwise the TEE).
   The phone's TLS identity and the HMAC keys sealing the log and the access password are Keystore keys
   themselves. A copy of the app's files (backup, forensic image, root on another device) is unreadable without
@@ -86,7 +86,7 @@ Be clear about these guarantees and limits:
 - **Network debugging warning.** Starting the engine via Network debugging relies on Android's own unencrypted
   ADB port 5555, which other devices on the same Wi-Fi can reach. Prefer Wireless debugging (TLS-paired) or
   Shizuku, and turn ADB port 5555 off immediately if you ever use it temporarily on a trusted network.
-- **App allowlist scope.** Choose each app explicitly. DD-Remote checks visible task ownership before forwarding
+- **App allowlist scope.** Choose each app explicitly. jos checks visible task ownership before forwarding
   video and directs input to the allowed foreground app's Android UID on the virtual display. Removing an app ends
   active sessions. Android governs inter-app navigation and system windows. An allowed app can display data
   obtained from other apps through Android APIs or its own network.
@@ -96,6 +96,6 @@ Be clear about these guarantees and limits:
   route or the engine cannot confirm task ownership, forwarding stops. Forwarded playback uses a loop-back route
   away from the Android speaker. The engine releases the route when the last unlocked listener leaves.
 - **Data kept on the phone.** Global media volume and app notifications are outside remote control. The phone still
-  shows its own DD-Remote safety notifications.
+  shows its own jos safety notifications.
 
 Only the latest release receives security fixes. / 只有最新版本会收到安全修复。

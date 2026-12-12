@@ -73,7 +73,7 @@ class AeadBox(private val key: SecretKey, label: String) : Sealer {
 }
 
 /**
- * Envelope encryption for what DD-Remote keeps on disk, the standard Android Keystore pattern:
+ * Envelope encryption for what jos keeps on disk, the standard Android Keystore pattern:
  *
  * - a 256-bit AES key made inside Android Keystore (StrongBox when the phone has one, otherwise the TEE). It never
  *   leaves the secure hardware; the app can only ask it to wrap and unwrap;

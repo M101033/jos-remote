@@ -4,7 +4,6 @@
 import Darwin
 import Ddcore
 import LocalAuthentication
-import Network
 import Security
 import UIKit
 import WebKit
@@ -13,7 +12,7 @@ import WebKit
 /// core (linked in as a library; iOS allows no helper process), shows its pages and the phone's in WKWebView, and
 /// does for the pages what only the system can (controller/README.md lists the messages).
 
-/// The design/ui.css canvas. DD-Remote has one light appearance; Info.plist keeps the app in it.
+/// The design/ui.css canvas. jos has one light appearance; Info.plist keeps the app in it.
 private let canvasColor = UIColor(red: 0xF5 / 255.0, green: 0xF6 / 255.0, blue: 0xF8 / 255.0, alpha: 1)
 
 private func zh() -> Bool {
@@ -94,10 +93,6 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKScriptMess
     private var web: WKWebView!
     private let host = CoreHost()
     private let worker = DispatchQueue(label: "ddremote.core")
-    /// iOS tells the core nothing when the phone moves to another network; this watches for it.
-    private let pathMonitor = NWPathMonitor()
-    private let networkQueue = DispatchQueue(label: "ddremote.network")
-    private var networkInterface = ""
     private var shellURL: URL?
     private var tunnelPort: Int?
     private var lanBrowser: NetServiceBrowser?
@@ -193,7 +188,7 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKScriptMess
         cover.backgroundColor = canvasColor
         cover.translatesAutoresizingMaskIntoConstraints = false
         let name = UILabel()
-        name.text = zh() ? "DD远程" : "DD-Remote"
+        name.text = zh() ? "极" : "jos"
         name.font = .systemFont(ofSize: 22, weight: .semibold)
         name.textColor = .label
         let spinner = UIActivityIndicatorView(style: .medium)
@@ -215,7 +210,6 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKScriptMess
     override func viewDidLoad() {
         super.viewDidLoad()
         host.onRestart = { [weak self] in self?.startCore() }
-        watchNetwork()
         startCore()
     }
 
@@ -273,16 +267,6 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKScriptMess
     private var updatesDirectory: URL {
         FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("updates", isDirectory: true)
-    }
-
-    /// Names the interface iOS now sends traffic through, so the core moves its connections to it at once.
-    private func watchNetwork() {
-        pathMonitor.pathUpdateHandler = { [weak self] path in
-            let name = path.status == .satisfied ? (path.availableInterfaces.first?.name ?? "") : ""
-            self?.networkInterface = name
-            DdcoreSetNetwork("", name)
-        }
-        pathMonitor.start(queue: networkQueue)
     }
 
     private func startCore() {
@@ -343,11 +327,6 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKScriptMess
 
     /// Reopen the event stream after WebKit has been suspended, including while Safari completed sign-in.
     func didBecomeActive() {
-        // The network may have changed while iOS kept the app suspended.
-        networkQueue.async { [weak self] in
-            guard let self else { return }
-            DdcoreSetNetwork("", self.networkInterface)
-        }
         guard let url = shellURL, let port = url.port else { return }
         var components = URLComponents()
         components.scheme = "http"
@@ -441,7 +420,7 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKScriptMess
         let allowed = frame.isMainFrame && origin.protocol == "http" && origin.host == "127.0.0.1"
             && origin.port == shellURL?.port && type == .camera
         // Only this app's own page asks, so WebKit's own prompt (which names 127.0.0.1) is skipped; the system's
-        // camera permission, which names DD-Remote, still decides.
+        // camera permission, which names jos, still decides.
         decisionHandler(allowed ? .grant : .deny)
     }
 
@@ -652,7 +631,7 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKScriptMess
             eval("window.ddUnlockResult && window.ddUnlockResult(false)")
             return
         }
-        context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: zh() ? "解锁 DD远程 的远程画面" : "Unlock DD-Remote's remote screen") { [weak self] ok, _ in
+        context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: zh() ? "解锁 极 的远程画面" : "Unlock jos's remote screen") { [weak self] ok, _ in
             DispatchQueue.main.async { self?.eval("window.ddUnlockResult && window.ddUnlockResult(\(ok ? "true" : "false"))") }
         }
     }

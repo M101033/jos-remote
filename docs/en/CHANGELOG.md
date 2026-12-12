@@ -8,19 +8,9 @@
 All notable changes to DD-Remote are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
-## [0.3.0]
-
-- **Automatic online status for paired devices.** The controller checks when you open it, return to it, or regain network access. Each device updates as soon as it responds. You can select Connect while the check is in progress.
-- **Faster first picture and automatic recovery after network changes.** The app prefers a direct connection when both devices are on the same Wi‑Fi network. After a switch between Wi‑Fi and mobile data, it keeps a working direct connection or tries to re-establish it within the current session. Tailcat reconnects sooner after detecting a network change, and the iPhone controller now detects network changes as they happen.
-- **Smoother video and more responsive touch on weak connections.** The controller lowers the frame rate and bitrate during repeated latency spikes and raises them gradually as the connection stabilizes. If video stalls, it can switch to a fallback while touch continues over a working direct connection.
-- **Type directly into Android apps.** Remote input supports live Pinyin composition, emoji, and pasting long text. The host restores your usual keyboard when the session ends. Touch responds sooner when opening apps, and failures show a clearer reason.
-- **Clearer pairing, connection status, and access password verification.** Both devices show the signed-in Tailscale account and network. The host indicates when it is waiting for approval or reconnecting. You can switch to screen lock verification if the system prompt does not appear. Fixed a premature disconnect when access password verification took too long.
-
-When upgrading from 0.2.2, update both the host and the controller. The host requires Android 13 or later and supports 64-bit `arm64-v8a` and `x86_64` devices. The iPhone and iPad package requires self-signing. Self-signed Windows and macOS installers may trigger system warnings. The macOS installer has not been notarized by Apple.
-
 ## [0.2.2] - 2026-12-09
 
-- More reliable connections: the controller reconnects after the Android device idles, sleeps, or reopens DD-Remote.
+- More reliable connections: the controller reconnects after the Android device idles, sleeps, or reopens jos.
 - If the host loses access, the controller asks you to re-authorize, and the picture returns once you do.
 - Fixed the controller layout breaking on some Windows computers.
 - Offline devices can still be tried, with tips when the connection fails.
@@ -42,7 +32,7 @@ When upgrading from 0.2.2, update both the host and the controller. The host req
 
 ## [0.1.0] - 2026-12-05
 
-The first public release of DD-Remote. Install Host on the Android 13+ phone you want to control and
+The first public release of jos. Install Host on the Android 13+ phone you want to control and
 Controller on the device you use to control it. The iPhone and iPad package requires self-signing.
 
 ### Added
@@ -58,7 +48,7 @@ Controller on the device you use to control it. The iPhone and iPad package requ
   lock; system Back works on Android. Release files for the Windows, Linux and Android controllers.
 - Controllers are named `dd-remote-ctl-<platform>-<name>` on the tailnet, so phones and controllers never mix in
   the phone list; a Mac controller signed in before takes the new name when it starts.
-- Owner protection on the phone: remote only runs while its notifications can be shown. Turning off DD-Remote's
+- Owner protection on the phone: remote only runs while its notifications can be shown. Turning off jos's
   notifications, or its session, security or privacy channel, stops remote at once and logs why; the session
   notification comes back if swiped away and still shows on a lock screen that hides notification content.
 - A notification and a log entry each time an app on the virtual screen uses the camera, microphone or location,

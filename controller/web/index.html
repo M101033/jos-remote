@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="color-scheme" content="light">
-  <title>DD-Remote</title>
+  <title>jos</title>
   <link rel="stylesheet" href="/ui.css">
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
@@ -14,7 +14,7 @@
     <section id="pair-panel" class="pair" hidden>
       <img class="mark" src="/logo.svg" alt="">
       <h1 class="t-large" data-i18n="pairTitle">Pair this device</h1>
-      <p class="t-small" data-i18n="pairHelp">On your Android device, open DD-Remote and tap Add a device. Confirm the verification code, then enter the 6-digit code.</p>
+      <p class="t-small" data-i18n="pairHelp">On your Android device, open jos and tap Add a device. Confirm the verification code, then enter the 6-digit code.</p>
       <div id="pair-key" class="pair-key" hidden>
         <div class="pair-key-top">
           <span class="pair-key-label">
@@ -157,7 +157,7 @@
         <div class="desk-intro-card" role="dialog" aria-modal="true" aria-labelledby="desk-intro-title" aria-describedby="desk-intro-points">
           <button id="desk-intro-close" class="icon-btn desk-intro-x" type="button" data-tip="done"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           <span class="desk-intro-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="6" height="6" rx="1.6"/><rect x="13.5" y="4.5" width="6" height="6" rx="1.6"/><rect x="4.5" y="13.5" width="6" height="6" rx="1.6"/><rect x="13.5" y="13.5" width="6" height="6" rx="1.6"/></svg></span>
-          <h2 id="desk-intro-title" class="desk-intro-title" data-i18n="deskIntroTitle">Your DD-Remote app desktop</h2>
+          <h2 id="desk-intro-title" class="desk-intro-title" data-i18n="deskIntroTitle">Your jos app desktop</h2>
           <ul id="desk-intro-points" class="desk-intro-points">
             <li><span class="desk-intro-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span data-i18n="deskIntroApps">Only the apps allowed on the Android device appear here</span></li>
             <li><span class="desk-intro-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg></span><span data-i18n="deskIntroPrivate">Apps you open run on their own virtual screen while the Android device stays locked</span></li>
@@ -404,7 +404,7 @@
         <div id="settings-about" class="sheet-body" hidden>
           <div class="about-hero">
             <img class="about-logo" src="/logo.svg" alt="">
-            <h3 class="t-page" data-i18n="brand">DD-Remote</h3>
+            <h3 class="t-page" data-i18n="brand">jos</h3>
             <p id="about-version" class="t-small"></p>
             <p class="t-small muted" data-i18n="aboutTagline">Secure remote access to your Android device</p>
           </div>
@@ -472,9 +472,9 @@
         <!-- Sub-page: Privacy policy -->
         <div id="settings-privacy" class="sheet-body" hidden>
           <section class="sgroup">
-            <p class="t-small privacy-intro" data-i18n="privIntro">DD-Remote lets your own devices control your Android device. Here is what stays local, where traffic goes, and who can see it.</p>
+            <p class="t-small privacy-intro" data-i18n="privIntro">jos lets your own devices control your Android device. Here is what stays local, where traffic goes, and who can see it.</p>
             <div class="info-panel privacy-list">
-              <div class="info-item"><span class="info-value" data-i18n="priv1Title">Account and data collection</span><span class="info-hint" data-i18n="priv1Body">DD-Remote uses your Tailscale account to connect your devices. DD-Remote does not collect your screen, input or personal data.</span></div>
+              <div class="info-item"><span class="info-value" data-i18n="priv1Title">Account and data collection</span><span class="info-hint" data-i18n="priv1Body">jos uses your Tailscale account to connect your devices. jos does not collect your screen, input or personal data.</span></div>
               <div class="info-item"><span class="info-value" data-i18n="priv2Title">End-to-end encrypted between your devices</span><span class="info-hint" data-i18n="priv2Body">Screen video and input are end-to-end encrypted between the Android device and the paired controller.</span></div>
               <div class="info-item"><span class="info-value" data-i18n="priv3Title">External network services used</span><span class="info-hint" data-i18n="priv3Body">Tailscale connects your devices and processes their network addresses. Public STUN servers may be used to establish an encrypted direct connection.</span></div>
               <div class="info-item"><span class="info-value" data-i18n="priv4Title">Stored locally</span><span class="info-hint" data-i18n="priv4Body">Pairing tokens and key pins stay only on your devices and are deleted immediately when removed or signed out.</span></div>

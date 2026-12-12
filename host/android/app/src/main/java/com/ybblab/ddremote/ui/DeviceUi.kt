@@ -48,7 +48,7 @@ internal fun platformName(platform: String): String = when (platform) {
 @Composable
 internal fun clientName(client: String): String = if (client == "app") stringResource(R.string.ui_client_app) else ""
 
-/** The controller platform and DD-Remote client, when reported. */
+/** The controller platform and jos client, when reported. */
 @Composable
 internal fun deviceKind(platform: String, client: String): String =
     listOf(platformName(platform), clientName(client)).filter { it.isNotEmpty() }.joinToString(" · ")

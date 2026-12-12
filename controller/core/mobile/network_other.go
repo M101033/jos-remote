@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 ybblab
 // SPDX-License-Identifier: Apache-2.0
 
-//go:build !android && !darwin
+//go:build !android
 
 package ddcore
 

@@ -13,7 +13,7 @@
 
     <!-- Welcome -->
     <string name="ui_welcome_title">Use your phone from another device</string>
-    <string name="ui_welcome_body">Connect to DD-Remote from a computer, tablet, or phone.</string>
+    <string name="ui_welcome_body">Connect to jos from a computer, tablet, or phone.</string>
     <string name="ui_platform_mac">Mac</string>
     <string name="ui_platform_windows">Windows</string>
     <string name="ui_platform_linux">Linux</string>
@@ -29,7 +29,7 @@
 
     <!-- Step 1: authorization -->
     <string name="ui_access_step_title">Authorize this phone</string>
-    <string name="ui_access_step_desc">Allow DD-Remote to create a separate screen.</string>
+    <string name="ui_access_step_desc">Allow jos to create a separate screen.</string>
     <string name="ui_access_method_group">Authorization method</string>
     <string name="ui_access_others">I have Shizuku, root or ADB</string>
     <string name="ui_access_others_desc">Setup and recovery after restart vary by method.</string>
@@ -42,22 +42,15 @@
     <!-- Battery & background running -->
     <string name="ui_battery_group">Background running</string>
     <string name="ui_battery_title">Battery optimization</string>
-    <string name="ui_battery_desc">Keep DD-Remote reachable while the screen stays locked</string>
+    <string name="ui_battery_desc">Keep jos reachable while the screen stays locked</string>
     <string name="ui_battery_ok">Unrestricted</string>
     <string name="ui_battery_restricted">May be paused</string>
-    <string name="ui_battery_footer">If remote control drops after the screen locks, set DD-Remote to Unrestricted in Android battery settings.</string>
+    <string name="ui_battery_footer">If remote control drops after the screen locks, set jos to Unrestricted in Android battery settings.</string>
 
     <!-- Step 2: remote access / Tailscale -->
     <string name="ui_remote_step_title">Choose how to connect</string>
     <string name="ui_tailnet_off">Not signed in</string>
     <string name="ui_tailnet_needs_login">Waiting for sign-in</string>
-    <string name="ui_tailnet_needs_approval">Waiting for approval</string>
-    <string name="ui_tailnet_approval_note">Ask your Tailscale network administrator to approve this Android device. It will connect automatically once approved.</string>
-    <string name="ui_tailnet_reconnecting">Reconnecting</string>
-    <string name="ui_tailnet_reconnecting_note">Signed in to Tailscale, but this Android device cannot reach Tailscale servers right now. Check your internet or proxy settings.</string>
-    <string name="ui_tailnet_tagged">Tagged device</string>
-    <string name="ui_tailnet_tagged_note">This Android device has Tailscale tags. DD-Remote only connects personal devices owned by the same user; remove the tags or sign in with a personal account.</string>
-    <string name="ui_tailnet_remote_off_note">Signed in to Tailscale, but Remote on Home is off. Turn on Remote before connecting from another device.</string>
     <string name="ui_tailnet_signed_in">Signed in</string>
     <string name="ui_tailnet_open_browser">Open in this device’s browser</string>
     <string name="ui_tailnet_qr">Scan with another device</string>
@@ -84,7 +77,7 @@
     <string name="ui_apps_none">None yet</string>
     <string name="ui_apps_all_count">All apps</string>
     <string name="ui_ready_on_other">On the controlling device</string>
-    <string name="ui_ready_how1">Open DD-Remote and choose Add device.</string>
+    <string name="ui_ready_how1">Open jos and choose Add device.</string>
     <string name="ui_ready_how2">Pair using your chosen connection method and check the verification code.</string>
     <string name="ui_ready_how3">Enter your access password to start.</string>
     <string name="ui_open_access">Set up</string>
@@ -99,7 +92,7 @@
     <string name="ui_devices_note">A removed device needs a new pairing code to connect again.</string>
     <string name="ui_add_device">Add a device</string>
     <string name="ui_last_seen">Last connected %1$s</string>
-    <string name="ui_client_app">DD-Remote app</string>
+    <string name="ui_client_app">jos app</string>
     <string name="ui_route_lan">Same Wi-Fi</string>
     <string name="ui_route_p2p">Internet direct</string>
     <string name="ui_route_tailnet">Via Tailscale</string>
@@ -147,9 +140,7 @@
     <string name="ui_network_error_short">Error</string>
     <string name="ui_network_tailnet_footer">Sign in with the same Tailscale account on both devices to connect across networks.</string>
     <string name="ui_group_addresses">Network details</string>
-    <string name="ui_network_name_hint">The name other devices see in DD-Remote</string>
-    <string name="ui_network_tailnet_account">Tailscale account &amp; network</string>
-    <string name="ui_network_tailnet_account_hint">Check that your controller shows the same account and network</string>
+    <string name="ui_network_name_hint">The name other devices see in jos</string>
     <string name="ui_network_tailnet_ip">Tailscale address</string>
     <string name="ui_network_tailnet_ip_hint">For authorized devices on your Tailscale network</string>
     <string name="ui_follow_system">Follow system</string>
@@ -205,7 +196,7 @@
 
     <!-- Help -->
     <string name="ui_help_title">Help &amp; troubleshooting</string>
-    <string name="ui_help_intro">DD-Remote checked these for you:</string>
+    <string name="ui_help_intro">jos checked these for you:</string>
     <string name="ui_check_access_ok">Authorization is ready</string>
     <string name="ui_check_access_bad">Authorization needs attention</string>
     <string name="ui_check_access_why">System authorization is needed to create a separate screen. If it stops working after a restart, check your selected method.</string>
@@ -218,22 +209,11 @@
     <string name="ui_check_tailnet_ok">Cross-network access ready</string>
     <string name="ui_check_tailnet_bad">No cross-network method ready</string>
     <string name="ui_check_tailnet_why">Use Tailscale or Tailcat across networks. On the same Wi‑Fi, you can use a local connection.</string>
-    <string name="ui_check_input_bad">Remote input was blocked by Android</string>
-    <string name="ui_check_input_why">Check the simulated input / security debugging toggle in Developer options, then restart Wireless debugging or Shizuku.</string>
-    <string name="ui_access_input_denied_title">Android blocked remote input</string>
-    <string name="ui_access_input_denied_meta">Last blocked at %1$s · %2$s</string>
-    <string name="ui_access_input_screen_on">Screen was on</string>
-    <string name="ui_access_input_screen_off">Screen was off</string>
-    <string name="ui_access_input_denied_desc">Open Developer options and enable the simulated input / security debugging toggle (or disable permission monitoring), then restart Wireless debugging or Shizuku.</string>
-    <string name="ui_open_developer_options">Open Developer options</string>
-    <string name="ui_access_input_hint">If the screen shows on your controller but taps or swipes are rejected, open Developer options and enable the simulated input / security debugging toggle (or disable permission monitoring), then restart Wireless debugging or Shizuku.</string>
     <string name="ui_faq">Common questions</string>
     <string name="ui_faq_not_found_q">The other device doesn\'t show this Android device</string>
-    <string name="ui_faq_not_found_a">Check that remote access is on. On the same Wi-Fi, enable local access. Across networks, use a Tailcat invitation, or confirm both devices show the same Tailscale account &amp; network and are online.</string>
-    <string name="ui_faq_input_denied_q">I can see the screen, but taps or swipes are blocked</string>
-    <string name="ui_faq_input_denied_a">In Developer options, turn on the simulated input / security debugging toggle (or disable permission monitoring), then restart Wireless debugging or Shizuku. If input only stops while the physical screen is completely off, also set DD-Remote battery usage to Unrestricted.</string>
+    <string name="ui_faq_not_found_a">Check that remote access is on. On the same Wi-Fi, enable local access. Across networks, use a Tailcat invitation or sign in with the same Tailscale account.</string>
     <string name="ui_faq_reboot_q">It stopped working after the Android device restarted</string>
-    <string name="ui_faq_reboot_a">Open DD-Remote and check the authorization and connection prompts. With root, the app tries to resume if remote access was on before the restart and authorization is still valid.</string>
+    <string name="ui_faq_reboot_a">Open jos and check the authorization and connection prompts. With root, the app tries to resume if remote access was on before the restart and authorization is still valid.</string>
     <string name="ui_faq_slow_q">The picture is slow or blurry</string>
     <string name="ui_faq_slow_a">Try a local connection on the same Wi‑Fi. If video stutters across networks, try lowering picture quality on the controller.</string>
     <string name="ui_faq_app_q">An app won\'t open or shows black</string>
@@ -253,9 +233,9 @@
     <string name="ui_pair_where_notification">Notification</string>
     <string name="ui_pair_where_split">Split screen</string>
     <string name="ui_pair_where_tile">Quick Settings</string>
-    <string name="ui_pair_where_notification_how">When the pop-up shows, pull down the notifications and type it in the DD-Remote notification.</string>
-    <string name="ui_pair_where_split_how">Put DD-Remote and Settings side by side, then type it in DD-Remote.</string>
-    <string name="ui_pair_where_tile_how">Add the DD-Remote tile to Quick Settings, then type it there.</string>
+    <string name="ui_pair_where_notification_how">When the pop-up shows, pull down the notifications and type it in the jos notification.</string>
+    <string name="ui_pair_where_split_how">Put jos and Settings side by side, then type it in jos.</string>
+    <string name="ui_pair_where_tile_how">Add the jos tile to Quick Settings, then type it there.</string>
     <string name="ui_pair_where_open">Set up</string>
     <string name="virtual_home_search">Search apps</string>
     <string name="virtual_home_no_match">No app matches</string>
@@ -273,7 +253,7 @@
     <string name="ui_password_rule_remove">After 5 consecutive wrong attempts</string>
     <string name="ui_password_rule_remove_desc">The device is removed and needs a new pairing code from this Android device.</string>
     <string name="ui_password_rule_alert">Every wrong try</string>
-    <string name="ui_password_rule_alert_desc">DD-Remote records the failed attempt and sends a security alert.</string>
+    <string name="ui_password_rule_alert_desc">jos records the failed attempt and sends a security alert.</string>
     <string name="ui_password_forgot">If you forget the password, you can change it here using the Android device’s screen lock or biometrics.</string>
     <string name="ui_password_new_title">Set an access password</string>
     <string name="ui_password_change_title">New access password</string>
@@ -289,10 +269,8 @@
     <string name="ui_password_on_toast">Access password set</string>
     <string name="ui_password_changed_toast">Password changed</string>
     <string name="ui_password_save_failed">The password could not be saved. Try again.</string>
-    <string name="ui_password_verifying_hint">Waiting for system verification. If no prompt appeared, use your screen lock instead.</string>
-    <string name="ui_password_use_screen_lock">Use screen lock</string>
     <string name="ui_password_screen_lock">Set a screen lock first</string>
-    <string name="ui_password_screen_lock_desc">Set a screen lock on this Android device so DD-Remote can verify your identity before you set or change the access password.</string>
+    <string name="ui_password_screen_lock_desc">Set a screen lock on this Android device so jos can verify your identity before you set or change the access password.</string>
     <string name="ui_open_settings">Open Android settings</string>
     <string name="ui_owner_check">Confirm it is you</string>
     <string name="ui_password_on_home">Access password required</string>
@@ -331,16 +309,16 @@
     <string name="ui_about_source">Source code</string>
     <string name="ui_privacy_policy">Privacy policy</string>
     <string name="ui_licenses">Open source licenses</string>
-    <string name="ui_licenses_note">DD-Remote is released under Apache-2.0. These are the full licenses of the app and the open source parts it uses.</string>
-    <string name="ui_privacy_intro">DD-Remote lets your own other devices use this Android device. This says what it keeps, where data goes and who can see it.</string>
+    <string name="ui_licenses_note">jos is released under Apache-2.0. These are the full licenses of the app and the open source parts it uses.</string>
+    <string name="ui_privacy_intro">jos lets your own other devices use this Android device. This says what it keeps, where data goes and who can see it.</string>
     <string name="ui_privacy_s1_title">Account and data collection</string>
-    <string name="ui_privacy_s1">Local and Tailcat connections do not require an account. With Tailscale, your devices find each other on your Tailscale network. DD-Remote does not collect your screen, input, or personal data.</string>
+    <string name="ui_privacy_s1">Local and Tailcat connections do not require an account. With Tailscale, your devices find each other on your Tailscale network. jos does not collect your screen, input, or personal data.</string>
     <string name="ui_privacy_s2_title">Screen and input stay between your devices</string>
     <string name="ui_privacy_s2">Screen video and input are end-to-end encrypted between the Android device and the paired controller.</string>
     <string name="ui_privacy_s3_title">Outside services it uses</string>
-    <string name="ui_privacy_s3">Tailscale helps your devices find each other and processes their network addresses. DD-Remote disables Tailscale log uploads. To set up a direct connection, the Android device asks public STUN servers (Bilibili, Cloudflare and Google) for its public address; they never see the screen or input. GitHub serves release information and update packages. You can turn off automatic checks in About.</string>
+    <string name="ui_privacy_s3">Tailscale helps your devices find each other and processes their network addresses. jos disables Tailscale log uploads. To set up a direct connection, the Android device asks public STUN servers (Bilibili, Cloudflare and Google) for its public address; they never see the screen or input. GitHub serves release information and update packages. You can turn off automatic checks in About.</string>
     <string name="ui_privacy_s4_title">What stays on this Android device</string>
-    <string name="ui_privacy_s4">Paired devices, the connection log and the Wireless debugging key are stored locally. The access password verifier stays in Android credential-encrypted storage and is protected by an Android Keystore key. DD-Remote does not store the password itself or back up this data.</string>
+    <string name="ui_privacy_s4">Paired devices, the connection log and the Wireless debugging key are stored locally. The access password verifier stays in Android credential-encrypted storage and is protected by an Android Keystore key. jos does not store the password itself or back up this data.</string>
     <string name="ui_privacy_s5_title">Permissions it uses</string>
     <string name="ui_privacy_s5">Network: so your devices can reach the Android device. Notifications: required while remote is on, for remote\'s state, security alerts and each use of the camera, microphone or location on the virtual screen; turning them off stops remote. App activity: to notice those uses, never to read what an app records. Biometrics: to confirm it is you before the access password changes. Start at boot: with root, remote comes back after a restart. The shell identity is used only to create the separate screen, encode it and pass input. Install apps: lets Android ask you to install a downloaded update.</string>
 
@@ -356,9 +334,9 @@
     <string name="ui_pair_verify_title">Owner verification required</string>
     <string name="ui_pair_verify_desc">Use this Android device’s screen lock or biometrics before showing your pairing invitation.</string>
     <string name="ui_pair_verify_action">Verify identity</string>
-    <string name="ui_pair_screen_lock_desc">Set a screen lock so DD-Remote can verify your identity before showing a pairing invitation.</string>
+    <string name="ui_pair_screen_lock_desc">Set a screen lock so jos can verify your identity before showing a pairing invitation.</string>
     <string name="ui_key_verify_code">Verification code</string>
-    <string name="ui_key_verify_hint">Confirm this code matches the one shown on your DD-Remote client before pairing.</string>
+    <string name="ui_key_verify_hint">Confirm this code matches the one shown on your jos client before pairing.</string>
     <string name="ui_network_exposure_label">Local remote access port</string>
     <string name="ui_network_exposure_value">Closed</string>
     <string name="ui_network_exposure_hint">Paired devices can still use an enabled cross-network method.</string>
@@ -434,38 +412,23 @@
     </plurals>
     <string name="lan_title">Local network</string>
     <string name="lan_scope">Pair and connect on the current Wi‑Fi. Access turns off when you leave this network.</string>
-    <string name="ui_pair_tailcat_title">Use Tailcat without signing in</string>
-    <string name="ui_pair_account_title">Sign in with Tailscale</string>
-    <string name="ui_pair_tailcat_desc">Pair across networks with a one-time invitation.</string>
+    <string name="ui_pair_tailcat_desc">Pair and connect across networks with Tailcat.</string>
     <string name="ui_pair_account_desc">Use the same Tailscale account on both devices.</string>
-    <string name="ui_pair_account_sign_in_here">Sign in here, then use the same account in DD-Remote on the controller.</string>
-    <string name="ui_pair_account_sign_in_action">Sign in to Tailscale</string>
-    <string name="ui_pair_account_controller_hint">In DD-Remote on the controller, sign in with the same Tailscale account and select this device. Pair it the first time you connect.</string>
-    <string name="ui_pair_account_create_code">Generate pairing code</string>
-    <string name="ui_pair_account_browser_failed">Could not open a browser. Try again, or choose another sign-in method in Connection settings.</string>
+    <string name="ui_pair_account_sign_in">Sign in to Tailscale in Connection settings on this Android device.</string>
     <string name="ui_pair_tailcat_wait">Turn on Tailcat and wait for it to be ready.</string>
-    <string name="ui_pair_tailcat_invite_title">Invite a controller</string>
     <string name="ui_pair_tailcat_invite_help">Create an invitation to scan or copy. It expires after three minutes.</string>
     <string name="ui_pair_tailcat_create">Create one-time invitation</string>
     <string name="ui_pair_tailcat_preparing">Creating invitation…</string>
     <string name="ui_pair_tailcat_failed">Could not create an invitation. Try again.</string>
-    <string name="ui_pair_tailcat_expired">The invitation expired. Create a new one and try pairing again on the controller.</string>
     <string name="ui_pair_tailcat_copy">Copy invitation code</string>
     <string name="ui_pair_tailcat_code">Invitation code</string>
-    <string name="ui_pair_tailcat_code_help">Copy the full invitation code, then paste it on the controller.</string>
-    <string name="ui_pair_tailcat_qr_help">Choose Scan QR code on the controller and scan the code above.</string>
-    <string name="ui_pair_tailcat_wait_request">Waiting for the controller to request pairing</string>
-    <string name="ui_pair_tailcat_cancel">Cancel pairing</string>
-    <string name="ui_pair_tailcat_cancel_title">End this pairing attempt?</string>
-    <string name="ui_pair_tailcat_cancel_help">This invitation will expire immediately. To pair again, create a new invitation.</string>
-    <string name="ui_pair_tailcat_cancel_confirm">End pairing</string>
+    <string name="ui_pair_tailcat_code_help">Paste the full invitation code on the controller. It expires after three minutes.</string>
+    <string name="ui_pair_tailcat_qr_help">Scan this QR code on the controller. It expires after three minutes.</string>
+    <string name="ui_pair_tailcat_cancel">Cancel invitation</string>
     <string name="ui_pair_tailcat_controller">Controller requesting access</string>
-    <string name="ui_pair_tailcat_verify_title">Check the verification code</string>
-    <string name="ui_pair_tailcat_verify_code">Verification code</string>
     <string name="ui_pair_tailcat_verify">Check that the controller shows the same code. Allow pairing only if the codes match.</string>
     <string name="ui_pair_tailcat_approve">Codes match, allow pairing</string>
-    <string name="ui_pair_tailcat_approved_title">Pairing approved</string>
-    <string name="ui_pair_tailcat_approved">Waiting for the controller to finish pairing</string>
+    <string name="ui_pair_tailcat_approved">Approved. Waiting for the controller to finish.</string>
     <string name="ui_pair_tailcat_complete">Controller paired</string>
     <string name="ui_pair_lan_desc">Use when both devices are on the same Wi‑Fi.</string>
     <string name="ui_pair_show_qr">QR code</string>
@@ -475,7 +438,7 @@
     <string name="ui_lan_pair_hint">Turn on local network access for nearby pairing.</string>
     <string name="ui_lan_pair_network">Local access is unavailable. Connect this Android device to Wi‑Fi and try again.</string>
     <string name="ui_lan_pair_enable">Turn on local network access</string>
-    <string name="ui_onboarding_brand">DD-Remote</string>
+    <string name="ui_onboarding_brand">jos</string>
     <string name="ui_setup_access_other">Other authorization methods</string>
     <string name="ui_setup_access_other_desc">Network debugging, Shizuku, Root</string>
     <string name="ui_setup_wireless_hint">Notification, tile, or split screen</string>
@@ -486,15 +449,15 @@
     <string name="ui_setup_pair_choose">Choose a pairing method</string>
     <string name="ui_setup_pair_notification">Pair from notifications</string>
     <string name="ui_setup_pair_notification_desc">Enter the code in the pairing notification</string>
-    <string name="ui_setup_pair_notification_permission">Allow DD-Remote to send notifications.</string>
+    <string name="ui_setup_pair_notification_permission">Allow jos to send notifications.</string>
     <string name="ui_setup_pair_open_code">In Wireless debugging, tap Pair device with pairing code and keep the dialog open.</string>
-    <string name="ui_setup_pair_notification_input">Pull down the notification shade and enter the code in the DD-Remote pairing notification.</string>
+    <string name="ui_setup_pair_notification_input">Pull down the notification shade and enter the code in the jos pairing notification.</string>
     <string name="ui_setup_pair_tile">Pair from Quick Settings</string>
     <string name="ui_setup_pair_split">Pair in split screen</string>
-    <string name="ui_setup_pair_split_desc">Show DD-Remote beside system Settings in split screen or a floating window.</string>
-    <string name="ui_setup_split_place">From Recents, place DD-Remote alongside system Settings.</string>
-    <string name="ui_setup_split_input">Enter the 6-digit code in DD-Remote.</string>
-    <string name="ui_setup_tile_place">Edit Quick Settings and add the pairing tile for DD-Remote.</string>
+    <string name="ui_setup_pair_split_desc">Show jos beside system Settings in split screen or a floating window.</string>
+    <string name="ui_setup_split_place">From Recents, place jos alongside system Settings.</string>
+    <string name="ui_setup_split_input">Enter the 6-digit code in jos.</string>
+    <string name="ui_setup_tile_place">Edit Quick Settings and add the pairing tile for jos.</string>
     <string name="ui_setup_tile_input">Pull down Quick Settings, tap the pairing tile, and enter the code.</string>
     <string name="ui_setup_connection_desc">Choose a method. You can change it later in Settings.</string>
     <string name="ui_setup_connection_on">On</string>
@@ -514,10 +477,12 @@
     <string name="ui_setup_password_save">Save and continue</string>
     <string name="ui_setup_password_owner">Verify your identity to save.</string>
     <string name="ui_setup_password_protection">After 5 incorrect attempts, the device must pair again.</string>
-    <string name="ui_setup_notification_preview">DD-Remote is running</string>
+    <string name="ui_setup_notification_preview">jos is running</string>
     <string name="ui_setup_optional">Optional settings</string>
     <string name="ui_setup_apps_desc">Choose the apps you can open remotely.</string>
-    <string name="ui_setup_access_already_running">Skip, DD-Remote is running</string>
+    <string name="ui_setup_keyboard_name">jos keyboard</string>
+    <string name="ui_setup_keyboard_desc">Type Chinese or emoji.</string>
+    <string name="ui_setup_access_already_running">Skip, jos is running</string>
     <string name="ui_settings_lan_label">Local network</string>
     <string name="ui_settings_tailscale_label">Tailscale</string>
     <string name="ui_setup_wireless_developer">Tap Build number seven times in About phone.</string>
