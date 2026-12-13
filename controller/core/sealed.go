@@ -38,7 +38,7 @@ func newSealBox(key []byte, label string) (*sealBox, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &sealBox{aead: aead, aad: []byte("ddremote/" + label + "/v1")}, nil
+	return &sealBox{aead: aead, aad: []byte("jos/" + label + "/v1")}, nil
 }
 
 func (b *sealBox) seal(plain []byte) []byte {

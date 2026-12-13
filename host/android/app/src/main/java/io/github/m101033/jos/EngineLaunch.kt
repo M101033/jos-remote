@@ -9,7 +9,7 @@ package io.github.m101033.jos
  */
 object EngineLaunch {
     const val DIRECTORY = "/data/local/tmp/io.github.m101033.jos"
-    const val PROCESS_NAME = "ddremote_engine"
+    const val PROCESS_NAME = "jos_engine"
     private const val MAIN_CLASS = "io.github.m101033.jos.engine.EngineMain"
     private const val LOG_ROTATE_BYTES = 262_144
     private const val RESTART_DELAY_SECONDS = 5

@@ -10,7 +10,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 
-namespace DDRemote;
+namespace Jos;
 
 /// <summary>
 /// The shared core (Tailscale, the phone tunnels and the app's own pages), a program next to the app, as on macOS.

@@ -397,7 +397,7 @@ class TailnetManager(
 
     private fun deviceName(): String {
         val model = Build.MODEL.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-').take(30)
-        return if (model.isEmpty()) "dd-remote-phone" else "dd-remote-$model"
+        return if (model.isEmpty()) "jos-phone" else "jos-$model"
     }
 
     private companion object {

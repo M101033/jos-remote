@@ -15,7 +15,7 @@ import (
 
 const instanceLockName = "core.lock"
 
-// instanceLock holds an exclusive OS lock on <dir>/core.lock so two ddremote-core processes
+// instanceLock holds an exclusive OS lock on <dir>/core.lock so two jos-core processes
 // never share the same Tailscale state directory (which corrupts endpoints and forces DERP relay).
 type instanceLock struct {
 	file *os.File
@@ -23,7 +23,7 @@ type instanceLock struct {
 }
 
 // acquireInstanceLockFor ensures only this process owns dir. When the core runs as its own program (procBase,
-// e.g. "ddremote-core"), a previous copy (including an orphan from a prior crash or unmounted app bundle) that
+// e.g. "jos-core"), a previous copy (including an orphan from a prior crash or unmounted app bundle) that
 // still holds the lock or uses the same -dir is terminated cleanly (SIGTERM, then SIGKILL on timeout) first.
 // Inside an app (procBase empty) a held lock means another copy of the app is running: ErrInUse.
 func acquireInstanceLockFor(dir, procBase string) (*instanceLock, error) {
@@ -58,7 +58,7 @@ func acquireInstanceLockFor(dir, procBase string) (*instanceLock, error) {
 		}
 	}
 
-	// Also clean up any legacy ddremote-core started before core.lock existed that shares the same -dir.
+	// Also clean up any legacy jos-core started before core.lock existed that shares the same -dir.
 	if procBase != "" {
 		terminateMatchingCores(dir, procBase, 1500*time.Millisecond)
 	}

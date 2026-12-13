@@ -211,7 +211,7 @@ class RemoteService : Service() {
             }
         } catch (error: Exception) {
             if (destroyed || intentionalStop) return
-            android.util.Log.w("DDRemote", "Remote session engine recovery failed", error)
+            android.util.Log.w("Jos", "Remote session engine recovery failed", error)
             if (currentServer == null && app.bridge.connectedEngine() === engine) {
                 state = State.FAILED
                 prefs.edit().putBoolean("active", false).remove(KEEP_READY).apply()
@@ -259,7 +259,7 @@ class RemoteService : Service() {
             replacement.start()
         } catch (error: Exception) {
             replacement.close()
-            android.util.Log.w("DDRemote", "Could not start the remote server", error)
+            android.util.Log.w("Jos", "Could not start the remote server", error)
             return null
         }
         server = replacement
@@ -289,13 +289,13 @@ class RemoteService : Service() {
         engineLaunch = engineScope.launch {
             try {
                 if (!app.sessions.launchEngine()) {
-                    android.util.Log.w("DDRemote", "Configured shell could not restart the engine")
+                    android.util.Log.w("Jos", "Configured shell could not restart the engine")
                     app.accessController.refresh()
                 }
             } catch (error: kotlinx.coroutines.CancellationException) {
                 throw error
             } catch (error: Exception) {
-                android.util.Log.w("DDRemote", "Could not relaunch the remote engine", error)
+                android.util.Log.w("Jos", "Could not relaunch the remote engine", error)
             }
         }
     }
@@ -327,7 +327,7 @@ class RemoteService : Service() {
                 val fields = org.json.JSONObject().put("durationMs", ranMs)
                 if (reason != null) fields.put("reason", reason)
                 runCatching { app.connectionLog.append(ConnectionLog.Type.SERVICE_STOP, fields) }
-                    .onFailure { android.util.Log.w("DDRemote", "Could not record that remote control stopped", it) }
+                    .onFailure { android.util.Log.w("Jos", "Could not record that remote control stopped", it) }
             }
         }
     }
@@ -343,7 +343,7 @@ class RemoteService : Service() {
                 if (ComponentName.unflattenFromString(component)?.packageName != packageName) continue
                 app.bridge.call(org.json.JSONObject().put("op", "close_task").put("id", task.optInt("id")).put("component", component))
             }
-        }.onFailure { android.util.Log.w("DDRemote", "Could not close the app on the virtual screen", it) }
+        }.onFailure { android.util.Log.w("Jos", "Could not close the app on the virtual screen", it) }
     }
 
     private fun updateNotification() {
@@ -454,7 +454,7 @@ class RemoteService : Service() {
         engineScope.cancel()
         app.scope.launch(Dispatchers.IO) {
             runCatching { app.sensitiveUse.endAll() }
-                .onFailure { android.util.Log.w("DDRemote", "Could not finish the sensitive-use log", it) }
+                .onFailure { android.util.Log.w("Jos", "Could not finish the sensitive-use log", it) }
         }
         super.onDestroy()
     }
@@ -476,7 +476,7 @@ class RemoteService : Service() {
         const val STOP_REASON_NOTIFICATIONS = "notifications_off"
         const val PREFS = "remote_session"
         private const val KEEP_READY = "keep_ready"
-        private const val STANDBY_WAKE_LOCK = "DDRemote:SessionStandby"
+        private const val STANDBY_WAKE_LOCK = "Jos:SessionStandby"
         private const val NOTIFICATION_ID = 8420
         private const val SUPERVISOR_GRACE_MS = 8_000L
         private const val ENGINE_LAUNCH_RETRY_MS = 20_000L

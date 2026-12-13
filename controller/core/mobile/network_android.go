@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 ybblab
 // SPDX-License-Identifier: Apache-2.0
 
-package ddcore
+package joscore
 
 import (
 	"encoding/json"

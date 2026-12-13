@@ -3,7 +3,7 @@
 
 //go:build darwin && !android
 
-package ddcore
+package joscore
 
 import "tailscale.com/net/netmon"
 

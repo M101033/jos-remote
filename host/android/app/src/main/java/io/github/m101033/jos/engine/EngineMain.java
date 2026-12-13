@@ -193,7 +193,7 @@ public final class EngineMain {
                         .putExtras(extras);
                 context.sendBroadcast(intent);
             } catch (Exception error) {
-                android.util.Log.w("DDRemoteEngine", "binder offer failed", error);
+                android.util.Log.w("JosEngine", "binder offer failed", error);
             }
         };
         binder.offer = offer;

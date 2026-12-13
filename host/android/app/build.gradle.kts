@@ -34,17 +34,17 @@ android {
     // Release builds are signed with the key named in the environment, so no key ever sits in the repository.
     signingConfigs {
         create("release") {
-            System.getenv("DDREMOTE_KEYSTORE")?.let { storeFile = file(it) }
-            storePassword = System.getenv("DDREMOTE_KEYSTORE_PASSWORD")
-            keyAlias = System.getenv("DDREMOTE_KEY_ALIAS")
-            keyPassword = System.getenv("DDREMOTE_KEY_PASSWORD")
+            System.getenv("JOS_KEYSTORE")?.let { storeFile = file(it) }
+            storePassword = System.getenv("JOS_KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("JOS_KEY_ALIAS")
+            keyPassword = System.getenv("JOS_KEY_PASSWORD")
             enableV2Signing = true
             enableV3Signing = true
         }
     }
     buildTypes {
         release {
-            if (System.getenv("DDREMOTE_KEYSTORE") != null) signingConfig = signingConfigs.getByName("release")
+            if (System.getenv("JOS_KEYSTORE") != null) signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {

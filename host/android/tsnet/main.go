@@ -48,7 +48,7 @@ func emit(event map[string]any) {
 
 func main() {
 	dir := flag.String("dir", "", "state directory (kept between runs, holds the login)")
-	hostname := flag.String("hostname", "dd-remote-phone", "device name on the tailnet")
+	hostname := flag.String("hostname", "jos-phone", "device name on the tailnet")
 	forward := flag.String("forward", "127.0.0.1:47820", "local server that tailnet peers reach")
 	port := flag.String("port", "47820", "tailnet port to listen on")
 	defaultInterface := flag.String("default-interface", "", "Android default network interface")

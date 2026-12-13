@@ -59,7 +59,7 @@ internal class TailcatInvitations(
             cancel(Phase.UNAVAILABLE)
             return
         }
-        _view.value = View(Phase.READY, invitation = "ddremote://tailcat?v=1&addr=$address&pin=$pin&id=$id")
+        _view.value = View(Phase.READY, invitation = "jos://tailcat?v=1&addr=$address&pin=$pin&id=$id")
     }
 
     @Synchronized
@@ -129,7 +129,7 @@ internal class TailcatInvitations(
 
         // Both ends compute this independently, using the controller key authenticated by WireGuard on Android.
         internal fun verificationCode(id: String, pin: String, peer: String, nonce: String): String {
-            val transcript = "ddremote-tailcat-pair-v1\n$id\n$pin\n$peer\n$nonce"
+            val transcript = "jos-tailcat-pair-v1\n$id\n$pin\n$peer\n$nonce"
             val digest = MessageDigest.getInstance("SHA-256").digest(transcript.toByteArray(Charsets.US_ASCII))
             return hex(digest.copyOf(6)).uppercase().chunked(4).joinToString("-")
         }

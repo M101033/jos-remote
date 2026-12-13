@@ -240,7 +240,7 @@ class AirAdbKey private constructor(
                 derSet(
                     derSequence(
                         derOid("2.5.4.3"),
-                        derUtf8String("DD-Remote")
+                        derUtf8String("jos")
                     )
                 )
             )

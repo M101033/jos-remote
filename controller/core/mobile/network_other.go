@@ -3,7 +3,7 @@
 
 //go:build !android
 
-package ddcore
+package joscore
 
 // Other systems let Tailscale read the network itself.
 func setNetwork(string, string) bool { return false }

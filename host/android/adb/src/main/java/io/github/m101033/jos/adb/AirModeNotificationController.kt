@@ -42,7 +42,7 @@ class AirModeNotificationController(
     @DrawableRes private val smallIcon: Int,
 ) {
     companion object {
-        const val CHANNEL_ID = "ddremote_adb_pairing"
+        const val CHANNEL_ID = "jos_adb_pairing"
         const val NOTIFICATION_ID = 7301
         const val ACTION_SUBMIT_CODE = "io.github.m101033.jos.adb.SUBMIT_PAIRING_CODE"
         const val KEY_PAIRING_CODE = "pairing_code"
@@ -189,7 +189,7 @@ class AirModeNotificationController(
             .build()
         val submitIntent = Intent(context, AirModePairingReceiver::class.java).apply {
             action = ACTION_SUBMIT_CODE
-            data = Uri.parse("ddremote://adb-pairing/$session")
+            data = Uri.parse("jos://adb-pairing/$session")
         }
         val pendingIntent = PendingIntent.getBroadcast(
             context, 0, submitIntent,

@@ -39,7 +39,7 @@ interface Sealer {
  * store cannot be passed off as another's. Layout: version byte, nonce, ciphertext with its 128-bit tag.
  */
 class AeadBox(private val key: SecretKey, label: String) : Sealer {
-    private val aad = "ddremote/$label/v$VERSION".toByteArray(Charsets.UTF_8)
+    private val aad = "jos/$label/v$VERSION".toByteArray(Charsets.UTF_8)
 
     override fun seal(plain: ByteArray): ByteArray {
         // The provider draws the nonce itself: Android Keystore refuses one chosen by the caller.
@@ -110,7 +110,7 @@ class KeystoreVault(private val dir: File, private val name: String) : Sealer {
 
     companion object {
         private const val KEYSTORE = "AndroidKeyStore"
-        private const val MASTER_ALIAS = "ddremote-vault"
+        private const val MASTER_ALIAS = "jos-vault"
         private val LOCK = Any()
 
         private fun masterKey(): SecretKey {

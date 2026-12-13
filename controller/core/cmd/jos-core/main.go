@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 ybblab
 // SPDX-License-Identifier: Apache-2.0
 
-// Command ddremote-core runs the shared core as its own program, for a window that cannot link Go (the macOS
+// Command jos-core runs the shared core as its own program, for a window that cannot link Go (the macOS
 // app). On stdout it says where the pages are, one JSON object per line:
 //
 //	{"type":"shell","url":"http://127.0.0.1:47829/?s=…#k=…"}   show this
@@ -46,7 +46,7 @@ func main() {
 		Dir:         *dir,
 		Version:     *version,
 		LicensesDir: *licensesDir,
-		ProcessName: "ddremote-core",
+		ProcessName: "jos-core",
 		OnRestart: func() {
 			tell(map[string]any{"type": "restart"})
 			os.Exit(0)

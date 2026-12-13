@@ -48,7 +48,7 @@ internal class LanDiscovery(context: Context, private val report: (String) -> Un
         devices.values.toSet().forEach(report)
         if (running) return
         running = runCatching {
-            manager.discoverServices("_ddremote._tcp.", NsdManager.PROTOCOL_DNS_SD, listener)
+            manager.discoverServices("_jos._tcp.", NsdManager.PROTOCOL_DNS_SD, listener)
         }.isSuccess
     }
 

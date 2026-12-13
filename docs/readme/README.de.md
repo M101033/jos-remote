@@ -30,7 +30,7 @@ Kein Root nötig · VPN-Platz bleibt frei · Kein eigener Server nötig
 - **Kein Root nötig.** Du kannst zwischen WLAN-Debugging, Netzwerk-Debugging, Shizuku und Root wählen.
 - **Nur freigegebene Apps.** Nicht ausgewählte Apps werden weder übertragen noch nehmen sie Eingaben aus der Ferne an.
 - **Direktverbindung, wenn möglich.** Im selben WLAN erfolgt die Verbindung direkt im lokalen Netz. Über das Internet wird eine Peer-to-Peer-Verbindung per WebRTC versucht, mit einem verschlüsselten Relay als Ausweichroute.
-- **Kein eigener Server nötig.** Tailscale ist integriert und muss nicht separat installiert werden. Der VPN-Platz bleibt frei und du brauchst kein DD-Remote-Konto.
+- **Kein eigener Server nötig.** Tailscale ist integriert und muss nicht separat installiert werden. Der VPN-Platz bleibt frei und du brauchst kein jos-Konto.
 - **Eine Oberfläche auf fünf Plattformen.** Der Controller nutzt unter macOS, Windows, Linux, Android und iOS dieselbe Oberfläche.
 
 ## Funktionsweise

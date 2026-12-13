@@ -86,6 +86,6 @@ internal fun lastSeen(t: Long): String = when {
 
 /** The name controllers see this phone by: its Tailscale name, else the name the owner gave the phone. */
 internal fun phoneName(context: Context, tailnet: TailnetState): String =
-    tailnet.dnsName.substringBefore('.').removePrefix("dd-remote-").ifEmpty {
+    tailnet.dnsName.substringBefore('.').removePrefix("jos-").ifEmpty {
         Settings.Global.getString(context.contentResolver, Settings.Global.DEVICE_NAME)?.takeIf { it.isNotBlank() } ?: Build.MODEL
     }

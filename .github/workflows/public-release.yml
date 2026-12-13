@@ -21,7 +21,7 @@ on:
         type: boolean
         default: true
       self_signed:
-        description: "Use the ybblab desktop certificate in a build-only run"
+        description: "Use the self-signed desktop certificate in a build-only run"
         type: boolean
         default: true
 
@@ -65,7 +65,7 @@ jobs:
         run: |
           scripts/dist.sh linux
           version=$(tr -d '[:space:]' < VERSION)
-          file="dist/$version/DD-Remote-Controller-$version-linux-$RELEASE_ARCH.tar.gz"
+          file="dist/$version/jos-Controller-$version-linux-$RELEASE_ARCH.tar.gz"
           test -s "$file"
           echo "file=$file" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -141,7 +141,7 @@ jobs:
           test -n "$KEYSTORE_BASE64"
           umask 077
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
-          echo "DDREMOTE_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          echo "JOS_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
       - name: Prepare desktop signing
         if: ${{ !inputs.build_only }}
         env:
@@ -153,7 +153,7 @@ jobs:
         run: |
           test -n "$MACOS_CERTIFICATE" && test -n "$MACOS_PASSWORD" && test -n "$APPLE_NOTARY_KEY" && test -n "$WINDOWS_CERTIFICATE" && test -n "$WINDOWS_PASSWORD"
           umask 077
-          dir="$RUNNER_TEMP/ddremote-signing"
+          dir="$RUNNER_TEMP/jos-signing"
           mkdir "$dir"
           printf '%s' "$MACOS_CERTIFICATE" | base64 --decode > "$dir/mac.p12"
           printf '%s' "$APPLE_NOTARY_KEY" | base64 --decode > "$dir/notary.p8"
@@ -168,11 +168,11 @@ jobs:
           security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain"
           security list-keychains -d user -s "$keychain"
           {
-            echo "DDREMOTE_MACOS_NOTARY_KEY=$dir/notary.p8"
-            echo "DDREMOTE_WINDOWS_PFX=$dir/windows.pfx"
-            echo "DDREMOTE_WINDOWS_PASSWORD_FILE=$dir/windows-password"
+            echo "JOS_MACOS_NOTARY_KEY=$dir/notary.p8"
+            echo "JOS_WINDOWS_PFX=$dir/windows.pfx"
+            echo "JOS_WINDOWS_PASSWORD_FILE=$dir/windows-password"
           } >> "$GITHUB_ENV"
-      - name: Prepare ybblab desktop signing
+      - name: Prepare self-signed desktop signing
         if: ${{ inputs.build_only && inputs.self_signed }}
         env:
           RUNNER_ENVIRONMENT: ${{ runner.environment }}
@@ -183,27 +183,27 @@ jobs:
           test "$RUNNER_ENVIRONMENT" = github-hosted
           test -n "$CERTIFICATE_P12" && test -n "$CERTIFICATE_PASSWORD" && test -n "$EXPECTED_SHA256"
           umask 077
-          dir="$RUNNER_TEMP/ddremote-signing"
+          dir="$RUNNER_TEMP/jos-signing"
           mkdir "$dir"
-          printf '%s' "$CERTIFICATE_P12" | base64 --decode > "$dir/ybblab.p12"
+          printf '%s' "$CERTIFICATE_P12" | base64 --decode > "$dir/self-signed.p12"
           printf '%s\n' "$CERTIFICATE_PASSWORD" > "$dir/windows-password"
-          openssl pkcs12 -in "$dir/ybblab.p12" -clcerts -nokeys -passin "file:$dir/windows-password" |
-            openssl x509 -out "$dir/ybblab.pem"
-          digest=$(openssl x509 -in "$dir/ybblab.pem" -outform DER | shasum -a 256 | awk '{print $1}')
+          openssl pkcs12 -in "$dir/self-signed.p12" -clcerts -nokeys -passin "file:$dir/windows-password" |
+            openssl x509 -out "$dir/self-signed.pem"
+          digest=$(openssl x509 -in "$dir/self-signed.pem" -outform DER | shasum -a 256 | awk '{print $1}')
           test "$digest" = "$EXPECTED_SHA256"
           keychain="$dir/release.keychain-db"
           password=$(openssl rand -hex 32)
           security create-keychain -p "$password" "$keychain"
           security set-keychain-settings -lut 3600 "$keychain"
           security unlock-keychain -p "$password" "$keychain"
-          security import "$dir/ybblab.p12" -k "$keychain" -P "$CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security import "$dir/self-signed.p12" -k "$keychain" -P "$CERTIFICATE_PASSWORD" -T /usr/bin/codesign
           security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain"
           security list-keychains -d user -s "$keychain"
-          sudo security add-trusted-cert -d -r trustRoot -p codeSign -k /Library/Keychains/System.keychain "$dir/ybblab.pem"
+          sudo security add-trusted-cert -d -r trustRoot -p codeSign -k /Library/Keychains/System.keychain "$dir/self-signed.pem"
           {
-            echo "DDREMOTE_DESKTOP_SELF_SIGNED_CERT=$dir/ybblab.pem"
-            echo "DDREMOTE_WINDOWS_PFX=$dir/ybblab.p12"
-            echo "DDREMOTE_WINDOWS_PASSWORD_FILE=$dir/windows-password"
+            echo "JOS_DESKTOP_SELF_SIGNED_CERT=$dir/self-signed.pem"
+            echo "JOS_WINDOWS_PFX=$dir/self-signed.p12"
+            echo "JOS_WINDOWS_PASSWORD_FILE=$dir/windows-password"
             echo "DESKTOP_SIGNING_CERT_SHA256=$digest"
           } >> "$GITHUB_ENV"
       - name: Build release files
@@ -211,31 +211,31 @@ jobs:
         env:
           BUILD_ONLY: ${{ inputs.build_only }}
           SELF_SIGNED: ${{ inputs.self_signed }}
-          DDREMOTE_KEYSTORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
-          DDREMOTE_KEY_ALIAS: ${{ secrets.SIGNING_ALIAS }}
-          DDREMOTE_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
-          DDREMOTE_MACOS_IDENTITY: ${{ vars.MACOS_SIGNING_IDENTITY }}
-          DDREMOTE_MACOS_NOTARY_KEY_ID: ${{ vars.MACOS_NOTARY_KEY_ID }}
-          DDREMOTE_MACOS_NOTARY_ISSUER: ${{ vars.MACOS_NOTARY_ISSUER }}
-          DDREMOTE_WINDOWS_CERT_SHA256: ${{ vars.WINDOWS_SIGNING_CERT_SHA256 }}
-          DDREMOTE_WINDOWS_TIMESTAMP_URL: ${{ vars.WINDOWS_TIMESTAMP_URL }}
+          JOS_KEYSTORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          JOS_KEY_ALIAS: ${{ secrets.SIGNING_ALIAS }}
+          JOS_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+          JOS_MACOS_IDENTITY: ${{ vars.MACOS_SIGNING_IDENTITY }}
+          JOS_MACOS_NOTARY_KEY_ID: ${{ vars.MACOS_NOTARY_KEY_ID }}
+          JOS_MACOS_NOTARY_ISSUER: ${{ vars.MACOS_NOTARY_ISSUER }}
+          JOS_WINDOWS_CERT_SHA256: ${{ vars.WINDOWS_SIGNING_CERT_SHA256 }}
+          JOS_WINDOWS_TIMESTAMP_URL: ${{ vars.WINDOWS_TIMESTAMP_URL }}
         run: |
           if [ "$SELF_SIGNED" = true ]; then
-            export DDREMOTE_MACOS_IDENTITY=ybblab
-            export DDREMOTE_WINDOWS_CERT_SHA256="$DESKTOP_SIGNING_CERT_SHA256"
+            export JOS_MACOS_IDENTITY=self-signed
+            export JOS_WINDOWS_CERT_SHA256="$DESKTOP_SIGNING_CERT_SHA256"
           elif [ "$BUILD_ONLY" = true ]; then
-            unset DDREMOTE_MACOS_IDENTITY
+            unset JOS_MACOS_IDENTITY
           else
-            test -n "$DDREMOTE_MACOS_IDENTITY" && test "$DDREMOTE_MACOS_IDENTITY" != "-"
+            test -n "$JOS_MACOS_IDENTITY" && test "$JOS_MACOS_IDENTITY" != "-"
           fi
           scripts/dist.sh all
       - name: Delete signing files
         if: always()
         run: |
-          dir="$RUNNER_TEMP/ddremote-signing"
+          dir="$RUNNER_TEMP/jos-signing"
           # The GitHub-hosted VM is discarded after this job, including its temporary certificate trust settings.
           rm -f "$RUNNER_TEMP/release.jks" "$dir/release.keychain-db" "$dir/mac.p12" "$dir/notary.p8" \
-            "$dir/windows.pfx" "$dir/windows-password" "$dir/ybblab.p12" "$dir/ybblab.pem"
+            "$dir/windows.pfx" "$dir/windows-password" "$dir/self-signed.p12" "$dir/self-signed.pem"
       - name: Check both Android signing certificates
         env:
           EXPECTED: ${{ vars.SIGNING_CERT_SHA256 }}
@@ -244,7 +244,7 @@ jobs:
           expected=$(printf '%s' "$EXPECTED" | tr 'A-F' 'a-f' | tr -d ':')
           test -n "$expected"
           for role in Host Controller; do
-            apk="dist/$VERSION/DD-Remote-$role-$VERSION-android.apk"
+            apk="dist/$VERSION/jos-$role-$VERSION-android.apk"
             # Host has minSdk 33, where apksigner only evaluates v3 by default; pass min-sdk 24 to verify both v2 and v3.
             signatures=$("$apksigner" verify --min-sdk-version 24 --verbose --print-certs "$apk")
             printf '%s\n' "$signatures" | grep -q "Verified using v2 scheme (APK Signature Scheme v2): true" || { echo "Missing v2 signature on $apk"; exit 1; }
@@ -259,16 +259,16 @@ jobs:
           shasum -a 256 -c SHA256SUMS
           jq -e '.assets | length == 7' release.json
           for suffix in android.apk macos-universal.dmg windows-x64.exe linux-x86_64.tar.gz linux-aarch64.tar.gz ios.ipa; do
-            asset="DD-Remote-Controller-$VERSION-$suffix"
+            asset="jos-Controller-$VERSION-$suffix"
             test -s "$asset"
             jq -e --arg name "$asset" '.assets[$name] != null' release.json
           done
-          jq -e --arg name "DD-Remote-Host-$VERSION-android.apk" '.assets[$name] != null' release.json
+          jq -e --arg name "jos-Host-$VERSION-android.apk" '.assets[$name] != null' release.json
       - name: Upload packages for verification
         if: ${{ success() && inputs.build_only }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: DD-Remote-${{ env.VERSION }}-verification
+          name: jos-${{ env.VERSION }}-verification
           path: dist/${{ env.VERSION }}/*
           if-no-files-found: error
       - name: Record the exact release source

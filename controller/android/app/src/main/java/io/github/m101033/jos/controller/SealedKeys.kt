@@ -58,7 +58,7 @@ class SealedKeys(context: Context) {
 
     private companion object {
         const val KEYSTORE = "AndroidKeyStore"
-        const val ALIAS = "dd-remote-controller-state"
+        const val ALIAS = "jos-controller-state"
         const val TRANSFORM = "AES/GCM/NoPadding"
         const val IV = 12
     }

@@ -31,7 +31,7 @@ final class SensitiveUseWatcher {
     static final String MICROPHONE = "microphone";
     static final String LOCATION = "location";
 
-    private static final String TAG = "DDRemoteEngine";
+    private static final String TAG = "JosEngine";
     private static final String[] OPS = {
             AppOpsManager.OPSTR_CAMERA,
             AppOpsManager.OPSTR_RECORD_AUDIO,

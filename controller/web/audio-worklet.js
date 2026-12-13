@@ -34,7 +34,7 @@ function stepIma(predictor, index, code) {
   return predictor > 32767 ? 32767 : predictor < -32768 ? -32768 : predictor;
 }
 
-class DdAudioPlayerProcessor extends AudioWorkletProcessor {
+class JosAudioPlayerProcessor extends AudioWorkletProcessor {
   constructor() {
     super();
     this.outRate = sampleRate || 48000;
@@ -226,4 +226,4 @@ class DdAudioPlayerProcessor extends AudioWorkletProcessor {
   }
 }
 
-registerProcessor('dd-audio-player', DdAudioPlayerProcessor);
+registerProcessor('jos-audio-player', JosAudioPlayerProcessor);

@@ -21,7 +21,7 @@ final class ShellContext extends ContextWrapper {
     private static final String TAG = "RemoteShellContext";
     private static final String SHELL_PACKAGE = "com.android.shell";
     private static final int SHELL_UID = 2000;
-    private static final String ATTRIBUTION_TAG = "dd-remote-engine";
+    private static final String ATTRIBUTION_TAG = "jos-engine";
 
     private ShellContext(Context base) {
         super(base);

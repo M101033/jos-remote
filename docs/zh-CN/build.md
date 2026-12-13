@@ -29,4 +29,4 @@ GitHub Actions 根据公开版本标签运行 `scripts/dist.sh`，生成正式�
 
 ### 手动更新桌面控制端
 
-macOS `0.2.0` 自签版需要手动更新。如果 macOS 或 Windows 控制端无法在应用内验证安装包的发布者，请从 [GitHub Releases](https://github.com/M101033/jos-remote/releases) 下载对应系统的安装包，并用同一版本的 `SHA256SUMS` 核对文件。关闭 DD远程 后，macOS 用户可打开 DMG 并将应用拖入「应用程序」替换旧版，Windows 用户可运行下载的安装程序覆盖安装。
+macOS `0.2.0` 自签版需要手动更新。如果 macOS 或 Windows 控制端无法在应用内验证安装包的发布者，请从 [GitHub Releases](https://github.com/M101033/jos-remote/releases) 下载对应系统的安装包，并用同一版本的 `SHA256SUMS` 核对文件。关闭极控后，macOS 用户可打开 DMG 并将应用拖入「应用程序」替换旧版，Windows 用户可运行下载的安装程序覆盖安装。

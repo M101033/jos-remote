@@ -29,4 +29,4 @@ GitHub Actions packages official distributions from the public release tag with 
 
 ### Updating the desktop controller manually
 
-The self-signed macOS `0.2.0` app requires a manual update. If the macOS or Windows controller cannot verify an update's publisher in the app, download the installer for your platform from [GitHub Releases](https://github.com/M101033/jos-remote/releases) and check it against `SHA256SUMS` from the same release. Quit DD-Remote. On macOS, open the DMG and drag the app into Applications to replace the old copy. On Windows, run the downloaded installer to upgrade in place.
+The self-signed macOS `0.2.0` app requires a manual update. If the macOS or Windows controller cannot verify an update's publisher in the app, download the installer for your platform from [GitHub Releases](https://github.com/M101033/jos-remote/releases) and check it against `SHA256SUMS` from the same release. Quit jos. On macOS, open the DMG and drag the app into Applications to replace the old copy. On Windows, run the downloaded installer to upgrade in place.

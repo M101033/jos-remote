@@ -594,7 +594,7 @@ internal fun openUrl(context: Context, url: String): Boolean =
     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
 
 internal fun copy(context: Context, text: String, toast: Int, sensitive: Boolean = false) {
-    val clip = ClipData.newPlainText("dd-remote", text)
+    val clip = ClipData.newPlainText("jos", text)
     if (sensitive) {
         clip.description.extras = android.os.PersistableBundle().apply {
             putBoolean(android.content.ClipDescription.EXTRA_IS_SENSITIVE, true)

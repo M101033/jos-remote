@@ -29,7 +29,7 @@ class NetworkAdb(
         data object WrongIdentity : Result
     }
 
-    private val prefs = context.getSharedPreferences("ddremote_network_adb", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences("jos_network_adb", Context.MODE_PRIVATE)
     private val _savedPort = MutableStateFlow(prefs.getInt("port", 0).takeIf { it in 1..65535 })
     val savedPort = _savedPort.asStateFlow()
     private val mutex = Mutex()

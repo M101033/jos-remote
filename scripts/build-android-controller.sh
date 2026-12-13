@@ -17,7 +17,7 @@ mkdir -p "$root/build/android-core"
 cp "$root/design/ui.css" "$root/controller/core/shell/"; cp "$root/design/logo-controller.svg" "$root/controller/core/shell/logo.svg"
 (cd "$root/controller/core/mobile" &&
   gomobile bind -target=android/arm64,android/amd64 -androidapi 26 -javapkg io.github.m101033.jos.controller \
-    -trimpath -ldflags "-s -w" -o "$root/build/android-core/ddcore.aar" .)
+    -trimpath -ldflags "-s -w" -o "$root/build/android-core/joscore.aar" .)
 case "$type" in
   debug) task=assembleDebug ;;
   release) task=assembleRelease ;;

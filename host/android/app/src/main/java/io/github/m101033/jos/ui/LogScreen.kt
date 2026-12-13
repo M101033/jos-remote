@@ -241,7 +241,7 @@ fun ConnectionLogScreen(app: RemoteApp, onBack: () -> Unit, onOpenUse: (String) 
             IconButton(onClick = { picking = true }) {
                 Icon(RemoteIcons.Calendar, contentDescription = stringResource(R.string.ui_log_pick_date), modifier = Modifier.size(AppIconSize.Bar))
             }
-            IconButton(enabled = !exporting, onClick = { save.launch("dd-remote-connection-log.jsonl") }) {
+            IconButton(enabled = !exporting, onClick = { save.launch("jos-connection-log.jsonl") }) {
                 Icon(RemoteIcons.Download, contentDescription = stringResource(R.string.ui_log_export), modifier = Modifier.size(AppIconSize.Bar))
             }
         },

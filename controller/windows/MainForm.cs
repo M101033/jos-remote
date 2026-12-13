@@ -16,7 +16,7 @@ using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 using Windows.Security.Credentials.UI;
 
-namespace DDRemote;
+namespace Jos;
 
 /// <summary>
 /// The Windows window around the shared pages, the counterpart of controller/macos: it starts the core, shows its
@@ -25,7 +25,7 @@ namespace DDRemote;
 /// </summary>
 sealed class MainForm : Form
 {
-    public static readonly int ShowMessage = Native.RegisterWindowMessage("DDRemote.Controller.Show");
+    public static readonly int ShowMessage = Native.RegisterWindowMessage("Jos.Controller.Show");
     const int PinCommand = 0x1000;
     static readonly Size PlainSize = new(460, 660);
     static readonly Size PlainMinimum = new(300, 380);
@@ -141,7 +141,7 @@ sealed class MainForm : Form
 
     async Task RunCoreAsync()
     {
-        var executable = Path.Combine(AppContext.BaseDirectory, "ddremote-core.exe");
+        var executable = Path.Combine(AppContext.BaseDirectory, "jos-core.exe");
         if (!File.Exists(executable))
         {
             ShowText(strings.MissingCore);
@@ -288,7 +288,7 @@ sealed class MainForm : Form
                     value.TryGetInt32(out var port) && port is >= 1024 and <= 65535 && port != shellUrl?.Port)
                 {
                     tunnelPort = port;
-                    Eval($"window.ddTunnelReady?.({port})");
+                    Eval($"window.josTunnelReady?.({port})");
                 }
                 break;
             case "screen":
@@ -331,15 +331,15 @@ sealed class MainForm : Form
     async void OpenUpdate(string name, string version)
     {
         if (!System.Text.RegularExpressions.Regex.IsMatch(version, @"\A[0-9]+\.[0-9]+\.[0-9]+\z") ||
-            name != $"DD-Remote-Controller-{version}-windows-x64.exe")
+            name != $"jos-Controller-{version}-windows-x64.exe")
         {
-            Eval("window.ddUpdateOpened?.('open_failed')");
+            Eval("window.josUpdateOpened?.('open_failed')");
             return;
         }
         var file = Path.Combine(coreDir, "updates", name);
         if (!File.Exists(file))
         {
-            Eval("window.ddUpdateOpened?.('open_failed')");
+            Eval("window.josUpdateOpened?.('open_failed')");
             return;
         }
         var source = shellUrl;
@@ -349,12 +349,12 @@ sealed class MainForm : Form
         if (quitting || IsDisposed || web.CoreWebView2 == null || source != shellUrl || !IsShell(web.CoreWebView2.Source)) return;
         if (!verified)
         {
-            Eval("window.ddUpdateOpened?.('invalid_publisher')");
+            Eval("window.josUpdateOpened?.('invalid_publisher')");
             return;
         }
         if (ActiveForm != this)
         {
-            Eval("window.ddUpdateOpened?.('ready')");
+            Eval("window.josUpdateOpened?.('ready')");
             return;
         }
         try
@@ -367,7 +367,7 @@ sealed class MainForm : Form
             }
         }
         catch (Exception ex) when (ex is Win32Exception or IOException or InvalidOperationException or ObjectDisposedException) { }
-        Eval("window.ddUpdateOpened?.('open_failed')");
+        Eval("window.josUpdateOpened?.('open_failed')");
     }
 
     static string Str(Dictionary<string, JsonElement> m, string key) =>
@@ -390,7 +390,7 @@ sealed class MainForm : Form
             {
                 case Keys.Control | Keys.Shift | Keys.P: TogglePinned(); return true;
                 case Keys.Control | Keys.OemOpenBrackets: BackToPhones(); return true;
-                case Keys.Control | Keys.Oemcomma: Eval("window.ddOpenSettings && window.ddOpenSettings()"); return true;
+                case Keys.Control | Keys.Oemcomma: Eval("window.josOpenSettings && window.josOpenSettings()"); return true;
                 case Keys.Control | Keys.R:
                 case Keys.F5: cw.Reload(); return true;
                 case Keys.F11: SetFullScreen(!fullScreen); return true;
@@ -406,7 +406,7 @@ sealed class MainForm : Form
         try
         {
             // The page goes back to its list itself; loading it again would reopen the last phone.
-            var result = await cw.ExecuteScriptAsync("window.ddShowPhones ? (window.ddShowPhones(), true) : false");
+            var result = await cw.ExecuteScriptAsync("window.josShowPhones ? (window.josShowPhones(), true) : false");
             if (!quitting && !IsDisposed && result != "true") ShowShell();
         }
         catch (Exception ex) when (ex is InvalidOperationException or ObjectDisposedException) { }
@@ -581,7 +581,7 @@ sealed class MainForm : Form
         }
         catch (Exception ex) when (ex is System.Runtime.InteropServices.COMException or UnauthorizedAccessException or PlatformNotSupportedException or InvalidOperationException) { }
         if (quitting || IsDisposed || web.CoreWebView2 == null || !IsShell(web.CoreWebView2.Source)) return;
-        Eval($"window.ddUnlockResult && window.ddUnlockResult({(ok ? "true" : "false")})");
+        Eval($"window.josUnlockResult && window.josUnlockResult({(ok ? "true" : "false")})");
     }
 
     // ---- appearance: one light look on every platform, the design/ui.css canvas behind the pages

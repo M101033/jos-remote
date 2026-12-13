@@ -97,7 +97,7 @@ internal class LanAccess(private val context: Context) {
             }
             val service = NsdServiceInfo().apply {
                 serviceName = "jos " + UUID.randomUUID().toString().take(6)
-                serviceType = "_ddremote._tcp."
+                serviceType = "_jos._tcp."
                 setNetwork(network)
                 port = RemoteHttpServer.PORT
             }

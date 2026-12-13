@@ -55,8 +55,8 @@ const phonePort = "47820"
 // shellPort is fixed so the pages keep one origin, and with it what they remember, between runs.
 const shellPort = 47829
 
-// controllerPrefix starts every controller's name on the tailnet; every other "dd-remote-" device is a phone.
-const controllerPrefix = "dd-remote-ctl-"
+// controllerPrefix starts every controller's name on the tailnet; every other "jos-" device is a phone.
+const controllerPrefix = "jos-ctl-"
 
 //go:embed shell
 var shellFiles embed.FS
@@ -1266,7 +1266,7 @@ func watchTailnet(ctx context.Context, readStatus func(context.Context) (*ipnsta
 						(p.Tags != nil && p.Tags.Len() != 0) {
 						continue
 					}
-					if !strings.HasPrefix(strings.ToLower(p.HostName), "dd-remote-") || isController(p.HostName) {
+					if !strings.HasPrefix(strings.ToLower(p.HostName), "jos-") || isController(p.HostName) {
 						continue
 					}
 					ip := phoneAddress(p.TailscaleIPs)

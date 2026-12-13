@@ -233,7 +233,7 @@ class AirMdnsDiscovery(
     private fun acquireMulticastLock() {
         if (multicastLock != null) return
         val wifiManager = context.applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager
-        multicastLock = wifiManager?.createMulticastLock("ddremote_mdns")?.apply {
+        multicastLock = wifiManager?.createMulticastLock("jos_mdns")?.apply {
             setReferenceCounted(false)
             runCatching { acquire() }
                 .onFailure { error ->

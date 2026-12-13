@@ -84,12 +84,12 @@ class RemoteApp : Application(), AdbPairingHost {
         val vaultDir = File(noBackupFilesDir, "vault")
         connectionLog = ConnectionLog(
             File(filesDir, "connection-log.sealed"),
-            HardwareSeal("dd-remote-connection-log"),
+            HardwareSeal("jos-connection-log"),
             KeystoreVault(vaultDir, "connection-log"),
         )
         scope.launch(Dispatchers.IO) {
             runCatching { connectionLog.warmUp() }.onFailure {
-                android.util.Log.w("DDRemote", "Could not index connection records", it)
+                android.util.Log.w("Jos", "Could not index connection records", it)
             }
         }
         trust = TrustStore(this, connectionLog, KeystoreVault(vaultDir, "trusted-controllers"))
@@ -102,7 +102,7 @@ class RemoteApp : Application(), AdbPairingHost {
         lock = AccessLock(
             read = { lockPrefs.getString("state", "") ?: "" },
             write = { check(lockPrefs.edit().putString("state", it).commit()) },
-            seal = HardwareSeal("dd-remote-access-password"),
+            seal = HardwareSeal("jos-access-password"),
             elapsed = android.os.SystemClock::elapsedRealtime,
         )
         trust.addRevocationListener { lock.forget(it) }

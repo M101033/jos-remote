@@ -745,7 +745,7 @@ class RemoteHttpServer(
             if (!counted) return
             handle(ssl, peerAddress, viaTailnet, admission, lanEntry)
         } catch (error: Exception) {
-            Log.d("DDRemote", "Bridge/HTTPS connection rejected: ${error.javaClass.simpleName}")
+            Log.d("Jos", "Bridge/HTTPS connection rejected: ${error.javaClass.simpleName}")
         } finally {
             admission.release()
             clients.remove(raw)
@@ -823,7 +823,7 @@ class RemoteHttpServer(
                     if (!keepAlive) break
                 }
             } catch (error: Exception) {
-                Log.d("DDRemote", "HTTPS connection closed: ${error.javaClass.simpleName}")
+                Log.d("Jos", "HTTPS connection closed: ${error.javaClass.simpleName}")
             }
         }
     }
@@ -1094,7 +1094,7 @@ class RemoteHttpServer(
             }
             if (current) link.handleOffer(offer) else link.close()
         }.onFailure {
-            Log.w("DDRemote", "WebRTC unavailable: ${it.javaClass.simpleName}")
+            Log.w("Jos", "WebRTC unavailable: ${it.javaClass.simpleName}")
             signal(JSONObject().put("type", "rtc_error").put("reason", "phone could not start WebRTC"))
         }
     }
@@ -1480,7 +1480,7 @@ class RemoteHttpServer(
         } else {
             null
         }
-        require(length <= 16_384 || (wallpaperDevice != null && lock.isActive(wallpaperDevice.id, headers["x-dd-unlock"])))
+        require(length <= 16_384 || (wallpaperDevice != null && lock.isActive(wallpaperDevice.id, headers["x-jos-unlock"])))
         val body = ByteArray(length)
         var read = 0
         while (read < length) {
@@ -1630,7 +1630,7 @@ class RemoteHttpServer(
                 .put("triesLeft", status.triesLeft).put("retryAfterMs", status.retryAfterMs))
         }
         if (request.path == "/api/unlock" && request.method == "POST") return unlock(device, bodyJson(request).optString("password"))
-        val unlockGrant = request.headers["x-dd-unlock"]
+        val unlockGrant = request.headers["x-jos-unlock"]
         val backgroundPoll = request.method == "GET" && (request.path == "/api/status" || request.path == "/api/frame")
         val lockOk = if (backgroundPoll) lock.isActive(device.id, unlockGrant) else lock.allows(device.id, unlockGrant)
         if (!lockOk) return json(403, JSONObject().put("error", "locked"))
@@ -2240,7 +2240,7 @@ class RemoteHttpServer(
                             .put("device", JSONObject().put("id", deviceId).put("name", deviceName))
                             .put("startedAt", connectedAtMs).put("durationMs", durationMs)
                             .put("apps", JSONArray(apps)))
-                    }.onFailure { Log.w("DDRemote", "Could not record the end of the controller session", it) }
+                    }.onFailure { Log.w("Jos", "Could not record the end of the controller session", it) }
                     SecurityAlerts.controllerDisconnected(context, id, deviceName, durationMs, apps)
                 }
             }

@@ -19,7 +19,7 @@ class PairingLog(private val file: File) {
     }
 
     private companion object {
-        const val TAG = "DDRemoteAdb"
+        const val TAG = "JosAdb"
         const val MAX_BYTES = 256 * 1024L
     }
 }

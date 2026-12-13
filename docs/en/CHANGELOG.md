@@ -5,7 +5,7 @@
 
 [简体中文](../zh-CN/CHANGELOG.md) · English
 
-All notable changes to DD-Remote are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+All notable changes to jos are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [0.2.2] - 2026-12-09
@@ -21,7 +21,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - The controller shows a device online after the host confirms the existing pairing. After clearing the host app's data, the old pairing shows as offline. Pair again to resume access.
 - Improved recovery after locking, unlocking, and switching networks. Reconnecting resynchronizes the virtual desktop, and failed or timed-out app launches show a message. Improved video recovery on foldable devices.
 - Fixed video, audio, and input issues across controller platforms. Windows, macOS, and Linux show core startup errors. Windows can use a specified writable data directory.
-- The Windows and macOS controllers can open the official releases page for a manual update if publisher verification fails. Both packages retain the ybblab self-signed certificate, which may trigger system warnings. The macOS package has not been notarized by Apple.
+- The Windows and macOS controllers can open the official releases page for a manual update if publisher verification fails. Both packages retain the self-signed certificate, which may trigger system warnings. The macOS package has not been notarized by Apple.
 - Update the host and controller together. The Android host APK supports `arm64-v8a` and `x86_64`. Devices that can only run 32-bit apps should stay on `0.2.0`. The iPhone and iPad package requires self-signing.
 
 ## [0.2.0]
@@ -46,7 +46,7 @@ Controller on the device you use to control it. The iPhone and iPad package requ
   windows and is linked in as a library on Android and iOS; each platform adds only a thin window (WebView2,
   WebKitGTK, Android WebView, WKWebView). Windows Hello, the Android screen lock and Face ID unlock the page's
   lock; system Back works on Android. Release files for the Windows, Linux and Android controllers.
-- Controllers are named `dd-remote-ctl-<platform>-<name>` on the tailnet, so phones and controllers never mix in
+- Controllers are named `jos-ctl-<platform>-<name>` on the tailnet, so phones and controllers never mix in
   the phone list; a Mac controller signed in before takes the new name when it starts.
 - Owner protection on the phone: remote only runs while its notifications can be shown. Turning off jos's
   notifications, or its session, security or privacy channel, stops remote at once and logs why; the session

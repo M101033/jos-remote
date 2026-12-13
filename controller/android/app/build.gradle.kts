@@ -24,17 +24,17 @@ android {
     // Release builds are signed with the key named in the environment, as the host's are.
     signingConfigs {
         create("release") {
-            System.getenv("DDREMOTE_KEYSTORE")?.let { storeFile = file(it) }
-            storePassword = System.getenv("DDREMOTE_KEYSTORE_PASSWORD")
-            keyAlias = System.getenv("DDREMOTE_KEY_ALIAS")
-            keyPassword = System.getenv("DDREMOTE_KEY_PASSWORD")
+            System.getenv("JOS_KEYSTORE")?.let { storeFile = file(it) }
+            storePassword = System.getenv("JOS_KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("JOS_KEY_ALIAS")
+            keyPassword = System.getenv("JOS_KEY_PASSWORD")
             enableV2Signing = true
             enableV3Signing = true
         }
     }
     buildTypes {
         release {
-            if (System.getenv("DDREMOTE_KEYSTORE") != null) signingConfig = signingConfigs.getByName("release")
+            if (System.getenv("JOS_KEYSTORE") != null) signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {
@@ -58,7 +58,7 @@ kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarg
 
 dependencies {
     // The shared core, bound by gomobile (scripts/build-android-controller.sh builds it first).
-    implementation(files(File(repo, "build/android-core/ddcore.aar")))
+    implementation(files(File(repo, "build/android-core/joscore.aar")))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.webkit)

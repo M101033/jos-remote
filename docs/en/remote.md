@@ -143,7 +143,7 @@ screen lock or strong biometrics. New passwords use 6–64 characters. Six digit
   counters stay in credential-encrypted Android storage. The password itself is never stored. A successful
   unlock upgrades an older verifier's work factor while preserving its password.
 - `GET /api/lock` reports the password prompt and cooldown to a paired controller. `POST /api/unlock`
-  checks one attempt at a time and returns a random grant. Authenticated control requires `X-DD-Unlock`
+  checks one attempt at a time and returns a random grant. Authenticated control requires `X-Jos-Unlock`
   on HTTP and `unlock` in the control socket's first message. Without a grant, HTTP returns 403 `locked`
   and the control socket closes with 4004. The media socket and WebRTC use the authorized session.
 - One controller uses the phone at a time. When another paired controller is in use, a new control socket closes
@@ -230,17 +230,17 @@ Every desktop controller is the same two parts:
   preferences for language/account/about) on `127.0.0.1:47829`. Their small API asks for a key the
   window is given at start, so other programs on the computer cannot drive it.
 - A thin window per platform that runs the core and shows a web view: first the core's pages, then the phone's
-  controller page (served by the phone itself). `controller/macos/DDRemote.swift` is the Mac one; it also gives
+  controller page (served by the phone itself). `controller/macos/Jos.swift` is the Mac one; it also gives
   the window the phone's shape while a phone is shown. Windows and Linux get the same core and pages.
 
 Behaviour: the first launch opens Tailscale's sign-in in the browser once; the login is kept in
-`~/Library/Application Support/DDRemote/tailnet`. The last phone used is reopened automatically. Each phone gets a
+`~/Library/Application Support/Jos/tailnet`. The last phone used is reopened automatically. Each phone gets a
 fixed loopback port protected by a per-port `HttpOnly; SameSite=Strict` launch secret cookie, and before loading
 any page on first connection the core performs a TLS-only handshake so the owner verifies the phone's public key
 in the trusted desktop shell (pinning the key, not the certificate, which the phone reissues when its addresses
 change); an unverified or different key later is refused and reported.
 
-Both `ddremote-core` and the Android `tsnet-helper` hold an exclusive lock file (`core.lock` / `tsnet.lock`) inside
+Both `jos-core` and the Android `tsnet-helper` hold an exclusive lock file (`core.lock` / `tsnet.lock`) inside
 their Tailscale state directory, monitor parent exit and `SIGTERM`/`SIGINT`, and cleanly terminate any stale instance
 sharing the same state directory on startup so two processes can never fight over the same Tailscale node identity
 and force traffic onto DERP relays. When a TUN proxy tool (such as Clash/Mihomo) is active on the controller, letting

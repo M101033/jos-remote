@@ -855,7 +855,7 @@ private fun PairingQrCard(invitation: Sessions.Invitation, address: String, left
                 textAlign = TextAlign.Center, color = Ink.secondary)
             if (left > 0) {
                 val bitmap = remember(address, invitation) {
-                    generateQrBitmap("ddremote://lan?v=1&ip=$address&key=${invitation.fingerprint}&code=${invitation.code}")
+                    generateQrBitmap("jos://lan?v=1&ip=$address&key=${invitation.fingerprint}&code=${invitation.code}")
                         .asImageBitmap()
                 }
                 Image(bitmap, contentDescription = stringResource(R.string.ui_pair_show_qr),

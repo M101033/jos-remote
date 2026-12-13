@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import Darwin
-import Ddcore
+import Joscore
 import LocalAuthentication
 import Security
 import UIKit
@@ -16,7 +16,7 @@ import WebKit
 private let canvasColor = UIColor(red: 0xF5 / 255.0, green: 0xF6 / 255.0, blue: 0xF8 / 255.0, alpha: 1)
 
 private func zh() -> Bool {
-    let pref = UserDefaults.standard.string(forKey: "ddremote.language") ?? ""
+    let pref = UserDefaults.standard.string(forKey: "jos.language") ?? ""
     return (pref.isEmpty ? (Locale.preferredLanguages.first ?? "en") : pref).lowercased().hasPrefix("zh")
 }
 
@@ -26,11 +26,11 @@ private func zh() -> Bool {
 /// The core names the key after its state folder's full path, but iOS may move an app's data container when the
 /// app is updated, which would orphan the key and with it the sign-in and every pairing. This app has one state
 /// folder and its Keychain items are its own, so the key is stored under one fixed account instead.
-final class CoreHost: NSObject, DdcoreHostProtocol {
+final class CoreHost: NSObject, JoscoreHostProtocol {
     var onRestart: (() -> Void)?
 
     private func query(_ account: String?) -> [String: Any] {
-        [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: "DD-Remote", kSecAttrAccount as String: "state"]
+        [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: "jos", kSecAttrAccount as String: "state"]
     }
 
     func loadKey(_ account: String?) throws -> Data {
@@ -92,7 +92,7 @@ private final class KeyProxy: UITextField {
 final class ViewController: UIViewController, WKNavigationDelegate, WKScriptMessageHandler, WKUIDelegate, NetServiceBrowserDelegate, NetServiceDelegate, UITextFieldDelegate {
     private var web: WKWebView!
     private let host = CoreHost()
-    private let worker = DispatchQueue(label: "ddremote.core")
+    private let worker = DispatchQueue(label: "jos.core")
     private var shellURL: URL?
     private var tunnelPort: Int?
     private var lanBrowser: NetServiceBrowser?
@@ -118,9 +118,9 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKScriptMess
         configuration.websiteDataStore = .default()
         configuration.allowsInlineMediaPlayback = true
         configuration.mediaTypesRequiringUserActionForPlayback = []
-        configuration.userContentController.add(self, name: "ddremote")
+        configuration.userContentController.add(self, name: "jos")
         configuration.userContentController.addUserScript(WKUserScript(
-            source: "document.documentElement.dataset.ddremoteIos = ''",
+            source: "document.documentElement.dataset.josIos = ''",
             injectionTime: .atDocumentStart, forMainFrameOnly: true))
         configuration.preferences.isElementFullscreenEnabled = true
         web = WKWebView(frame: .zero, configuration: configuration)
@@ -235,7 +235,7 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKScriptMess
         if !force && insets == publishedSafeArea && publishedEdgeToEdge == extendingRemote { return }
         publishedSafeArea = insets
         publishedEdgeToEdge = extendingRemote
-        eval("window.ddSafeArea?.({top:\(insets.top),left:\(insets.left),bottom:\(insets.bottom),right:\(insets.right),edgeToEdge:\(extendingRemote)})")
+        eval("window.josSafeArea?.({top:\(insets.top),left:\(insets.left),bottom:\(insets.bottom),right:\(insets.right),edgeToEdge:\(extendingRemote)})")
     }
 
     private func setShowingRemote(_ on: Bool, edgeToEdge: Bool = false) {
@@ -271,13 +271,13 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKScriptMess
 
     private func startCore() {
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        let dir = support.appendingPathComponent("DDRemote/tailnet", isDirectory: true)
+        let dir = support.appendingPathComponent("Jos/tailnet", isDirectory: true)
         var noBackup = dir
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         var values = URLResourceValues()
         values.isExcludedFromBackup = true // the sign-in and pinned keys stay on this device
         try? noBackup.setResourceValues(values)
-        let version = Bundle.main.object(forInfoDictionaryKey: "DDRemoteVersion") as? String ?? ""
+        let version = Bundle.main.object(forInfoDictionaryKey: "JosVersion") as? String ?? ""
         let licenses = Bundle.main.resourceURL?.appendingPathComponent("licenses", isDirectory: true).path ?? ""
         let device = UIDevice.current
         let pad = device.userInterfaceIdiom == .pad
@@ -288,7 +288,7 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKScriptMess
         let updates = updatesDirectory.path
         worker.async { [host] in
             var error: NSError?
-            let url = DdcoreStart(dir.path, version, licenses, updates, name, platform, model, os, host, &error)
+            let url = JoscoreStart(dir.path, version, licenses, updates, name, platform, model, os, host, &error)
             DispatchQueue.main.async {
                 if let error {
                     self.showText((zh() ? "无法启动网络组件：" : "Could not start the network component: ") + error.localizedDescription)
@@ -339,7 +339,7 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKScriptMess
             DispatchQueue.main.async {
                 guard let self, self.shellURL == url else { return }
                 if (response as? HTTPURLResponse)?.statusCode == 200 {
-                    self.eval("window.ddRefreshState?.()")
+                    self.eval("window.josRefreshState?.()")
                 } else if let nsErr = err as NSError?, nsErr.domain == NSURLErrorDomain,
                           nsErr.code == NSURLErrorCannotConnectToHost || nsErr.code == NSURLErrorNetworkConnectionLost {
                     self.startCore()
@@ -429,7 +429,7 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKScriptMess
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         webView.scrollView.pinchGestureRecognizer?.isEnabled = false
-        eval("window.ddEnableNativeKeyboard?.()")
+        eval("window.josEnableNativeKeyboard?.()")
         if cover.superview != nil {
             UIView.animate(withDuration: 0.2, animations: { self.cover.alpha = 0 }, completion: { _ in self.cover.removeFromSuperview() })
         }
@@ -461,7 +461,7 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKScriptMess
             tunnelPort = nil
             if let requested = body["port"] as? Int, (1024...65535).contains(requested), requested != port {
                 tunnelPort = requested
-                eval("window.ddTunnelReady?.(\(requested))")
+                eval("window.josTunnelReady?.(\(requested))")
             }
         case "screen":
             UIApplication.shared.isIdleTimerDisabled = true // the screen stays on while a phone is shown
@@ -491,7 +491,7 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKScriptMess
         case "unlock_request":
             unlockWithOwner()
         case "language":
-            if let pref = body["pref"] as? String { UserDefaults.standard.set(pref, forKey: "ddremote.language") }
+            if let pref = body["pref"] as? String { UserDefaults.standard.set(pref, forKey: "jos.language") }
         case "open":
             if let value = body["url"] as? String, let url = URL(string: value), isAllowedExternal(url) {
                 UIApplication.shared.open(url)
@@ -508,20 +508,20 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKScriptMess
     }
 
     private func shareUpdate(_ name: String) {
-        guard name.range(of: #"\ADD-Remote-Controller-[0-9]+\.[0-9]+\.[0-9]+-ios\.ipa\z"#, options: .regularExpression) != nil else {
-            eval("window.ddUpdateOpened?.('open_failed')")
+        guard name.range(of: #"\Ajos-Controller-[0-9]+\.[0-9]+\.[0-9]+-ios\.ipa\z"#, options: .regularExpression) != nil else {
+            eval("window.josUpdateOpened?.('open_failed')")
             return
         }
         let file = updatesDirectory.appendingPathComponent(name)
         guard FileManager.default.fileExists(atPath: file.path), presentedViewController == nil else {
-            eval("window.ddUpdateOpened?.('open_failed')")
+            eval("window.josUpdateOpened?.('open_failed')")
             return
         }
         let share = UIActivityViewController(activityItems: [file], applicationActivities: nil)
         share.popoverPresentationController?.sourceView = view
         share.popoverPresentationController?.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 1, height: 1)
         present(share, animated: true)
-        eval("window.ddUpdateOpened?.('opened')")
+        eval("window.josUpdateOpened?.('opened')")
     }
 
     private func browseLocalDevices() {
@@ -529,7 +529,7 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKScriptMess
             let browser = NetServiceBrowser()
             browser.delegate = self
             lanBrowser = browser
-            browser.searchForServices(ofType: "_ddremote._tcp.", inDomain: "local.")
+            browser.searchForServices(ofType: "_jos._tcp.", inDomain: "local.")
         }
         for ip in Set(lanAddresses.values) { reportLocalDevice(ip) }
     }
@@ -580,7 +580,7 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKScriptMess
 
     private func reportLocalDevice(_ ip: String) {
         // inet_ntop returns only decimal IPv4 components, with no script metacharacters.
-        eval("window.ddLanFound?.('\(ip)')")
+        eval("window.josLanFound?.('\(ip)')")
     }
 
     // MARK: the app's own keyboard
@@ -588,7 +588,7 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKScriptMess
     private func sendNativeInput(_ input: [String: Any]) {
         guard let data = try? JSONSerialization.data(withJSONObject: input),
               let json = String(data: data, encoding: .utf8) else { return }
-        eval("window.ddNativeInput?.(\(json))")
+        eval("window.josNativeInput?.(\(json))")
     }
 
     @objc private func keyProxyChanged() {
@@ -620,7 +620,7 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKScriptMess
     private func eval(_ script: String) { web.evaluateJavaScript(script, completionHandler: nil) }
 
     private func publishKeyboardInset() {
-        eval("window.ddKeyboardInset?.(\(keyboardInset))")
+        eval("window.josKeyboardInset?.(\(keyboardInset))")
     }
 
     /// The page's lock asks for this device's owner: Face ID, Touch ID or the passcode.
@@ -628,11 +628,11 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKScriptMess
         let context = LAContext()
         var error: NSError?
         guard context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &error) else {
-            eval("window.ddUnlockResult && window.ddUnlockResult(false)")
+            eval("window.josUnlockResult && window.josUnlockResult(false)")
             return
         }
         context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: zh() ? "解锁 极 的远程画面" : "Unlock jos's remote screen") { [weak self] ok, _ in
-            DispatchQueue.main.async { self?.eval("window.ddUnlockResult && window.ddUnlockResult(\(ok ? "true" : "false"))") }
+            DispatchQueue.main.async { self?.eval("window.josUnlockResult && window.josUnlockResult(\(ok ? "true" : "false"))") }
         }
     }
 
@@ -667,5 +667,5 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         return config
     }
 
-    func applicationWillTerminate(_ application: UIApplication) { DdcoreStop() }
+    func applicationWillTerminate(_ application: UIApplication) { JoscoreStop() }
 }

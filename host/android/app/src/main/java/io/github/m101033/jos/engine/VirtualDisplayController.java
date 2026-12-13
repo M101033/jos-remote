@@ -49,7 +49,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 final class VirtualDisplayController {
     private static final String TAG = "RemoteVDisplay";
     private static final String DISPLAY_NAME = "jos Display";
-    private static final String WAKE_LOCK_TAG = "DDRemote:Display";
+    private static final String WAKE_LOCK_TAG = "Jos:Display";
     private static final int SCREEN_BRIGHT_WAKE_LOCK = 0x0000000a;
     private static final int ACQUIRE_CAUSES_WAKEUP = 0x10000000;
     private static final int WAKE_REASON_APPLICATION = 2;

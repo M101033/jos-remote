@@ -158,7 +158,7 @@ func (u *updateService) result(cache updateCache) checkResult {
 		return checkResult{Status: "up_to_date"}
 	}
 	suffix, action := u.target()
-	name := "DD-Remote-Controller-" + m.Version + "-" + suffix
+	name := "jos-Controller-" + m.Version + "-" + suffix
 	asset, ok := m.Assets[name]
 	if suffix == "" || !ok {
 		return checkResult{Status: "no_asset"}
@@ -174,7 +174,7 @@ func (u *updateService) get(ctx context.Context, path string) (*http.Response, e
 	if err != nil {
 		return nil, err
 	}
-	r.Header.Set("User-Agent", "DD-Remote-AppUpdate")
+	r.Header.Set("User-Agent", "jos-AppUpdate")
 	return u.client.Do(r)
 }
 
@@ -330,7 +330,7 @@ func (u *updateService) streamDownload(w http.ResponseWriter, r *http.Request) {
 			entries, _ := os.ReadDir(u.dir)
 			for _, entry := range entries {
 				name := entry.Name()
-				if name != offer.Name && !entry.IsDir() && strings.HasPrefix(name, "DD-Remote-") {
+				if name != offer.Name && !entry.IsDir() && strings.HasPrefix(name, "jos-") {
 					_ = os.Remove(filepath.Join(u.dir, name))
 				}
 			}

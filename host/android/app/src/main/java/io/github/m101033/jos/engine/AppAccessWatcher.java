@@ -36,7 +36,7 @@ final class AppAccessWatcher {
         void onAccess(String kind, String packageName, int count, long firstMs, long lastMs);
     }
 
-    private static final String TAG = "DDRemoteEngine";
+    private static final String TAG = "JosEngine";
     static final long WINDOW_MS = 60_000L;
     private static final long DISPLAY_CHECK_MS = 3_000L;
 

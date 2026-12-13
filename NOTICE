@@ -1,4 +1,4 @@
-DD-Remote
+jos
 Copyright 2026 ybblab
 
 This product includes software developed by ybblab, licensed under the Apache License 2.0 (see LICENSE).
@@ -62,7 +62,7 @@ Bundled in the controllers
 
 Trademarks
 
-"Tailscale" is a trademark of Tailscale Inc. DD-Remote uses Tailscale's open-source client library to reach
+"Tailscale" is a trademark of Tailscale Inc. jos uses Tailscale's open-source client library to reach
 your own devices and is not affiliated with or endorsed by Tailscale Inc. "Android" is a trademark of
 Google LLC. "Apple", "macOS", "iOS", "iPhone", "iPad", "Touch ID", "Face ID" and "Xcode" are trademarks of
 Apple Inc. "Windows" and "Microsoft" are trademarks of Microsoft Corporation. "Linux" is a registered

@@ -24,7 +24,7 @@ import java.security.MessageDigest
 import javax.net.ssl.HttpsURLConnection
 
 internal data class HostRelease(val version: String, val size: Long, val sha256: String, val notes: Map<String, String>) {
-    val name get() = "DD-Remote-Host-$version-android.apk"
+    val name get() = "jos-Host-$version-android.apk"
 }
 
 internal enum class UpdateStatus { IDLE, CHECKING, AVAILABLE, CURRENT, NO_RELEASE, NO_ASSET, UNSUPPORTED, NETWORK, INVALID }
@@ -58,7 +58,7 @@ internal fun parseHostRelease(body: String, installed: String): HostUpdateState 
     val notes = listOf("en", "zh").associateWith { notesObject.getString(it).trim() }
     require(notes.values.none(String::isBlank))
     if (!newerStableRelease(version, installed)) return HostUpdateState(UpdateStatus.CURRENT)
-    val asset = root.getJSONObject("assets").optJSONObject("DD-Remote-Host-$version-android.apk")
+    val asset = root.getJSONObject("assets").optJSONObject("jos-Host-$version-android.apk")
         ?: return HostUpdateState(UpdateStatus.NO_ASSET)
     val size = asset.getLong("size")
     val sha = asset.getString("sha256")
@@ -189,7 +189,7 @@ internal class HostUpdates(context: Context) {
                             ensureActive()
                             val target = File(dir, release.name)
                             Files.move(pending.toPath(), target.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
-                            dir.listFiles()?.filter { it != target && it.name.startsWith("DD-Remote-") }?.forEach { it.delete() }
+                            dir.listFiles()?.filter { it != target && it.name.startsWith("jos-") }?.forEach { it.delete() }
                             ApkDownload.Ready(target)
                         } finally {
                             pending.delete()
@@ -211,7 +211,7 @@ internal class HostUpdates(context: Context) {
                 readTimeout = 20_000
                 instanceFollowRedirects = false
                 useCaches = false
-                setRequestProperty("User-Agent", "DD-Remote-AppUpdate")
+                setRequestProperty("User-Agent", "jos-AppUpdate")
             }
             try {
                 if (connection.responseCode !in 300..399) return block(connection)

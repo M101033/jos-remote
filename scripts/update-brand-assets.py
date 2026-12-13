@@ -306,7 +306,7 @@ def main():
         # iOS: a full-bleed 1024-pixel square; the system rounds the corners. No transparency allowed.
         square = Path(temp) / "ios.svg"
         square.write_text(svg("0 0 120 120", sapphire_tile(BLEED) + CONTROLLER_GLYPH))
-        ios = ROOT / "controller/ios/DDRemote/Assets.xcassets/AppIcon.appiconset"
+        ios = ROOT / "controller/ios/Jos/Assets.xcassets/AppIcon.appiconset"
         ios.mkdir(parents=True, exist_ok=True)
         rasterize(square, 1024, ios / "AppIcon.png")
 

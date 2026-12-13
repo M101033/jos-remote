@@ -6,7 +6,7 @@ using System.IO;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace DDRemote;
+namespace Jos;
 
 static class Program
 {
@@ -14,14 +14,14 @@ static class Program
     static void Main()
     {
         // One window per user: a second launch brings the first one forward. Two would fight over the core's state.
-        using var single = new Mutex(true, @"Local\DDRemote.Controller", out var first);
+        using var single = new Mutex(true, @"Local\Jos.Controller", out var first);
         if (!first)
         {
             Native.PostMessage(Native.HWND_BROADCAST, MainForm.ShowMessage, IntPtr.Zero, IntPtr.Zero);
             return;
         }
         ApplicationConfiguration.Initialize();
-        var rawEnvDir = Environment.GetEnvironmentVariable("DDREMOTE_DATA_DIR");
+        var rawEnvDir = Environment.GetEnvironmentVariable("JOS_DATA_DIR");
         var dataDir = rawEnvDir?.Trim().Trim('"');
         if (string.IsNullOrWhiteSpace(dataDir))
         {
@@ -32,7 +32,7 @@ static class Program
                 MessageBox.Show($"{strings.InvalidDataDirectory}\n\n%LOCALAPPDATA%", strings.AppName, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            dataDir = Path.Combine(localAppData, "DDRemote");
+            dataDir = Path.Combine(localAppData, "Jos");
         }
         if (!Path.IsPathFullyQualified(dataDir) || dataDir.StartsWith(@"\\", StringComparison.Ordinal))
         {

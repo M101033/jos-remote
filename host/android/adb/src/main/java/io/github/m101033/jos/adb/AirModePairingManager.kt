@@ -50,7 +50,7 @@ class AirModePairingManager(
     data class ActiveAirEndpoint(val host: String, val port: Int, val source: String)
 
     private companion object {
-        const val HEALTH_CHECK_MARKER = "ddremote_adb_ready"
+        const val HEALTH_CHECK_MARKER = "jos_adb_ready"
         const val HEALTH_CHECK_COMMAND = "echo $HEALTH_CHECK_MARKER"
         const val LOCAL_ADB_HOST = "127.0.0.1"
         const val TLS_PAIRING_SERVICE = "_adb-tls-pairing._tcp"
@@ -76,7 +76,7 @@ class AirModePairingManager(
         const val ADB_WIFI_ENABLED = "adb_wifi_enabled"
     }
 
-    private val prefs = context.getSharedPreferences("ddremote_adb", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences("jos_adb", Context.MODE_PRIVATE)
 
     private val _persistenceEnabled = MutableStateFlow(prefs.getBoolean(KEY_PERSISTENCE, false))
     val persistenceEnabled: StateFlow<Boolean> = _persistenceEnabled.asStateFlow()

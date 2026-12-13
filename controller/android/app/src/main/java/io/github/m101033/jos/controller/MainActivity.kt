@@ -45,8 +45,8 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
-import io.github.m101033.jos.controller.ddcore.Ddcore
-import io.github.m101033.jos.controller.ddcore.Host
+import io.github.m101033.jos.controller.joscore.Joscore
+import io.github.m101033.jos.controller.joscore.Host
 import io.github.m101033.jos.update.ApkInstaller
 import io.github.m101033.jos.update.stableReleaseVersion
 import org.json.JSONObject
@@ -149,7 +149,7 @@ class MainActivity : AppCompatActivity() {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 if (fullScreenView != null) { web.webChromeClient?.onHideCustomView(); return }
-                web.evaluateJavascript("window.ddBack ? window.ddBack() : false") { handled ->
+                web.evaluateJavascript("window.josBack ? window.josBack() : false") { handled ->
                     if (isDestroyed || isFinishing) return@evaluateJavascript
                     if (handled != "true") { isEnabled = false; onBackPressedDispatcher.onBackPressed(); isEnabled = true }
                 }
@@ -166,7 +166,7 @@ class MainActivity : AppCompatActivity() {
         cameraRequest?.deny()
         cameraRequest = null
         if (::network.isInitialized) network.stop()
-        if (isFinishing) runWorker { Ddcore.stop() }
+        if (isFinishing) runWorker { Joscore.stop() }
         worker.shutdown()
         if (::web.isInitialized) web.destroy()
         super.onDestroy()
@@ -194,7 +194,7 @@ class MainActivity : AppCompatActivity() {
             val result = runCatching {
                 copyLicenses(licenses)
                 network.publish()
-                Ddcore.start(dir.path, versionName(), licenses.path, apkInstaller.directory.path, deviceName(), "android", deviceModel(), "Android ${Build.VERSION.RELEASE}", host)
+                Joscore.start(dir.path, versionName(), licenses.path, apkInstaller.directory.path, deviceName(), "android", deviceModel(), "Android ${Build.VERSION.RELEASE}", host)
             }
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
@@ -231,8 +231,8 @@ class MainActivity : AppCompatActivity() {
     private fun listen() {
         if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) return
         val origin = shellOrigin() ?: return
-        if (listening) WebViewCompat.removeWebMessageListener(web, "ddremote")
-        WebViewCompat.addWebMessageListener(web, "ddremote", setOf(origin)) { _, message, source, isMainFrame, _ ->
+        if (listening) WebViewCompat.removeWebMessageListener(web, "jos")
+        WebViewCompat.addWebMessageListener(web, "jos", setOf(origin)) { _, message, source, isMainFrame, _ ->
             if (!isMainFrame || source.toString().trimEnd('/') != origin) return@addWebMessageListener
             val m = runCatching { JSONObject(message.data ?: return@addWebMessageListener) }.getOrNull() ?: return@addWebMessageListener
             onPageMessage(m)
@@ -313,7 +313,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun lanDiscoveryOrCreate(): LanDiscovery = lanDiscovery ?: LanDiscovery(this) { ip ->
         if (!isDestroyed && isShell(Uri.parse(web.url.orEmpty()))) {
-            eval("window.ddLanFound?.(${JSONObject.quote(ip)})")
+            eval("window.josLanFound?.(${JSONObject.quote(ip)})")
         }
     }.also { lanDiscovery = it }
     private var cameraRequest: PermissionRequest? = null
@@ -360,7 +360,7 @@ class MainActivity : AppCompatActivity() {
                 Base64.encodeToString(bytes.toByteArray(), Base64.NO_WRAP)
             }.getOrDefault("")
             runOnUiThread {
-                if (!isDestroyed && isShell(Uri.parse(web.url.orEmpty()))) eval("window.ddLanImage?.('$image')")
+                if (!isDestroyed && isShell(Uri.parse(web.url.orEmpty()))) eval("window.josLanImage?.('$image')")
             }
         }
     }
@@ -435,7 +435,7 @@ class MainActivity : AppCompatActivity() {
         safeArea = next
         publishedEdgeToEdge = edgeToEdge
         val d = resources.displayMetrics.density
-        eval("window.ddSafeArea?.({top:${top / d},left:${left / d},bottom:${bottom / d},right:${right / d},edgeToEdge:$edgeToEdge})")
+        eval("window.josSafeArea?.({top:${top / d},left:${left / d},bottom:${bottom / d},right:${right / d},edgeToEdge:$edgeToEdge})")
     }
 
     private fun setEdgeToEdge(on: Boolean) {
@@ -461,7 +461,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun publishKeyboardInset() =
-        eval("window.ddKeyboardInset?.(${keyboardInset / resources.displayMetrics.density})")
+        eval("window.josKeyboardInset?.(${keyboardInset / resources.displayMetrics.density})")
 
     private fun setRemoteKeyboard(enabled: Boolean) {
         if (remoteKeyboard == enabled) return
@@ -476,7 +476,7 @@ class MainActivity : AppCompatActivity() {
             "tunnel" -> {
                 val port = m.optInt("port")
                 tunnelPort = port.takeIf { it in 1024..65535 && it != shellUrl?.port } ?: 0
-                if (tunnelPort != 0) eval("window.ddTunnelReady?.($tunnelPort)")
+                if (tunnelPort != 0) eval("window.josTunnelReady?.($tunnelPort)")
             }
             // While a phone is shown the screen stays on, as when holding the phone itself.
             "screen" -> {
@@ -512,8 +512,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun openUpdate(name: String, version: String) {
-        if (!stableReleaseVersion.matches(version) || name != "DD-Remote-Controller-$version-android.apk") {
-            eval("window.ddUpdateOpened?.('open_failed')")
+        if (!stableReleaseVersion.matches(version) || name != "jos-Controller-$version-android.apk") {
+            eval("window.josUpdateOpened?.('open_failed')")
             return
         }
         val apk = File(apkInstaller.directory, name)
@@ -532,7 +532,7 @@ class MainActivity : AppCompatActivity() {
                     apkInstaller.open(apk) -> "opened"
                     else -> "open_failed"
                 }
-                eval("window.ddUpdateOpened?.('$result')")
+                eval("window.josUpdateOpened?.('$result')")
             }
         }
     }
@@ -540,7 +540,7 @@ class MainActivity : AppCompatActivity() {
     // ---- the page's lock asks for this device's owner: fingerprint, face or the screen lock
 
     private fun unlockWithOwner() {
-        val answer = { ok: Boolean -> eval("window.ddUnlockResult && window.ddUnlockResult($ok)") }
+        val answer = { ok: Boolean -> eval("window.josUnlockResult && window.josUnlockResult($ok)") }
         val info = BiometricPrompt.PromptInfo.Builder()
             .setTitle(getString(R.string.unlock_title))
             .setSubtitle(getString(R.string.unlock_subtitle))

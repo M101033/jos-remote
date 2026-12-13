@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // The Linux window around the shared core (controller/core) and pages, the counterpart of controller/macos and
-// controller/windows: it starts ddremote-core, shows its pages and the phone's in WebKitGTK, takes the phone's
+// controller/windows: it starts jos-core, shows its pages and the phone's in WebKitGTK, takes the phone's
 // shape while a phone is shown, and does for the pages what only the system can (controller/README.md lists the
 // messages). GTK 3 and WebKitGTK 4.1; scripts/build-linux.sh builds it.
 
@@ -16,8 +16,8 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-#ifndef DD_VERSION
-#define DD_VERSION ""
+#ifndef JOS_VERSION
+#define JOS_VERSION ""
 #endif
 
 #define APP_ID "io.github.m101033.jos.controller"
@@ -264,7 +264,7 @@ static void start_core(void) {
   A.shell_port = 0;
   A.tunnel_port = 0;
   g_clear_pointer(&A.startup_error, g_free);
-  char *exe = g_build_filename(A.exe_dir, "ddremote-core", NULL);
+  char *exe = g_build_filename(A.exe_dir, "jos-core", NULL);
   if (!g_file_test(exe, G_FILE_TEST_IS_EXECUTABLE)) {
     show_text(A.s->missing_core);
     g_free(exe);
@@ -272,7 +272,7 @@ static void start_core(void) {
   }
   g_mkdir_with_parents(A.state_dir, 0700);
   char *licenses = g_build_filename(A.exe_dir, "licenses", NULL);
-  char *argv[] = {exe, "-dir", A.state_dir, "-version", DD_VERSION, "-licenses-dir", licenses, NULL};
+  char *argv[] = {exe, "-dir", A.state_dir, "-version", JOS_VERSION, "-licenses-dir", licenses, NULL};
   int out_fd = -1, err_fd = -1;
   GError *err = NULL;
   if (!g_spawn_async_with_pipes(NULL, argv, NULL, G_SPAWN_DO_NOT_REAP_CHILD,
@@ -456,7 +456,7 @@ static void page_message(WebKitUserContentManager *manager, WebKitJavascriptResu
     A.tunnel_port = 0;
     if (port >= 1024 && port <= 65535 && port != A.shell_port && floor(port) == port) {
       A.tunnel_port = (int)port;
-      char *script = g_strdup_printf("window.ddTunnelReady?.(%d)", A.tunnel_port);
+      char *script = g_strdup_printf("window.josTunnelReady?.(%d)", A.tunnel_port);
       eval_js(script);
       g_free(script);
     }
@@ -468,7 +468,7 @@ static void page_message(WebKitUserContentManager *manager, WebKitJavascriptResu
     show_shell();
   } else if (strcmp(type, "unlock_request") == 0) {
     // Linux has no one way to ask for the computer's owner; the pages offer no such lock here.
-    eval_js("window.ddUnlockResult && window.ddUnlockResult(false)");
+    eval_js("window.josUnlockResult && window.josUnlockResult(false)");
   } else if (strcmp(type, "language") == 0) {
     char *lang = json_string(m, "lang"), *pref = json_string(m, "pref");
     apply_language(lang, pref);
@@ -480,12 +480,12 @@ static void page_message(WebKitUserContentManager *manager, WebKitJavascriptResu
     g_free(url);
   } else if (strcmp(type, "open_update") == 0) {
     char *name = json_string(m, "name");
-    if (name && g_regex_match_simple("\\ADD-Remote-Controller-[0-9]+\\.[0-9]+\\.[0-9]+-linux-(x86_64|aarch64)\\.tar\\.gz\\z", name, 0, 0)) {
+    if (name && g_regex_match_simple("\\Ajos-Controller-[0-9]+\\.[0-9]+\\.[0-9]+-linux-(x86_64|aarch64)\\.tar\\.gz\\z", name, 0, 0)) {
       char *dir = g_build_filename(A.state_dir, "updates", NULL);
       char *file = g_build_filename(dir, name, NULL);
       char *uri = g_filename_to_uri(dir, NULL, NULL);
       gboolean opened = uri && g_file_test(file, G_FILE_TEST_IS_REGULAR) && gtk_show_uri_on_window(A.window, uri, GDK_CURRENT_TIME, NULL);
-      eval_js(opened ? "window.ddUpdateOpened?.('opened')" : "window.ddUpdateOpened?.('open_failed')");
+      eval_js(opened ? "window.josUpdateOpened?.('opened')" : "window.josUpdateOpened?.('open_failed')");
       g_free(uri);
       g_free(file);
       g_free(dir);
@@ -518,12 +518,12 @@ static void phones_shown(GObject *web, GAsyncResult *res, gpointer data) {
 static void act_phones(GSimpleAction *a, GVariant *p, gpointer d) {
   (void)a; (void)p; (void)d;
   // The page goes back to its list itself; loading it again would reopen the last phone.
-  webkit_web_view_run_javascript(A.web, "window.ddShowPhones ? (window.ddShowPhones(), true) : false", NULL, phones_shown, NULL);
+  webkit_web_view_run_javascript(A.web, "window.josShowPhones ? (window.josShowPhones(), true) : false", NULL, phones_shown, NULL);
 }
 
 static void act_settings(GSimpleAction *a, GVariant *p, gpointer d) {
   (void)a; (void)p; (void)d;
-  eval_js("window.ddOpenSettings && window.ddOpenSettings()");
+  eval_js("window.josOpenSettings && window.josOpenSettings()");
 }
 
 static void act_reload(GSimpleAction *a, GVariant *p, gpointer d) {
@@ -555,24 +555,24 @@ static void activate(GtkApplication *app, gpointer data) {
   GdkGeometry g = {.min_width = 300, .min_height = 380};
   gtk_window_set_geometry_hints(A.window, NULL, &g, GDK_HINT_MIN_SIZE);
 
-  char *data_dir = g_build_filename(g_get_user_data_dir(), "DDRemote", "webview", NULL);
-  char *cache_dir = g_build_filename(g_get_user_cache_dir(), "DDRemote", "webview", NULL);
+  char *data_dir = g_build_filename(g_get_user_data_dir(), "Jos", "webview", NULL);
+  char *cache_dir = g_build_filename(g_get_user_cache_dir(), "Jos", "webview", NULL);
   WebKitWebsiteDataManager *store = webkit_website_data_manager_new("base-data-directory", data_dir, "base-cache-directory", cache_dir, NULL);
   WebKitWebContext *context = webkit_web_context_new_with_website_data_manager(store);
   WebKitUserContentManager *content = webkit_user_content_manager_new();
-  const char *world = "DDRemoteShell";
+  const char *world = "JosShell";
   const char *relay =
-    "const enable = () => document.documentElement.setAttribute('data-ddremote-linux', '');"
+    "const enable = () => document.documentElement.setAttribute('data-jos-linux', '');"
     "if (document.documentElement) enable();"
     "else new MutationObserver((_, observer) => {"
     "  if (document.documentElement) { enable(); observer.disconnect(); }"
     "}).observe(document, { childList: true });"
-    "document.addEventListener('ddremote-shell', event => {"
+    "document.addEventListener('jos-shell', event => {"
     "  if (event.target !== document || typeof event.detail !== 'string') return;"
-    "  try { window.webkit.messageHandlers.ddremote.postMessage(JSON.parse(event.detail)); } catch (_) {}"
+    "  try { window.webkit.messageHandlers.jos.postMessage(JSON.parse(event.detail)); } catch (_) {}"
     "});";
-  g_signal_connect(content, "script-message-received::ddremote", G_CALLBACK(page_message), NULL);
-  webkit_user_content_manager_register_script_message_handler_in_world(content, "ddremote", world);
+  g_signal_connect(content, "script-message-received::jos", G_CALLBACK(page_message), NULL);
+  webkit_user_content_manager_register_script_message_handler_in_world(content, "jos", world);
   WebKitUserScript *script = webkit_user_script_new_for_world(relay, WEBKIT_USER_CONTENT_INJECT_TOP_FRAME,
     WEBKIT_USER_SCRIPT_INJECT_AT_DOCUMENT_START, world, NULL, NULL);
   webkit_user_content_manager_add_script(content, script);
@@ -613,8 +613,8 @@ int main(int argc, char **argv) {
   char *exe = g_file_read_link("/proc/self/exe", NULL);
   A.exe_dir = exe ? g_path_get_dirname(exe) : g_strdup(".");
   g_free(exe);
-  A.state_dir = g_build_filename(g_get_user_data_dir(), "DDRemote", "tailnet", NULL);
-  A.prefs_file = g_build_filename(g_get_user_config_dir(), "DDRemote", "window.ini", NULL);
+  A.state_dir = g_build_filename(g_get_user_data_dir(), "Jos", "tailnet", NULL);
+  A.prefs_file = g_build_filename(g_get_user_config_dir(), "Jos", "window.ini", NULL);
   char *lang = pref_get("language");
   A.s = strings_for(lang);
   g_free(lang);

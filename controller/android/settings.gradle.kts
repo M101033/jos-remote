@@ -11,5 +11,5 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
     versionCatalogs { create("libs") { from(files("../../host/android/gradle/libs.versions.toml")) } }
 }
-rootProject.name = "DDRemoteController"
+rootProject.name = "JosController"
 include(":app")

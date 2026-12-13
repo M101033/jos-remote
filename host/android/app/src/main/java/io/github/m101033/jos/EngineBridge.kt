@@ -85,7 +85,7 @@ class EngineBridge(private val context: Context) {
     }
 
     private val offerExecutor = java.util.concurrent.Executors.newSingleThreadExecutor { r ->
-        Thread(r, "ddremote-engine-offer").apply { isDaemon = true }
+        Thread(r, "jos-engine-offer").apply { isDaemon = true }
     }
 
     private val receiver = object : BroadcastReceiver() {
@@ -109,7 +109,7 @@ class EngineBridge(private val context: Context) {
                     service.set(remote)
                     if (!binder.isBinderAlive) service.compareAndSet(remote, null)
                 } catch (error: Exception) {
-                    Log.w("DDRemote", "Engine offer rejected: ${error.javaClass.simpleName}")
+                    Log.w("Jos", "Engine offer rejected: ${error.javaClass.simpleName}")
                 } finally {
                     pending.finish()
                 }

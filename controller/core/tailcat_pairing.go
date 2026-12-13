@@ -39,7 +39,7 @@ func parseTailcatInvitation(payload string) (tailcatInvitation, error) {
 		return tailcatInvitation{}, invalid
 	}
 	u, err := url.Parse(strings.TrimSpace(payload))
-	if err != nil || u.Scheme != "ddremote" || u.Host != "tailcat" || u.User != nil || u.Path != "" || u.Fragment != "" {
+	if err != nil || u.Scheme != "jos" || u.Host != "tailcat" || u.User != nil || u.Path != "" || u.Fragment != "" {
 		return tailcatInvitation{}, invalid
 	}
 	q, err := url.ParseQuery(u.RawQuery)
@@ -62,7 +62,7 @@ func parseTailcatInvitation(payload string) (tailcatInvitation, error) {
 }
 
 func tailcatVerification(invite tailcatInvitation, peer, nonce string) string {
-	digest := sha256.Sum256([]byte("ddremote-tailcat-pair-v1\n" + invite.id + "\n" + invite.pin + "\n" + peer + "\n" + nonce))
+	digest := sha256.Sum256([]byte("jos-tailcat-pair-v1\n" + invite.id + "\n" + invite.pin + "\n" + peer + "\n" + nonce))
 	code := strings.ToUpper(hex.EncodeToString(digest[:6]))
 	return code[:4] + "-" + code[4:8] + "-" + code[8:]
 }

@@ -12,14 +12,14 @@ SetCompressor /SOLID lzma
 !include x64.nsh
 
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\io.github.m101033.jos.controller"
-!define PREVIOUS "$INSTDIR.ddremote-previous"
+!define PREVIOUS "$INSTDIR.jos-previous"
 
 Var InstallParent
 Var StagedDir
 
 Name "$(ProductName)"
 OutFile "${OUTPUT}"
-InstallDir "$LOCALAPPDATA\Programs\DD-Remote"
+InstallDir "$LOCALAPPDATA\Programs\jos"
 VIProductVersion "${PE_VERSION}.0"
 VIAddVersionKey "ProductName" "jos"
 VIAddVersionKey "FileDescription" "jos Setup"
@@ -71,7 +71,7 @@ FunctionEnd
 ; Windows releases the handle when the installer or uninstaller exits.
 !macro RequireClosedApp
   ${Do}
-    System::Call 'kernel32::CreateMutexW(p 0, i 0, w "Local\DDRemote.Controller") p .r0 ?e'
+    System::Call 'kernel32::CreateMutexW(p 0, i 0, w "Local\Jos.Controller") p .r0 ?e'
     Pop $1
     ${If} $0 != 0
       ${If} $1 != 183 ; ERROR_ALREADY_EXISTS
@@ -96,8 +96,8 @@ FunctionEnd
 !macroend
 
 !macro RemoveProgramFiles path
-  Delete "${path}\DD-Remote.exe"
-  Delete "${path}\ddremote-core.exe"
+  Delete "${path}\jos.exe"
+  Delete "${path}\jos-core.exe"
   Delete "${path}\Uninstall.exe"
   RMDir /r "${path}\licenses"
   RMDir "${path}"
@@ -123,8 +123,8 @@ Section
       IfErrors restore_failed
     ${EndIf}
   ${EndIf}
-  !insertmacro CheckReplaceable "$INSTDIR\DD-Remote.exe" replace_blocked
-  !insertmacro CheckReplaceable "$INSTDIR\ddremote-core.exe" replace_blocked
+  !insertmacro CheckReplaceable "$INSTDIR\jos.exe" replace_blocked
+  !insertmacro CheckReplaceable "$INSTDIR\jos-core.exe" replace_blocked
 
   ; Extract on the same volume so both programs and the uninstaller can be switched together.
   ${If} $StagedDir == ""
@@ -136,8 +136,8 @@ Section
     SetOverwrite try
     SetOutPath "$StagedDir"
     IfErrors stage_failed
-    File "${PAYLOAD}/DD-Remote.exe"
-    File "${PAYLOAD}/ddremote-core.exe"
+    File "${PAYLOAD}/jos.exe"
+    File "${PAYLOAD}/jos-core.exe"
     IfErrors stage_failed
     SetOutPath "$StagedDir\licenses"
     IfErrors stage_failed
@@ -163,11 +163,11 @@ Section
   ${EndIf}
 
   SetOutPath "$INSTDIR"
-  CreateShortCut "$SMPROGRAMS\DD-Remote.lnk" "$INSTDIR\DD-Remote.exe"
+  CreateShortCut "$SMPROGRAMS\jos.lnk" "$INSTDIR\jos.exe"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayName" "$(ProductName)"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayVersion" "${VERSION}"
-  WriteRegStr HKCU "${UNINSTALL_KEY}" "Publisher" "ybblab"
-  WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayIcon" "$INSTDIR\DD-Remote.exe"
+  WriteRegStr HKCU "${UNINSTALL_KEY}" "Publisher" "M101033"
+  WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayIcon" "$INSTDIR\jos.exe"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
   WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoModify" 1
@@ -206,10 +206,10 @@ SectionEnd
 Section "Uninstall"
   !insertmacro RequireClosedApp
   SetShellVarContext current
-  Delete "$INSTDIR\DD-Remote.exe"
-  Delete "$INSTDIR\ddremote-core.exe"
+  Delete "$INSTDIR\jos.exe"
+  Delete "$INSTDIR\jos-core.exe"
   RMDir /r "$INSTDIR\licenses"
-  Delete "$SMPROGRAMS\DD-Remote.lnk"
+  Delete "$SMPROGRAMS\jos.lnk"
   DeleteRegKey HKCU "${UNINSTALL_KEY}"
   Delete "$INSTDIR\Uninstall.exe"
   RMDir "$INSTDIR"

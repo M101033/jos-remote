@@ -31,7 +31,7 @@ import (
 	"tailscale.com/types/key"
 )
 
-const lanService = "_ddremote._tcp.local."
+const lanService = "_jos._tcp.local."
 const lanLease = 15 * time.Second
 
 var mdnsGroup = &net.UDPAddr{IP: net.IPv4(224, 0, 0, 251), Port: 5353}
@@ -198,7 +198,7 @@ func parseDeviceInvite(payload, channel string) (lanInvite, error) {
 		return lanInvite{}, errors.New("invalid local pairing invitation")
 	}
 	u, err := url.Parse(payload)
-	if err != nil || u.Scheme != "ddremote" || u.Host != channel || u.User != nil || u.Path != "" || u.Fragment != "" {
+	if err != nil || u.Scheme != "jos" || u.Host != channel || u.User != nil || u.Path != "" || u.Fragment != "" {
 		return lanInvite{}, errors.New("invalid local pairing invitation")
 	}
 	query, err := url.ParseQuery(u.RawQuery)

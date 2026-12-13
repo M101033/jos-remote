@@ -16,8 +16,8 @@ Install SDK CMake `3.22.1` and NDK `29.0.14206865`. This NDK is used only by thi
 python3 host/android/third_party/libadb/build_android.py \
   --sdk "$ANDROID_HOME" \
   --ndk "$ANDROID_HOME/ndk/29.0.14206865" \
-  --work /tmp/ddremote-libadb-build \
-  --output /tmp/ddremote-libadb-candidate \
+  --work /tmp/jos-libadb-build \
+  --output /tmp/jos-libadb-candidate \
   --jobs 4
 ```
 

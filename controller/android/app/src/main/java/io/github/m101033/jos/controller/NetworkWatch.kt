@@ -7,7 +7,7 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.LinkProperties
 import android.net.Network
-import io.github.m101033.jos.controller.ddcore.Ddcore
+import io.github.m101033.jos.controller.joscore.Joscore
 import org.json.JSONArray
 import org.json.JSONObject
 import java.net.NetworkInterface
@@ -49,6 +49,6 @@ class NetworkWatch(context: Context) {
                 )
             }
         }
-        Ddcore.setNetwork(entries.toString(), route)
+        Joscore.setNetwork(entries.toString(), route)
     }
 }

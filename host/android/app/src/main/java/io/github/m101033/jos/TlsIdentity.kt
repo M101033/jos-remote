@@ -28,7 +28,7 @@ import javax.net.ssl.X509ExtendedKeyManager
  * X.509 v3 certificate carrying SubjectAlternativeName entries for localhost and active IPs.
  */
 object TlsIdentity {
-    private const val ALIAS = "ddremote-tls-v2"
+    private const val ALIAS = "jos-tls-v2"
     private const val CERT_FILE = "tls-cert-v2.der"
 
     private fun store(): KeyStore = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
@@ -100,7 +100,7 @@ object TlsIdentity {
             val spec = KeyGenParameterSpec.Builder(ALIAS, KeyProperties.PURPOSE_SIGN or KeyProperties.PURPOSE_VERIFY)
                 .setAlgorithmParameterSpec(java.security.spec.ECGenParameterSpec("secp256r1"))
                 .setDigests(KeyProperties.DIGEST_NONE, KeyProperties.DIGEST_SHA256, KeyProperties.DIGEST_SHA384, KeyProperties.DIGEST_SHA512)
-                .setCertificateSubject(javax.security.auth.x500.X500Principal("CN=DD-Remote"))
+                .setCertificateSubject(javax.security.auth.x500.X500Principal("CN=jos"))
                 .setCertificateSerialNumber(BigInteger(127, java.security.SecureRandom()).max(BigInteger.ONE))
                 .setCertificateNotBefore(from).setCertificateNotAfter(until).build()
             KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_EC, "AndroidKeyStore").apply {
@@ -133,7 +133,7 @@ object TlsIdentity {
         val until = Calendar.getInstance().apply { add(Calendar.YEAR, 3) }.time
         val serial = BigInteger(127, java.security.SecureRandom()).max(BigInteger.ONE)
         val signed = X509SelfSignedBuilder.build(
-            commonName = "DD-Remote",
+            commonName = "jos",
             publicKey = entry.certificate.publicKey,
             privateKey = entry.privateKey,
             serialNumber = serial,

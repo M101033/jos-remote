@@ -5,7 +5,7 @@ using System;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography.X509Certificates;
 
-namespace DDRemote;
+namespace Jos;
 
 /// <summary>The few Win32 calls WinForms does not cover.</summary>
 static class Native

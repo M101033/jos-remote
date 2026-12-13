@@ -67,7 +67,7 @@ func keyAccount(dir string) string {
 	return "state-" + hex.EncodeToString(sum[:8])
 }
 
-const keyService = "DD-Remote"
+const keyService = "jos"
 
 func hasSealedState(dir string) bool {
 	for _, name := range []string{"tailnet-state.sealed", "tokens.sealed", "accountless.sealed"} {

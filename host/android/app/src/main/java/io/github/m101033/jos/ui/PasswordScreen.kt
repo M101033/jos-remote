@@ -107,7 +107,7 @@ fun PasswordScreen(app: RemoteApp, onBack: () -> Unit, setup: Boolean = false, o
                             runCatching {
                                 app.connectionLog.append(ConnectionLog.Type.PASSWORD,
                                     JSONObject().put("action", if (changing) "changed" else "set"))
-                            }.onFailure { Log.e("DDRemote", "Could not record the access password update", it) }
+                            }.onFailure { Log.e("Jos", "Could not record the access password update", it) }
                         }
                         Toast.makeText(context, if (changing) R.string.ui_password_changed_toast else R.string.ui_password_on_toast,
                             Toast.LENGTH_SHORT).show()

@@ -198,7 +198,7 @@
   }
 
   let langPref = '';
-  try { langPref = localStorage.getItem('dd-remote-lang') || ''; } catch (_) {}
+  try { langPref = localStorage.getItem('jos-lang') || ''; } catch (_) {}
   let currentWallpaper = 'cobalt';
   const WALLPAPER_PRESETS = ['cobalt', 'obsidian', 'aurora', 'iris', 'sunset', 'glacier'];
   const CUSTOM_WALLPAPER = /^c-[0-9a-f]{16}$/;
@@ -210,7 +210,7 @@
   let phoneName = '', phoneModel = '', phoneNamed = false, phoneHasPassword = false;
   let localHomeShown = false, localHomeLeaving = false, phoneHome = false, homeModuleReady = false;
   let homeLayout = 'grid';
-  try { homeLayout = localStorage.getItem('dd-remote-home-layout') === 'list' ? 'list' : 'grid'; } catch (_) {}
+  try { homeLayout = localStorage.getItem('jos-home-layout') === 'list' ? 'list' : 'grid'; } catch (_) {}
   // "Name (Model)", the way both ends show a device; the model is left out when the name already says it.
   function withModel(name, model) {
     name = String(name || '').trim();
@@ -240,7 +240,7 @@
   applyI18nDOM();
 
   // ---- a one-time note on what the virtual desktop is: "Got it" closes it for this window, "Don't show again" for good.
-  const DESK_INTRO_KEY = 'dd-remote-desk-intro';
+  const DESK_INTRO_KEY = 'jos-desk-intro';
   let deskIntroOff = false, deskIntroShown = false;
   let endedReason = 'phone', endedBy = '', takeover = false;
   try { deskIntroOff = localStorage.getItem(DESK_INTRO_KEY) === 'off'; } catch (_) {}
@@ -271,7 +271,7 @@
   $('desk-intro')?.addEventListener('pointerdown', e => { if (e.target === e.currentTarget) closeDeskIntro(false); });
 
   const framed = window.parent !== window;
-  const nativeHost = framed ? null : (window.webkit?.messageHandlers?.ddremote || null);
+  const nativeHost = framed ? null : (window.webkit?.messageHandlers?.jos || null);
   const inApp = framed || !!nativeHost;
   if (inApp) document.documentElement.classList.add('embedded');
   // A phone or tablet held in the hand: the page behaves like an app there, not a web page (no zoom, no callouts),
@@ -361,8 +361,8 @@
   function applyLang(pref, sync = false) {
     langPref = ['zh-CN', 'en'].includes(pref) ? pref : '';
     try {
-      if (langPref) localStorage.setItem('dd-remote-lang', langPref);
-      else localStorage.removeItem('dd-remote-lang');
+      if (langPref) localStorage.setItem('jos-lang', langPref);
+      else localStorage.removeItem('jos-lang');
     } catch (_) {}
     applyI18nDOM();
     seg($('lang-list'), langPref);
@@ -410,14 +410,14 @@
   }
   // The pairing token. In the desktop app the app's own page keeps it, per phone, because a framed page's storage
   // is kept apart and may be cleared; in a browser this page keeps it.
-  let token = framed ? '' : (localStorage.getItem('dd-remote-token') || '');
+  let token = framed ? '' : (localStorage.getItem('jos-token') || '');
   // What the phone gave for its access password. Kept in memory only, so opening the page again asks again.
   let unlockGrant = '';
   function saveToken(value) {
     token = value;
     if (framed) tellHost({ type: 'token', token: value });
-    else if (value) localStorage.setItem('dd-remote-token', value);
-    else localStorage.removeItem('dd-remote-token');
+    else if (value) localStorage.setItem('jos-token', value);
+    else localStorage.removeItem('jos-token');
   }
   let stopped = false, hasRenderedFrame = false, pictureHoldUntil = 0;
   let pendingJpeg = null, decodingJpeg = false, homeVideoGeneration = 0;
@@ -1040,7 +1040,7 @@
     const requestToken = token, requestGrant = unlockGrant;
     const currentAuth = () => token === requestToken && unlockGrant === requestGrant && !signal?.aborted;
     const headers = { Authorization: 'Bearer ' + requestToken };
-    if (requestGrant) headers['X-DD-Unlock'] = requestGrant;
+    if (requestGrant) headers['X-Jos-Unlock'] = requestGrant;
     if (body !== undefined) headers['Content-Type'] = 'application/json';
     const response = await fetch(path, {
       method, headers, signal,
@@ -2551,7 +2551,7 @@
     sendKeyEv(code, false, 0, 0);
   });
   let qualityPreset = 'ultra';
-  try { qualityPreset = localStorage.getItem('dd-remote-quality') || qualityPreset; } catch (_) {}
+  try { qualityPreset = localStorage.getItem('jos-quality') || qualityPreset; } catch (_) {}
   function updateQuality() {
     if (!live()) return;
     const phone = devices.find(p => p.ip === currentIp);
@@ -2570,7 +2570,7 @@
   onSeg($('quality'), v => {
     qualityPreset = v;
     seg($('quality'), v);
-    try { localStorage.setItem('dd-remote-quality', v); } catch (_) {}
+    try { localStorage.setItem('jos-quality', v); } catch (_) {}
     if (live() && preferH264) frameRecoverySince = performance.now();
     updateQuality();
   });
@@ -2606,14 +2606,14 @@
   const touchController = touchUI;
   let fitScreen = touchController;
   try {
-    const kept = localStorage.getItem('dd-remote-fit');
+    const kept = localStorage.getItem('jos-fit');
     if (touchController && kept !== null) fitScreen = kept === '1';
   } catch (_) {}
   const stage = document.querySelector('#workspace .stage');
   let fitTimer = 0, fitAsked = '', fitBox = null;
   function setFitScreen(on) {
     fitScreen = touchController && on;
-    try { localStorage.setItem('dd-remote-fit', fitScreen ? '1' : '0'); } catch (_) {}
+    try { localStorage.setItem('jos-fit', fitScreen ? '1' : '0'); } catch (_) {}
   }
   function fitSize() {
     if (!phone || !stage) return null;
@@ -2827,7 +2827,7 @@
   const wallpaperThumbs = new Map(); // id -> object URL
   function authHeaders(extra = {}) {
     const headers = { Authorization: 'Bearer ' + token, ...extra };
-    if (unlockGrant) headers['X-DD-Unlock'] = unlockGrant;
+    if (unlockGrant) headers['X-Jos-Unlock'] = unlockGrant;
     return headers;
   }
   function wallpaperError(text) {
@@ -3194,7 +3194,7 @@
         `<span class="text"><span class="t-body"></span><span class="t-small"><i class="dot${p.online || isCurrent ? ' ok' : ''}"></i><span></span></span></span>` +
         (isCurrent ? `<span class="badge ok">${words.current}</span>` : (p.online ? '<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>' : ''));
       b.querySelector('.t-body').textContent = isCurrent && phoneName ? withModel(phoneName, phoneModel)
-        : String(p.label || p.name).replace(/^dd-remote-/i, '');
+        : String(p.label || p.name).replace(/^jos-/i, '');
       const route = tailnetRoutes[p.route];
       b.querySelector('.t-small span').textContent = (p.online || isCurrent) ? [words.online, route].filter(Boolean).join(' · ') : words.offline;
       if (!isCurrent) b.addEventListener('click', () => { toggleSettings(false); tellHost({ type: 'switch', ip: p.ip }); });
@@ -3269,7 +3269,7 @@
     if (e.data.type !== 'devices') return;
     devices = Array.isArray(e.data.phones) ? e.data.phones : [];
     currentIp = e.data.current || '';
-    if (!phoneNamed && e.data.currentName) phoneName = String(e.data.currentLabel || e.data.currentName).replace(/^dd-remote-/i, '');
+    if (!phoneNamed && e.data.currentName) phoneName = String(e.data.currentLabel || e.data.currentName).replace(/^jos-/i, '');
     lockArt = devices.find(p => p.ip === currentIp)?.art || lockArt;
     if (!lockPanel.hidden) renderLockDevice();
     renderDevices();
@@ -3530,7 +3530,7 @@
   seg($('home-layout'), homeLayout);
   onSeg($('home-layout'), v => {
     homeLayout = v === 'list' ? 'list' : 'grid';
-    try { localStorage.setItem('dd-remote-home-layout', homeLayout); } catch (_) {}
+    try { localStorage.setItem('jos-home-layout', homeLayout); } catch (_) {}
     seg($('home-layout'), homeLayout);
     updateMenuSummaries();
     renderLocalApps();
@@ -3761,7 +3761,7 @@
     const ctx = soundCtx;
     soundGraph = ctx.audioWorklet.addModule('/audio-worklet.js').then(() => {
       if (soundCtx !== ctx) return null;
-      const node = new AudioWorkletNode(ctx, 'dd-audio-player', { outputChannelCount: [2] });
+      const node = new AudioWorkletNode(ctx, 'jos-audio-player', { outputChannelCount: [2] });
       node.connect(ctx.destination);
       soundNode = node;
       soundOutputFailed = false;

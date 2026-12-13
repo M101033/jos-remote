@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 ybblab
 // SPDX-License-Identifier: Apache-2.0
 
-// Package ddcore is the shared core for the Android and iOS controllers, which link it as a library (gomobile
+// Package joscore is the shared core for the Android and iOS controllers, which link it as a library (gomobile
 // bind): Android as an AAR, iOS as an xcframework. It is the same core the desktops run; only how it is reached
 // differs.
-package ddcore
+package joscore
 
 import (
 	"errors"

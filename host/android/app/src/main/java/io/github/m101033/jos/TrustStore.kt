@@ -139,7 +139,7 @@ class TrustStore(
     private fun announceRevocation(deviceId: String?) {
         listeners.forEach { listener ->
             runCatching { listener.onRevoked(deviceId) }.onFailure {
-                android.util.Log.e("DDRemote", "Could not complete a revocation listener", it)
+                android.util.Log.e("Jos", "Could not complete a revocation listener", it)
             }
         }
         _version.value++
@@ -147,7 +147,7 @@ class TrustStore(
 
     private fun writeRevocationLog(type: String, fields: JSONObject) {
         runCatching { log.append(type, fields) }.onFailure {
-            android.util.Log.e("DDRemote", "Could not record a pairing revocation", it)
+            android.util.Log.e("Jos", "Could not record a pairing revocation", it)
         }
     }
 

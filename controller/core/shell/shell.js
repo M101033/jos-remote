@@ -304,7 +304,7 @@
   }
 
   const $ = id => document.getElementById(id);
-  const iosHome = document.documentElement.hasAttribute('data-ddremote-ios');
+  const iosHome = document.documentElement.hasAttribute('data-jos-ios');
   const remember = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
   const recall = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
   const forget = k => { try { localStorage.removeItem(k); } catch (_) {} };
@@ -322,22 +322,22 @@
 
   // The window around the pages (controller/README.md): WebKit (macOS, iOS, Linux) takes objects; WebView2
   // (Windows) and Android's WebView take JSON text.
-  const objectHost = window.webkit?.messageHandlers?.ddremote || null;
-  const textHost = objectHost ? null : (window.chrome?.webview || window.ddremote || null);
-  const linuxHost = document.documentElement?.hasAttribute?.('data-ddremote-linux') === true;
+  const objectHost = window.webkit?.messageHandlers?.jos || null;
+  const textHost = objectHost ? null : (window.chrome?.webview || window.jos || null);
+  const linuxHost = document.documentElement?.hasAttribute?.('data-jos-linux') === true;
   const inApp = !!(objectHost || textHost || linuxHost);
   const tellHost = m => {
     try {
       if (objectHost) objectHost.postMessage(m);
       else if (textHost) textHost.postMessage(JSON.stringify(m));
-      else if (linuxHost) document.dispatchEvent(new CustomEvent('ddremote-shell', { detail: JSON.stringify(m) }));
+      else if (linuxHost) document.dispatchEvent(new CustomEvent('jos-shell', { detail: JSON.stringify(m) }));
       else return false;
       return true;
     } catch (_) {}
     return false;
   };
 
-  let langPref = recall('dd-remote-lang') || '';
+  let langPref = recall('jos-lang') || '';
   let T = DICTS[resolveLang(langPref)];
   let appVersion = '';
   let localComputer = null;
@@ -387,8 +387,8 @@
 
   function applyLanguage(pref, sync = true) {
     langPref = ['zh-CN', 'en'].includes(pref) ? pref : '';
-    if (langPref) remember('dd-remote-lang', langPref);
-    else forget('dd-remote-lang');
+    if (langPref) remember('jos-lang', langPref);
+    else forget('jos-lang');
     applyTexts();
     setRefreshStatus(refreshStatus);
     render();
@@ -463,7 +463,7 @@
     renderTailStatus();
     renderPhones();
 
-    // The tailnet host name (dd-remote-ctl-…) means nothing to people; show this computer as "Name (Model)".
+    // The tailnet host name (jos-ctl-…) means nothing to people; show this computer as "Name (Model)".
     const signedText = state.state === 'running' ? T.signedIn(computerLabel()) : '';
     const me = $('me-card');
     if (me) {
@@ -490,7 +490,7 @@
     }
   }
 
-  const pretty = name => String(name || '').replace(/^dd-remote-/i, '');
+  const pretty = name => String(name || '').replace(/^jos-/i, '');
 
   // "Name (Model)", the way both ends show a device; the model is left out when the name already says it.
   function withModel(name, model) {
@@ -655,7 +655,7 @@
     return r.status === 204 ? null : r.json();
   }
 
-  let autoUpdates = recall('dd-remote-auto-updates') !== 'off';
+  let autoUpdates = recall('jos-auto-updates') !== 'off';
   let checkingUpdate = false, updateStatus = '', updateOffer = null;
   let updateDownload = null, updateFile = '', updateMessage = '', updatePercent = 0, updateAttempt = 1, updateDialogGeneration = 0;
   const updateDialog = $('update-dialog');
@@ -716,7 +716,7 @@
 
   function showUpdate() {
     if (!updateOffer || updateDialog.open) return;
-    remember('dd-remote-announced-update', updateOffer.version);
+    remember('jos-announced-update', updateOffer.version);
     $('update-notes').dataset.lang = '';
     updateDialog.showModal();
     renderUpdates();
@@ -730,7 +730,7 @@
   }
 
   function announceUpdateWhenIdle() {
-    if (autoUpdates && updateOffer && recall('dd-remote-announced-update') !== updateOffer.version &&
+    if (autoUpdates && updateOffer && recall('jos-announced-update') !== updateOffer.version &&
         !document.hidden && !current && !addingDevice && $('prefs').hidden && $('pin-alert').hidden) showUpdate();
   }
 
@@ -761,16 +761,16 @@
       const result = await api('/api/updates/verify', { version });
       if (generation !== updateDialogGeneration || !updateDialog.open) return;
       if (result.state === 'ready' && result.name === name) {
-        if (!tellHost({ type: 'open_update', name, version })) window.ddUpdateOpened('open_failed');
+        if (!tellHost({ type: 'open_update', name, version })) window.josUpdateOpened('open_failed');
       } else {
-        window.ddUpdateOpened(result.state === 'integrity' ? 'integrity' : 'open_failed');
+        window.josUpdateOpened(result.state === 'integrity' ? 'integrity' : 'open_failed');
       }
     } catch (_) {
-      if (generation === updateDialogGeneration) window.ddUpdateOpened('open_failed');
+      if (generation === updateDialogGeneration) window.josUpdateOpened('open_failed');
     }
   }
 
-  window.ddUpdateOpened = result => {
+  window.josUpdateOpened = result => {
     if (updateMessage !== 'opening') return;
     updateMessage = result === 'opened' ? 'ready' : result;
     if (result === 'open_failed' || result === 'invalid_apk' || result === 'invalid_publisher' || result === 'integrity') updateFile = '';
@@ -827,7 +827,7 @@
   $('check-update').addEventListener('click', () => checkUpdates());
   $('auto-update').addEventListener('click', () => {
     autoUpdates = !autoUpdates;
-    remember('dd-remote-auto-updates', autoUpdates ? 'on' : 'off');
+    remember('jos-auto-updates', autoUpdates ? 'on' : 'off');
     renderUpdates();
     if (autoUpdates) checkUpdates(true);
   });
@@ -1117,7 +1117,7 @@
   let dialGeneration = 0;
   const frame = $('phone-frame');
   let pendingTunnel = null;
-  window.ddTunnelReady = port => {
+  window.josTunnelReady = port => {
     if (pendingTunnel?.port !== port) return;
     const { url } = pendingTunnel;
     pendingTunnel = null;
@@ -1125,7 +1125,7 @@
   };
   // How far the window reaches past the safe area (the camera, the Home indicator), from a phone or tablet's app.
   let safeArea = null;
-  window.ddSafeArea = insets => {
+  window.josSafeArea = insets => {
     safeArea = insets;
     if (helloed) postToFrame({ type: 'safe_area', ...insets });
   };
@@ -1133,15 +1133,15 @@
 
   // The app's own keyboard (iOS): its text and keys go to the Android device's page as they come.
   let nativeKeyboard = false;
-  window.ddEnableNativeKeyboard = () => {
+  window.josEnableNativeKeyboard = () => {
     nativeKeyboard = true;
     if (helloed) postToFrame({ type: 'native_keyboard_ready' });
   };
-  window.ddNativeInput = input => {
+  window.josNativeInput = input => {
     if (helloed && input && typeof input === 'object') postToFrame({ ...input, type: 'native_input' });
   };
 
-  window.ddKeyboardInset = bottom => {
+  window.josKeyboardInset = bottom => {
     keyboardInset = bottom;
     if (helloed) postToFrame({ type: 'keyboard_inset', bottom });
   };
@@ -1393,9 +1393,9 @@
     }
   });
 
-  window.ddShowPhones = () => showRemote(false);
-  window.ddUnlockResult = ok => { if (current && helloed) postToFrame({ type: 'unlock_result', ok: ok === true }); };
-  window.ddOpenSettings = () => {
+  window.josShowPhones = () => showRemote(false);
+  window.josUnlockResult = ok => { if (current && helloed) postToFrame({ type: 'unlock_result', ok: ok === true }); };
+  window.josOpenSettings = () => {
     if (current && helloed) postToFrame({ type: 'open_settings' });
     else togglePrefs(true, 'root');
   };
@@ -1556,11 +1556,11 @@
 
   function pairLanQR(invitation) {
     if (pairChannel === 'tailcat') {
-      if (invitation.startsWith('ddremote://tailcat?') && invitation.length <= 2400) void startTailcatPairing(invitation, 'qr');
+      if (invitation.startsWith('jos://tailcat?') && invitation.length <= 2400) void startTailcatPairing(invitation, 'qr');
       else { stopLanCamera(); pairStatus('lan-status', 'lanQrInvalid', true); }
       return;
     }
-    if (pairChannel !== 'lan' || !invitation.startsWith('ddremote://lan?') || invitation.length > 256) {
+    if (pairChannel !== 'lan' || !invitation.startsWith('jos://lan?') || invitation.length > 256) {
       stopLanCamera();
       pairStatus('lan-status', 'lanQrInvalid', true);
       return;
@@ -1697,7 +1697,7 @@
     e.preventDefault();
     if (pairPane !== 'code' || pairChannel !== 'tailcat') return;
     const invitation = $('pair-cat-invite').value.trim();
-    if (!invitation.startsWith('ddremote://tailcat?') || invitation.length > 2400) {
+    if (!invitation.startsWith('jos://tailcat?') || invitation.length > 2400) {
       pairStatus('pair-cat-code-status', 'pairCatCodeInvalid', true);
       return;
     }
@@ -1767,12 +1767,12 @@
     if (lanPairing || !addingDevice || pairPane !== 'scan' || macQRRequest !== null) return;
     stopLanCamera();
     pairStatus('lan-status');
-    if (window.ddNativePairingQR) readMacPairingQR('image');
+    if (window.josNativePairingQR) readMacPairingQR('image');
     else if (/Android/i.test(navigator.userAgent || '')) tellHost({ type: 'lan_qr_file' });
     else $('lan-file').click();
   }
   $('lan-image').addEventListener('click', choosePairingImage);
-  window.ddLanImage = base64 => {
+  window.josLanImage = base64 => {
     if (typeof base64 === 'string' && base64.length <= 2_000_000)
       void scanLanImage(base64 ? 'data:image/jpeg;base64,' + base64 : '');
   };
@@ -1789,7 +1789,7 @@
     if (lanPairing || !addingDevice || pairPane !== 'scan' || macQRRequest !== null) return;
     stopLanCamera();
     pairStatus('lan-status');
-    if (window.ddNativePairingQR) { readMacPairingQR('camera'); return; }
+    if (window.josNativePairingQR) { readMacPairingQR('camera'); return; }
     const generation = lanGeneration;
     const preview = $('lan-preview');
     try {
@@ -1818,7 +1818,7 @@
       pairStatus('lan-status', source === 'camera' ? 'lanCameraOff' : 'lanQrInvalid', true);
     }
   }
-  window.ddMacPairingQRResult = (request, status, invitation) => {
+  window.josMacPairingQRResult = (request, status, invitation) => {
     if (request !== macQRRequest?.id || !addingDevice || pairPane !== 'scan') return;
     macQRRequest = null;
     if (status === 'found' && typeof invitation === 'string') void pairLanQR(invitation);
@@ -1827,7 +1827,7 @@
     else pairStatus('lan-status', status === 'cancelled' ? undefined : 'lanCameraOff', status !== 'cancelled');
   };
   $('lan-camera').addEventListener('click', scanPairingCamera);
-  window.ddLanFound = ip => {
+  window.josLanFound = ip => {
     if (typeof ip === 'string') api('/api/lan/discovered', { ip }).catch(() => {});
   };
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopLanCamera(); });
@@ -1879,7 +1879,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && closeTop()) e.preventDefault(); });
   // The system's Back (Android): close what is open, then leave the Android device for the list; false at the
   // list itself, so the window can do what Back does there.
-  window.ddBack = () => {
+  window.josBack = () => {
     if (closeTop()) return true;
     if (!current) return false;
     showRemote(false);
@@ -2105,7 +2105,7 @@
       eventRetry = setTimeout(listen, 1500);
     };
   }
-  window.ddRefreshState = () => {
+  window.josRefreshState = () => {
     listen();
     if (!current) refreshDevices(true);
     else if (helloed) {

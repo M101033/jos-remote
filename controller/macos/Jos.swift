@@ -486,7 +486,7 @@ private final class PairingCamera: NSObject, AVCaptureVideoDataOutputSampleBuffe
 }
 
 final class Controller: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKScriptMessageHandler, WKUIDelegate, NSWindowDelegate {
-    private static let prefLanguageKey = "ddremote.language"
+    private static let prefLanguageKey = "jos.language"
 
     private var window: NSWindow!
     private var web: WKWebView!
@@ -519,20 +519,20 @@ final class Controller: NSObject, NSApplicationDelegate, WKNavigationDelegate, W
 
     private var supportDirectory: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("DDRemote/tailnet", isDirectory: true)
+            .appendingPathComponent("Jos/tailnet", isDirectory: true)
     }
 
     private func startCore() {
         core.stop()
         shellURL = nil
         tunnelPort = nil
-        guard let executable = Bundle.main.path(forAuxiliaryExecutable: "ddremote-core") else {
+        guard let executable = Bundle.main.path(forAuxiliaryExecutable: "jos-core") else {
             showMessage(strings.missingCore)
             return
         }
         try? FileManager.default.createDirectory(at: supportDirectory, withIntermediateDirectories: true,
                                                  attributes: [.posixPermissions: 0o700])
-        let version = Bundle.main.object(forInfoDictionaryKey: "DDRemoteVersion") as? String ?? ""
+        let version = Bundle.main.object(forInfoDictionaryKey: "JosVersion") as? String ?? ""
         let licensesDir = Bundle.main.resourceURL?.appendingPathComponent("licenses", isDirectory: true).path ?? ""
         var receivedShell = false
         var startupError = ""
@@ -682,9 +682,9 @@ final class Controller: NSObject, NSApplicationDelegate, WKNavigationDelegate, W
         window.center()
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = .default()
-        configuration.userContentController.add(self, name: "ddremote")
+        configuration.userContentController.add(self, name: "jos")
         configuration.userContentController.addUserScript(WKUserScript(
-            source: "window.ddNativePairingQR = true",
+            source: "window.josNativePairingQR = true",
             injectionTime: .atDocumentStart, forMainFrameOnly: true))
         configuration.preferences.isElementFullscreenEnabled = true
         web = WKWebView(frame: .zero, configuration: configuration)
@@ -729,13 +729,13 @@ final class Controller: NSObject, NSApplicationDelegate, WKNavigationDelegate, W
     }
 
     @objc private func openSettings() {
-        web.evaluateJavaScript("window.ddOpenSettings && window.ddOpenSettings()", completionHandler: nil)
+        web.evaluateJavaScript("window.josOpenSettings && window.josOpenSettings()", completionHandler: nil)
     }
 
     @objc private func reloadPage() { web.reload() }
     @objc private func backToPhones() {
         // The page goes back to its list itself; loading it again would reopen the last phone.
-        web.evaluateJavaScript("window.ddShowPhones ? (window.ddShowPhones(), true) : false") { [weak self] result, _ in
+        web.evaluateJavaScript("window.josShowPhones ? (window.josShowPhones(), true) : false") { [weak self] result, _ in
             if (result as? Bool) != true { self?.showShell() }
         }
     }
@@ -841,13 +841,13 @@ final class Controller: NSObject, NSApplicationDelegate, WKNavigationDelegate, W
     }
 
     private func openUpdate(_ name: String) {
-        guard name.range(of: #"\ADD-Remote-Controller-[0-9]+\.[0-9]+\.[0-9]+-macos-universal\.dmg\z"#, options: .regularExpression) != nil else {
-            web.evaluateJavaScript("window.ddUpdateOpened?.('open_failed')", completionHandler: nil)
+        guard name.range(of: #"\Ajos-Controller-[0-9]+\.[0-9]+\.[0-9]+-macos-universal\.dmg\z"#, options: .regularExpression) != nil else {
+            web.evaluateJavaScript("window.josUpdateOpened?.('open_failed')", completionHandler: nil)
             return
         }
         let file = supportDirectory.appendingPathComponent("updates", isDirectory: true).appendingPathComponent(name)
         guard FileManager.default.fileExists(atPath: file.path) else {
-            web.evaluateJavaScript("window.ddUpdateOpened?.('open_failed')", completionHandler: nil)
+            web.evaluateJavaScript("window.josUpdateOpened?.('open_failed')", completionHandler: nil)
             return
         }
         let source = web.url
@@ -859,7 +859,7 @@ final class Controller: NSObject, NSApplicationDelegate, WKNavigationDelegate, W
                 if !trusted { result = "invalid_publisher" }
                 else if !NSApp.isActive { result = "ready" }
                 else { result = NSWorkspace.shared.open(file) ? "opened" : "open_failed" }
-                self.web.evaluateJavaScript("window.ddUpdateOpened?.('\(result)')", completionHandler: nil)
+                self.web.evaluateJavaScript("window.josUpdateOpened?.('\(result)')", completionHandler: nil)
             }
         }
     }
@@ -904,7 +904,7 @@ final class Controller: NSObject, NSApplicationDelegate, WKNavigationDelegate, W
             }
             return
         }
-        // Embedded phone controller iframe may only load loopback proxy tunnels managed by ddremote-core.
+        // Embedded phone controller iframe may only load loopback proxy tunnels managed by jos-core.
         if url.scheme == "http", url.host == "127.0.0.1", let port = tunnelPort, url.port == port {
             decisionHandler(.allow)
         } else {
@@ -976,7 +976,7 @@ final class Controller: NSObject, NSApplicationDelegate, WKNavigationDelegate, W
 
     private func reportPairingQR(request: Int, status: String, invitation: String) {
         guard !quitting else { return }
-        web.callAsyncJavaScript("window.ddMacPairingQRResult?.(request, status, invitation)",
+        web.callAsyncJavaScript("window.josMacPairingQRResult?.(request, status, invitation)",
             arguments: ["request": request, "status": status, "invitation": invitation], in: nil,
             in: .page, completionHandler: nil)
     }
@@ -991,12 +991,12 @@ final class Controller: NSObject, NSApplicationDelegate, WKNavigationDelegate, W
         let context = LAContext()
         var error: NSError?
         guard context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &error) else {
-            web.evaluateJavaScript("window.ddUnlockResult && window.ddUnlockResult(false)", completionHandler: nil)
+            web.evaluateJavaScript("window.josUnlockResult && window.josUnlockResult(false)", completionHandler: nil)
             return
         }
         context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: strings.unlockReason) { [weak self] ok, _ in
             DispatchQueue.main.async {
-                self?.web.evaluateJavaScript("window.ddUnlockResult && window.ddUnlockResult(\(ok ? "true" : "false"))", completionHandler: nil)
+                self?.web.evaluateJavaScript("window.josUnlockResult && window.josUnlockResult(\(ok ? "true" : "false"))", completionHandler: nil)
             }
         }
     }
@@ -1011,7 +1011,7 @@ final class Controller: NSObject, NSApplicationDelegate, WKNavigationDelegate, W
             tunnelPort = nil
             if let port = body["port"] as? Int, (1024...65535).contains(port), port != shellPort {
                 tunnelPort = port
-                web.evaluateJavaScript("window.ddTunnelReady?.(\(port))", completionHandler: nil)
+                web.evaluateJavaScript("window.josTunnelReady?.(\(port))", completionHandler: nil)
             }
         case "screen":
             let width = (body["width"] as? NSNumber)?.doubleValue ?? 0
@@ -1043,7 +1043,7 @@ final class Controller: NSObject, NSApplicationDelegate, WKNavigationDelegate, W
         case "lan_qr_read":
             guard let request = body["request"] as? Int, let channel = body["channel"] as? String,
                   ["lan", "tailcat"].contains(channel) else { return }
-            let prefix = "ddremote://\(channel)?"
+            let prefix = "jos://\(channel)?"
             switch body["source"] as? String {
             case "camera": startPairingCamera(request: request, prefix: prefix)
             case "image": choosePairingImage(request: request, prefix: prefix)

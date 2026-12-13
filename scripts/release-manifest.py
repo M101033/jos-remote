@@ -27,13 +27,13 @@ def validate_ios_package(path, version):
             names = ipa.namelist()
             if any("_CodeSignature/" in n or n.endswith("embedded.mobileprovision") for n in names):
                 raise SystemExit(f"Release iOS package {path.name} must be unsigned")
-            info = plistlib.loads(ipa.read("Payload/DD-Remote.app/Info.plist"))
+            info = plistlib.loads(ipa.read("Payload/jos.app/Info.plist"))
     except (BadZipFile, KeyError, ValueError, plistlib.InvalidFileException) as error:
         raise SystemExit(f"Invalid iOS package {path.name}: {error}")
     if not isinstance(info, dict) or (
         info.get("CFBundleIdentifier"),
         info.get("CFBundleShortVersionString"),
-        info.get("DDRemoteVersion"),
+        info.get("JosVersion"),
     ) != ("io.github.m101033.jos.controller", version.split("-", 1)[0], version):
         raise SystemExit(f"Unexpected iOS bundle identifier or version in {path.name}")
 
@@ -45,7 +45,7 @@ def main():
         raise SystemExit(f"Invalid release version: {version}")
     ver = re.escape(version)
     pattern = re.compile(
-        rf"DD-Remote-(?:Host-{ver}-android\.apk"
+        rf"jos-(?:Host-{ver}-android\.apk"
         rf"|Controller-{ver}-(?:android\.apk|macos-universal\.dmg|windows-x64\.exe|linux-(?:x86_64|aarch64)\.tar\.gz|ios\.ipa))"
     )
     assets = {}
